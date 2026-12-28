@@ -10,7 +10,6 @@ D = f"{RES}/data/netheritesupremo"
 NS = "netheritesupremo"
 
 MOBS = {  # id: (en, pt, drops[(item,min,max,chance)])
-    "imp": ("Imp", "Imp", [("minecraft:gunpowder", 0, 2, 1), ("minecraft:blaze_powder", 0, 1, 0.5)]),
     "werewolf": ("Werewolf", "Lobisomem", [("minecraft:leather", 1, 3, 1), ("minecraft:bone", 1, 2, 1)]),
     "shadow_person": ("Shadow Person", "Pessoa-Sombra", [("minecraft:coal", 1, 3, 1), ("minecraft:ender_pearl", 1, 1, 0.25)]),
     "ghost": ("Ghost", "Fantasma", [("minecraft:phantom_membrane", 0, 2, 1), ("minecraft:glowstone_dust", 1, 3, 1)]),
@@ -18,7 +17,6 @@ MOBS = {  # id: (en, pt, drops[(item,min,max,chance)])
     "cambion": ("Cambion", "Cambion", [("minecraft:blaze_powder", 1, 3, 1), ("minecraft:gold_nugget", 2, 6, 1)]),
     "snake": ("Snake", "Cobra", [("minecraft:spider_eye", 0, 1, 1), ("minecraft:string", 0, 2, 1)]),
     "black_dog": ("Black Dog", "Cão Negro", [("minecraft:bone", 1, 2, 1), ("minecraft:coal", 0, 2, 1)]),
-    "hellhound": ("Hellhound", "Cão Infernal", [("minecraft:bone", 1, 2, 1), ("minecraft:blaze_powder", 0, 2, 1)]),
     "raven": ("Raven", "Corvo", [("minecraft:feather", 1, 2, 1)]),
     "owl": ("Owl", "Coruja", [("minecraft:feather", 1, 2, 1)]),
     "toad": ("Toad", "Sapo", [("minecraft:slime_ball", 0, 2, 1)]),

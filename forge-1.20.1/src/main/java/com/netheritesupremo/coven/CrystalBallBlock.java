@@ -109,9 +109,8 @@ public class CrystalBallBlock extends Block {
             }
             case "meet_demon" -> spawn(level, Coven.DEMON.get(), pos.offset(0, 0, 6));
             case "meet_imps" -> {
-                spawn(level, Coven.IMP.get(), pos);
-                spawn(level, Coven.IMP.get(), pos);
                 spawn(level, Coven.CAMBION.get(), pos);
+                spawn(level, Coven.BLACK_DOG.get(), pos);
             }
             case "meet_shadow_person" -> spawn(level, Coven.SHADOW_PERSON.get(), pos);
             case "meet_dog" -> spawn(level, Coven.BLACK_DOG.get(), pos);

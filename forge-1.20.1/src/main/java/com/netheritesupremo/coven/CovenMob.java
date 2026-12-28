@@ -43,7 +43,6 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class CovenMob extends Monster {
     public enum Kind {
-        IMP(14, 3, 0.34D, 0.6F, true, false, 140),
         WEREWOLF(60, 9, 0.36D, 1.1F, false, false, 0),
         SHADOW_PERSON(26, 5, 0.3D, 1.0F, false, false, 0),
         GHOST(22, 4, 0.25D, 1.0F, false, false, 0),
@@ -172,10 +171,6 @@ public class CovenMob extends Monster {
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity victim) {
             switch (this.kind) {
-                case IMP -> {
-                    victim.setSecondsOnFire(4);
-                    curse(victim, Coven.CURSE_OVERHEATING, 200);
-                }
                 case WEREWOLF -> {
                     victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
                     this.heal(2.0F);
@@ -240,9 +235,9 @@ public class CovenMob extends Monster {
         if (this.kind == Kind.DEMON && --this.summonCooldown <= 0) {
             this.summonCooldown = 400;
             int imps = level.getEntitiesOfClass(CovenMob.class, this.getBoundingBox().inflate(24.0D),
-                    e -> e.kind == Kind.IMP).size();
-            for (int i = 0; i < 2 && imps < 6; i++, imps++) {
-                CovenMob imp = Coven.IMP.get().create(level);
+                    e -> e.kind == Kind.CAMBION).size();
+            for (int i = 0; i < 2 && imps < 3; i++, imps++) {
+                CovenMob imp = Coven.CAMBION.get().create(level);
                 if (imp == null) {
                     continue;
                 }
@@ -264,7 +259,6 @@ public class CovenMob extends Monster {
             return null;
         }
         return switch (this.kind) {
-            case IMP -> SoundEvents.VEX_AMBIENT;
             case WEREWOLF -> SoundEvents.WOLF_GROWL;
             case SHADOW_PERSON -> SoundEvents.ENDERMAN_AMBIENT;
             case GHOST -> SoundEvents.PHANTOM_AMBIENT;

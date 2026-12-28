@@ -70,15 +70,14 @@ public class NetheriteSupremo {
 
     private void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            event.accept(com.netheritesupremo.coven.Coven.IMP_EGG);
             event.accept(com.netheritesupremo.coven.Coven.WEREWOLF_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.DR_DOOM_EGG);
             event.accept(com.netheritesupremo.coven.Coven.SHADOW_PERSON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.GHOST_EGG);
             event.accept(com.netheritesupremo.coven.Coven.DEMON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.CAMBION_EGG);
             event.accept(com.netheritesupremo.coven.Coven.SNAKE_EGG);
             event.accept(com.netheritesupremo.coven.Coven.BLACK_DOG_EGG);
-            event.accept(com.netheritesupremo.coven.Coven.HELLHOUND_EGG);
             event.accept(com.netheritesupremo.coven.Coven.RAVEN_EGG);
             event.accept(com.netheritesupremo.coven.Coven.OWL_EGG);
             event.accept(com.netheritesupremo.coven.Coven.TOAD_EGG);
@@ -94,6 +93,7 @@ public class NetheriteSupremo {
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(com.netheritesupremo.coven.Coven.BROOM_ITEM);
+            event.accept(com.netheritesupremo.coven.Coven.NETHERITE_TOTEM);
         }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.NETHERITE_GOLEM_SPAWN_EGG);

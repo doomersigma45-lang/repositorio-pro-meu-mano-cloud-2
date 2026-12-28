@@ -20,7 +20,6 @@ import org.slf4j.Logger;
 public class CovenTextures implements ResourceManagerReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final ResourceLocation IMP = gen("imp");
     public static final ResourceLocation WEREWOLF = gen("werewolf");
     public static final ResourceLocation SHADOW_PERSON = gen("shadow_person");
     public static final ResourceLocation GHOST = gen("ghost");
@@ -28,7 +27,6 @@ public class CovenTextures implements ResourceManagerReloadListener {
     public static final ResourceLocation CAMBION = gen("cambion");
     public static final ResourceLocation SNAKE = gen("snake");
     public static final ResourceLocation BLACK_DOG = gen("black_dog");
-    public static final ResourceLocation HELLHOUND = gen("hellhound");
     public static final ResourceLocation RAVEN = gen("raven");
     public static final ResourceLocation OWL = gen("owl");
     public static final ResourceLocation TOAD = gen("toad");
@@ -47,7 +45,6 @@ public class CovenTextures implements ResourceManagerReloadListener {
         ResourceLocation zombie = new ResourceLocation("textures/entity/zombie/zombie.png");
         ResourceLocation wolf = new ResourceLocation("textures/entity/wolf/wolf.png");
         ResourceLocation parrot = new ResourceLocation("textures/entity/parrot/parrot_grey.png");
-        tint(m, zombie, IMP, new int[]{60, 6, 6}, new int[]{235, 90, 50}, 10, 255, false);
         tint(m, zombie, WEREWOLF, new int[]{22, 16, 12}, new int[]{125, 92, 64}, 26, 255, false);
         tint(m, zombie, SHADOW_PERSON, new int[]{0, 0, 0}, new int[]{20, 18, 26}, 3, 255, true);
         tint(m, zombie, GHOST, new int[]{150, 170, 205}, new int[]{245, 250, 255}, 6, 150, false);
@@ -55,7 +52,6 @@ public class CovenTextures implements ResourceManagerReloadListener {
         tint(m, zombie, CAMBION, new int[]{26, 10, 34}, new int[]{205, 160, 175}, 8, 255, false);
         tint(m, new ResourceLocation("textures/entity/silverfish.png"), SNAKE, new int[]{18, 48, 10}, new int[]{160, 180, 44}, 20, 255, false);
         tint(m, wolf, BLACK_DOG, new int[]{4, 4, 6}, new int[]{52, 50, 60}, 6, 255, false);
-        tint(m, wolf, HELLHOUND, new int[]{34, 6, 4}, new int[]{230, 90, 24}, 20, 255, false);
         tint(m, parrot, RAVEN, new int[]{2, 2, 6}, new int[]{66, 66, 84}, 5, 255, false);
         tint(m, parrot, OWL, new int[]{60, 40, 24}, new int[]{238, 218, 184}, 14, 255, false);
         tint(m, new ResourceLocation("textures/entity/frog/temperate_frog.png"), TOAD, new int[]{30, 28, 14}, new int[]{150, 128, 66}, 24, 255, false);

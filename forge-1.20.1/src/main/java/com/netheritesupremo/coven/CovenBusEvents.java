@@ -18,15 +18,14 @@ public final class CovenBusEvents {
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
-        event.put(Coven.IMP.get(), CovenMob.createAttributes(CovenMob.Kind.IMP).build());
         event.put(Coven.WEREWOLF.get(), CovenMob.createAttributes(CovenMob.Kind.WEREWOLF).build());
         event.put(Coven.SHADOW_PERSON.get(), CovenMob.createAttributes(CovenMob.Kind.SHADOW_PERSON).build());
         event.put(Coven.GHOST.get(), CovenMob.createAttributes(CovenMob.Kind.GHOST).build());
         event.put(Coven.DEMON.get(), CovenMob.createAttributes(CovenMob.Kind.DEMON).build());
         event.put(Coven.CAMBION.get(), CovenMob.createAttributes(CovenMob.Kind.CAMBION).build());
+        event.put(Coven.DR_DOOM.get(), com.netheritesupremo.doom.DrDoom.createAttributes().build());
         event.put(Coven.SNAKE.get(), CovenMob.createAttributes(CovenMob.Kind.SNAKE).build());
         event.put(Coven.BLACK_DOG.get(), CovenDog.createBlackDogAttributes().build());
-        event.put(Coven.HELLHOUND.get(), CovenDog.createHellhoundAttributes().build());
         event.put(Coven.RAVEN.get(), CovenBird.createBirdAttributes().build());
         event.put(Coven.OWL.get(), CovenBird.createBirdAttributes().build());
         event.put(Coven.TOAD.get(), CovenToad.createToadAttributes().build());
@@ -46,9 +45,7 @@ public final class CovenBusEvents {
                 (type, level, reason, pos, random) -> Monster.isDarkEnoughToSpawn(level, pos, random)
                         && Mob.checkMobSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.OR);
-        anyLight(event, Coven.IMP.get());
         anyLight(event, Coven.CAMBION.get());
-        calm(event, Coven.HELLHOUND.get());
         anyLight(event, Coven.SNAKE.get());
         calm(event, Coven.RAVEN.get());
         calm(event, Coven.OWL.get());

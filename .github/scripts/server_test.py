@@ -1160,12 +1160,12 @@ def main():
             # 1.85.0: criaturas do covil + novos parasitas (summon sem IA, itens, blocos, efeitos)
             r.cmd("forceload add 1720 850 1760 890")
             time.sleep(2)
-            for i, name in enumerate(["imp", "werewolf", "shadow_person", "ghost", "demon", "cambion", "snake", "black_dog",
-                                      "hellhound", "raven", "owl", "toad", "parasite_head", "parasite_gnat", "parasite_bomber",
+            for i, name in enumerate(["werewolf", "shadow_person", "ghost", "demon", "cambion", "snake", "black_dog",
+                                      "raven", "owl", "toad", "parasite_head", "parasite_gnat", "parasite_bomber",
                                       "parasite_blaze", "parasite_rooter", "broom"]):
                 r.cmd(f"summon netheritesupremo:{name} {1724 + i * 2} 62 872 {{NoAI:1b}}")
             time.sleep(2)
-            for name in ["imp", "werewolf", "ghost", "demon", "black_dog", "owl", "toad", "parasite_head", "parasite_rooter", "broom"]:
+            for name in ["werewolf", "ghost", "demon", "black_dog", "owl", "toad", "parasite_head", "parasite_rooter", "broom"]:
                 gcmd(f"execute unless entity @e[type=netheritesupremo:{name}] run say ERRO: {name} nao existe")
             gcmd("give @a netheritesupremo:broom 1")
             gcmd("give @a netheritesupremo:crystal_ball 1")
@@ -1183,6 +1183,12 @@ def main():
             r.cmd("summon minecraft:blaze 1752 62 880 {NoAI:1b,Tags:[\"infbl\"]}")
             r.cmd("summon minecraft:bat 1754 62 880 {NoAI:1b,Tags:[\"infbat\"]}")
             time.sleep(2)
+            # 1.86.0: Dr. Doom, Totem de Netherite
+            r.cmd("summon netheritesupremo:dr_doom 1772 62 872 {NoAI:1b}")
+            gcmd("give @a netheritesupremo:netherite_totem 1")
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:dr_doom] run say ERRO: dr_doom nao existe")
+            gcmd("data get entity @e[type=netheritesupremo:dr_doom,limit=1] DoomPool")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

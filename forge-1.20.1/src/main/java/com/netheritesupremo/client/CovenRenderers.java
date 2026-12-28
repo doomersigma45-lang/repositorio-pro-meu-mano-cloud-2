@@ -46,7 +46,6 @@ public final class CovenRenderers {
 
     private static ResourceLocation textureOf(CovenMob.Kind kind) {
         return switch (kind) {
-            case IMP -> CovenTextures.IMP;
             case WEREWOLF -> CovenTextures.WEREWOLF;
             case SHADOW_PERSON -> CovenTextures.SHADOW_PERSON;
             case GHOST -> CovenTextures.GHOST;
@@ -83,7 +82,6 @@ public final class CovenRenderers {
     }
 
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        humanoid(event, Coven.IMP);
         humanoid(event, Coven.WEREWOLF);
         humanoid(event, Coven.SHADOW_PERSON);
         humanoid(event, Coven.GHOST);
@@ -107,17 +105,6 @@ public final class CovenRenderers {
             @Override
             public ResourceLocation getTextureLocation(Wolf entity) {
                 return CovenTextures.BLACK_DOG;
-            }
-        });
-        event.<Wolf>registerEntityRenderer(Coven.HELLHOUND.get(), ctx -> new WolfRenderer(ctx) {
-            @Override
-            public ResourceLocation getTextureLocation(Wolf entity) {
-                return CovenTextures.HELLHOUND;
-            }
-
-            @Override
-            protected void scale(Wolf entity, PoseStack pose, float partialTick) {
-                pose.scale(1.15F, 1.15F, 1.15F);
             }
         });
         event.<Parrot>registerEntityRenderer(Coven.RAVEN.get(), ctx -> new ParrotRenderer(ctx) {
@@ -189,6 +176,20 @@ public final class CovenRenderers {
             }
         });
         event.registerEntityRenderer(Coven.PARASITE_BOMB.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Coven.DOOM_BOLT.get(), ctx -> new ThrownItemRenderer<com.netheritesupremo.doom.DoomBolt>(ctx, 2.0F, true));
+        event.registerEntityRenderer(Coven.DR_DOOM.get(), ctx -> new HumanoidMobRenderer<com.netheritesupremo.doom.DrDoom,
+                HumanoidModel<com.netheritesupremo.doom.DrDoom>>(ctx,
+                new net.minecraft.client.model.PlayerModel<com.netheritesupremo.doom.DrDoom>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.8F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.doom.DrDoom entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/dr_doom.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.doom.DrDoom entity, PoseStack pose, float partialTick) {
+                pose.scale(1.3F, 1.3F, 1.3F);
+            }
+        });
         event.registerEntityRenderer(Coven.BROOM.get(), BroomRenderer::new);
     }
 

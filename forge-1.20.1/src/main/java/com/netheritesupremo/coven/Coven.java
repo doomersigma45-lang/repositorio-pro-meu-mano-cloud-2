@@ -36,7 +36,6 @@ public final class Coven {
     public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, NetheriteSupremo.MODID);
 
     // ------------------------------------------------------------------ criaturas do covil
-    public static final RegistryObject<EntityType<CovenMob>> IMP = mob("imp", CovenMob.Kind.IMP, 0.5F, 1.1F, 0x8B1A10, 0xFF8A20);
     public static final RegistryObject<EntityType<CovenMob>> WEREWOLF = mob("werewolf", CovenMob.Kind.WEREWOLF, 0.7F, 2.1F, 0x3B2A1E, 0xD8C080);
     public static final RegistryObject<EntityType<CovenMob>> SHADOW_PERSON = mob("shadow_person", CovenMob.Kind.SHADOW_PERSON, 0.6F, 1.95F, 0x050507, 0xF0F0F0);
     public static final RegistryObject<EntityType<CovenMob>> GHOST = mob("ghost", CovenMob.Kind.GHOST, 0.6F, 1.9F, 0xB8C8E0, 0xFFFFFF);
@@ -46,8 +45,6 @@ public final class Coven {
 
     public static final RegistryObject<EntityType<CovenDog>> BLACK_DOG = ENTITIES.register("black_dog",
             () -> EntityType.Builder.<CovenDog>of(CovenDog::new, MobCategory.MONSTER).sized(0.6F, 0.85F).clientTrackingRange(10).build("black_dog"));
-    public static final RegistryObject<EntityType<CovenDog>> HELLHOUND = ENTITIES.register("hellhound",
-            () -> EntityType.Builder.<CovenDog>of(CovenDog::new, MobCategory.MONSTER).sized(0.6F, 0.85F).fireImmune().clientTrackingRange(10).build("hellhound"));
     public static final RegistryObject<EntityType<CovenBird>> RAVEN = ENTITIES.register("raven",
             () -> EntityType.Builder.<CovenBird>of(CovenBird::new, MobCategory.CREATURE).sized(0.5F, 0.9F).clientTrackingRange(8).build("raven"));
     public static final RegistryObject<EntityType<CovenBird>> OWL = ENTITIES.register("owl",
@@ -68,10 +65,20 @@ public final class Coven {
             () -> EntityType.Builder.<ParasiteBlaze>of(ParasiteBlaze::new, MobCategory.MONSTER).sized(0.6F, 1.8F).fireImmune().clientTrackingRange(10).build("parasite_blaze"));
     public static final RegistryObject<EntityType<ParasiteRooter>> PARASITE_ROOTER = ENTITIES.register("parasite_rooter",
             () -> EntityType.Builder.<ParasiteRooter>of(ParasiteRooter::new, MobCategory.MONSTER).sized(0.9F, 2.6F).clientTrackingRange(10).build("parasite_rooter"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.doom.DrDoom>> DR_DOOM = ENTITIES.register("dr_doom",
+            () -> EntityType.Builder.<com.netheritesupremo.doom.DrDoom>of(com.netheritesupremo.doom.DrDoom::new, MobCategory.MONSTER)
+                    .sized(0.8F, 2.5F).fireImmune().clientTrackingRange(16).build("dr_doom"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.doom.DoomBolt>> DOOM_BOLT = ENTITIES.register("doom_bolt",
+            () -> EntityType.Builder.<com.netheritesupremo.doom.DoomBolt>of(com.netheritesupremo.doom.DoomBolt::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(2).build("doom_bolt"));
     public static final RegistryObject<EntityType<ParasiteBomb>> PARASITE_BOMB = ENTITIES.register("parasite_bomb",
             () -> EntityType.Builder.<ParasiteBomb>of(ParasiteBomb::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10).build("parasite_bomb"));
 
     // ------------------------------------------------------------------ itens e blocos
+    public static final RegistryObject<Item> NETHERITE_TOTEM = ITEMS.register("netherite_totem",
+            () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final RegistryObject<Item> DR_DOOM_EGG = ITEMS.register("dr_doom_spawn_egg",
+            () -> new ForgeSpawnEggItem(DR_DOOM, 0x2A3A1A, 0x20C040, new Item.Properties()));
     public static final RegistryObject<Item> BROOM_ITEM = ITEMS.register("broom", () -> new BroomItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Block> CRYSTAL_BALL = BLOCKS.register("crystal_ball",
@@ -98,7 +105,6 @@ public final class Coven {
     public static final RegistryObject<Enchantment> MAGIC_PROTECTION = ENCHANTMENTS.register("magic_protection", MagicProtectionEnchantment::new);
 
     // ------------------------------------------------------------------ ovos
-    public static final RegistryObject<Item> IMP_EGG = egg("imp", IMP);
     public static final RegistryObject<Item> WEREWOLF_EGG = egg("werewolf", WEREWOLF);
     public static final RegistryObject<Item> SHADOW_PERSON_EGG = egg("shadow_person", SHADOW_PERSON);
     public static final RegistryObject<Item> GHOST_EGG = egg("ghost", GHOST);
@@ -107,8 +113,6 @@ public final class Coven {
     public static final RegistryObject<Item> SNAKE_EGG = egg("snake", SNAKE);
     public static final RegistryObject<Item> BLACK_DOG_EGG = ITEMS.register("black_dog_spawn_egg",
             () -> new ForgeSpawnEggItem(BLACK_DOG, 0x0A0A0E, 0xC02020, new Item.Properties()));
-    public static final RegistryObject<Item> HELLHOUND_EGG = ITEMS.register("hellhound_spawn_egg",
-            () -> new ForgeSpawnEggItem(HELLHOUND, 0x501008, 0xFFA020, new Item.Properties()));
     public static final RegistryObject<Item> RAVEN_EGG = ITEMS.register("raven_spawn_egg",
             () -> new ForgeSpawnEggItem(RAVEN, 0x08080C, 0x606880, new Item.Properties()));
     public static final RegistryObject<Item> OWL_EGG = ITEMS.register("owl_spawn_egg",
@@ -139,7 +143,6 @@ public final class Coven {
 
     private static RegistryObject<Item> egg(String id, RegistryObject<EntityType<CovenMob>> type) {
         int c1 = switch (id) {
-            case "imp" -> 0x8B1A10;
             case "werewolf" -> 0x3B2A1E;
             case "shadow_person" -> 0x050507;
             case "ghost" -> 0xB8C8E0;
@@ -148,7 +151,6 @@ public final class Coven {
             default -> 0x4A7A20;
         };
         int c2 = switch (id) {
-            case "imp" -> 0xFF8A20;
             case "werewolf" -> 0xD8C080;
             case "shadow_person" -> 0xF0F0F0;
             case "ghost" -> 0xFFFFFF;

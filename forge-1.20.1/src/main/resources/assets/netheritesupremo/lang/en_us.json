@@ -350,8 +350,6 @@
   "item.netheritesupremo.parasite_silverfish_spawn_egg": "Parasite Silverfish Spawn Egg",
   "entity.netheritesupremo.parasite_witch": "Parasite Witch",
   "item.netheritesupremo.parasite_witch_spawn_egg": "Parasite Witch Spawn Egg",
-  "entity.netheritesupremo.imp": "Imp",
-  "item.netheritesupremo.imp_spawn_egg": "Imp Spawn Egg",
   "entity.netheritesupremo.werewolf": "Werewolf",
   "item.netheritesupremo.werewolf_spawn_egg": "Werewolf Spawn Egg",
   "entity.netheritesupremo.shadow_person": "Shadow Person",
@@ -366,8 +364,6 @@
   "item.netheritesupremo.snake_spawn_egg": "Snake Spawn Egg",
   "entity.netheritesupremo.black_dog": "Black Dog",
   "item.netheritesupremo.black_dog_spawn_egg": "Black Dog Spawn Egg",
-  "entity.netheritesupremo.hellhound": "Hellhound",
-  "item.netheritesupremo.hellhound_spawn_egg": "Hellhound Spawn Egg",
   "entity.netheritesupremo.raven": "Raven",
   "item.netheritesupremo.raven_spawn_egg": "Raven Spawn Egg",
   "entity.netheritesupremo.owl": "Owl",
@@ -413,5 +409,9 @@
   "fortune.netheritesupremo.meet_dog": "A rabid beast will soon stumble upon you.",
   "fortune.netheritesupremo.thunderbolt": "A bright flash of light occludes my vision.",
   "fortune.netheritesupremo.meet_werewolf": "The moon calls something hungry from the woods.",
-  "fortune.netheritesupremo.curse": "Something wicked this way comes."
+  "fortune.netheritesupremo.curse": "Something wicked this way comes.",
+  "entity.netheritesupremo.dr_doom": "Dr. Doom",
+  "item.netheritesupremo.dr_doom_spawn_egg": "Dr. Doom Spawn Egg",
+  "entity.netheritesupremo.doom_bolt": "Doom Bolt",
+  "item.netheritesupremo.netherite_totem": "Netherite Totem"
 }
