@@ -224,6 +224,74 @@ public final class CovenRenderers {
                 pose.scale(2.0F, 2.0F, 2.0F);
             }
         });
+        event.registerEntityRenderer(Coven.TRIBE_CHIEF.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeChief, net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeChief>>(ctx,
+                new net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeChief>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.tribe.TribeChief entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/tribe_chief.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.tribe.TribeChief entity, PoseStack pose, float partialTick) {
+                pose.scale(1.3F, 1.3F, 1.3F);
+            }
+        });
+        event.registerEntityRenderer(Coven.TRIBE_MEMBER.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeMember, net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeMember>>(ctx,
+                new net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeMember>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.tribe.TribeMember entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/tribe_member.png");
+            }
+        });
+        event.registerEntityRenderer(Coven.CYCLOPS_SKELETON.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.cyclops.CyclopsSkeleton, net.minecraft.client.model.HumanoidModel<com.netheritesupremo.cyclops.CyclopsSkeleton>>(ctx,
+                new net.minecraft.client.model.HumanoidModel<com.netheritesupremo.cyclops.CyclopsSkeleton>(ctx.bakeLayer(ModelLayers.SKELETON)), 1.2F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.cyclops.CyclopsSkeleton entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/cyclops_skeleton.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.cyclops.CyclopsSkeleton entity, PoseStack pose, float partialTick) {
+                pose.scale(2.5F, 2.5F, 2.5F);
+            }
+        });
+        event.registerEntityRenderer(Coven.SCORPION.get(), ctx -> new MobRenderer<com.netheritesupremo.scorpion.Scorpion, ScorpionModel>(ctx,
+                new ScorpionModel(ctx.bakeLayer(ScorpionModel.LAYER)), 1.6F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.scorpion.Scorpion entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/scorpion.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.scorpion.Scorpion entity, PoseStack pose, float partialTick) {
+                pose.scale(2.2F, 2.2F, 2.2F);
+            }
+        });
+        event.registerEntityRenderer(Coven.SCORPION_BABY.get(), ctx -> new MobRenderer<com.netheritesupremo.scorpion.Scorpion, ScorpionModel>(ctx,
+                new ScorpionModel(ctx.bakeLayer(ScorpionModel.LAYER)), 0.4F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.scorpion.Scorpion entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/scorpion.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.scorpion.Scorpion entity, PoseStack pose, float partialTick) {
+                pose.scale(0.5F, 0.5F, 0.5F);
+            }
+        });
+        event.registerEntityRenderer(Coven.VENOM_BOLT.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<com.netheritesupremo.scorpion.VenomBolt>(ctx, 1.0F, true));
+        event.registerEntityRenderer(Coven.NETHER_FUSION.get(), ctx -> new MobRenderer<com.netheritesupremo.entity.NetherFusion, NetherFusionModel>(ctx,
+                new NetherFusionModel(ctx.bakeLayer(NetherFusionModel.LAYER)), 1.2F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.entity.NetherFusion entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/nether_fusion.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.entity.NetherFusion entity, PoseStack pose, float partialTick) {
+                pose.scale(1.6F, 1.6F, 1.6F);
+            }
+        });
         event.registerEntityRenderer(Coven.BROOM.get(), BroomRenderer::new);
     }
 
@@ -231,6 +299,8 @@ public final class CovenRenderers {
         event.registerLayerDefinition(CthulhuModel.LAYER, CthulhuModel::createLayer);
         event.registerLayerDefinition(GiantCrabModel.LAYER, GiantCrabModel::createLayer);
         event.registerLayerDefinition(CthulhuSonModel.LAYER, CthulhuSonModel::createLayer);
+        event.registerLayerDefinition(ScorpionModel.LAYER, ScorpionModel::createLayer);
+        event.registerLayerDefinition(NetherFusionModel.LAYER, NetherFusionModel::createLayer);
         event.registerLayerDefinition(CovenModels.HEAD, CovenModels.Head::createLayer);
         event.registerLayerDefinition(CovenModels.GNAT, CovenModels.Gnat::createLayer);
         event.registerLayerDefinition(CovenModels.ROOTER, CovenModels.Rooter::createLayer);

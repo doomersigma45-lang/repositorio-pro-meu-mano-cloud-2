@@ -82,6 +82,28 @@ public final class Coven {
     public static final RegistryObject<EntityType<ParasiteBomb>> PARASITE_BOMB = ENTITIES.register("parasite_bomb",
             () -> EntityType.Builder.<ParasiteBomb>of(ParasiteBomb::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10).build("parasite_bomb"));
 
+    public static final RegistryObject<EntityType<com.netheritesupremo.tribe.TribeChief>> TRIBE_CHIEF = ENTITIES.register("tribe_chief",
+            () -> EntityType.Builder.<com.netheritesupremo.tribe.TribeChief>of(com.netheritesupremo.tribe.TribeChief::new, MobCategory.MONSTER)
+                    .sized(0.8F, 2.5F).clientTrackingRange(10).build("tribe_chief"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.tribe.TribeMember>> TRIBE_MEMBER = ENTITIES.register("tribe_member",
+            () -> EntityType.Builder.<com.netheritesupremo.tribe.TribeMember>of(com.netheritesupremo.tribe.TribeMember::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).build("tribe_member"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.cyclops.CyclopsSkeleton>> CYCLOPS_SKELETON = ENTITIES.register("cyclops_skeleton",
+            () -> EntityType.Builder.<com.netheritesupremo.cyclops.CyclopsSkeleton>of(com.netheritesupremo.cyclops.CyclopsSkeleton::new, MobCategory.MONSTER)
+                    .sized(1.5F, 5.0F).clientTrackingRange(12).build("cyclops_skeleton"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.scorpion.Scorpion>> SCORPION = ENTITIES.register("scorpion",
+            () -> EntityType.Builder.<com.netheritesupremo.scorpion.Scorpion>of(com.netheritesupremo.scorpion.Scorpion::new, MobCategory.MONSTER)
+                    .sized(3.2F, 2.0F).clientTrackingRange(10).build("scorpion"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.scorpion.Scorpion>> SCORPION_BABY = ENTITIES.register("scorpion_baby",
+            () -> EntityType.Builder.<com.netheritesupremo.scorpion.Scorpion>of(com.netheritesupremo.scorpion.Scorpion::new, MobCategory.MONSTER)
+                    .sized(1.0F, 0.7F).clientTrackingRange(8).build("scorpion_baby"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.scorpion.VenomBolt>> VENOM_BOLT = ENTITIES.register("venom_bolt",
+            () -> EntityType.Builder.<com.netheritesupremo.scorpion.VenomBolt>of(com.netheritesupremo.scorpion.VenomBolt::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(2).build("venom_bolt"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.entity.NetherFusion>> NETHER_FUSION = ENTITIES.register("nether_fusion",
+            () -> EntityType.Builder.<com.netheritesupremo.entity.NetherFusion>of(com.netheritesupremo.entity.NetherFusion::new, MobCategory.MONSTER)
+                    .sized(1.6F, 3.4F).fireImmune().clientTrackingRange(12).updateInterval(2).build("nether_fusion"));
+
     // ------------------------------------------------------------------ itens e blocos
     public static final RegistryObject<Item> NETHERITE_TOTEM = ITEMS.register("netherite_totem",
             () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
@@ -96,6 +118,26 @@ public final class Coven {
     public static final RegistryObject<Item> CRAB_CLAW = ITEMS.register("crab_claw",
             () -> new com.netheritesupremo.item.CrabClawItem(new Item.Properties().stacksTo(1).durability(1000)
                     .rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> TRIBE_CHIEF_EGG = ITEMS.register("tribe_chief_spawn_egg",
+            () -> new ForgeSpawnEggItem(TRIBE_CHIEF, 0x96643C, 0xDC2828, new Item.Properties()));
+    public static final RegistryObject<Item> CYCLOPS_SKELETON_EGG = ITEMS.register("cyclops_skeleton_spawn_egg",
+            () -> new ForgeSpawnEggItem(CYCLOPS_SKELETON, 0xCDCDBE, 0xDC1E14, new Item.Properties()));
+    public static final RegistryObject<Item> SCORPION_EGG = ITEMS.register("scorpion_spawn_egg",
+            () -> new ForgeSpawnEggItem(SCORPION, 0x4A3A22, 0x8228C8, new Item.Properties()));
+    public static final RegistryObject<Item> NETHER_FUSION_EGG = ITEMS.register("nether_fusion_spawn_egg",
+            () -> new ForgeSpawnEggItem(NETHER_FUSION, 0x2B2B2F, 0xE03020, new Item.Properties()));
+    public static final RegistryObject<Item> TRIBE_STAFF = ITEMS.register("tribe_staff",
+            () -> new com.netheritesupremo.tribe.TribeStaffItem(new Item.Properties().stacksTo(1).durability(250)
+                    .rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> CYCLOPS_EYE = ITEMS.register("cyclops_eye",
+            () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(20).saturationMod(1.0F).alwaysEat().build()).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> SCORPION_VENOM = ITEMS.register("scorpion_venom",
+            () -> new com.netheritesupremo.scorpion.ScorpionVenomItem(new Item.Properties().stacksTo(16)
+                    .rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> JETPACK = ITEMS.register("jetpack",
+            () -> new net.minecraft.world.item.ArmorItem(com.netheritesupremo.jetpack.JetpackMaterial.INSTANCE,
+                    net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, new Item.Properties()));
     public static final RegistryObject<Item> BROOM_ITEM = ITEMS.register("broom", () -> new BroomItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Block> CRYSTAL_BALL = BLOCKS.register("crystal_ball",

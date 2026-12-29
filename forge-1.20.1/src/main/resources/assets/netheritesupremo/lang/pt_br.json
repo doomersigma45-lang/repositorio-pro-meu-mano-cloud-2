@@ -419,5 +419,22 @@
   "message.netheritesupremo.cthulhu_son_tamed": "Você venceu! O Filho do Cthulhu agora é seu pet (clique direito para montar, agachado + clique direito para sentar).",
   "entity.netheritesupremo.giant_crab": "Gigant Crab",
   "item.netheritesupremo.giant_crab_spawn_egg": "Ovo de Geração de Gigant Crab",
-  "item.netheritesupremo.crab_claw": "Garra do Caranguejo"
+  "item.netheritesupremo.crab_claw": "Garra do Caranguejo",
+  "entity.netheritesupremo.tribe_chief": "Líder da Tribo",
+  "entity.netheritesupremo.tribe_member": "Ajudante da Tribo",
+  "entity.netheritesupremo.cyclops_skeleton": "Esqueleto Ciclope",
+  "entity.netheritesupremo.scorpion": "Escorpião Gigante",
+  "entity.netheritesupremo.scorpion_baby": "Filhote de Escorpião",
+  "entity.netheritesupremo.venom_bolt": "Projétil Venenoso",
+  "entity.netheritesupremo.nether_fusion": "Fusão do Nether",
+  "item.netheritesupremo.tribe_chief_spawn_egg": "Ovo de Geração do Líder da Tribo",
+  "item.netheritesupremo.cyclops_skeleton_spawn_egg": "Ovo de Geração do Esqueleto Ciclope",
+  "item.netheritesupremo.scorpion_spawn_egg": "Ovo de Geração do Escorpião Gigante",
+  "item.netheritesupremo.nether_fusion_spawn_egg": "Ovo de Geração da Fusão do Nether",
+  "item.netheritesupremo.tribe_staff": "Cajado da Tribo",
+  "item.netheritesupremo.cyclops_eye": "Olho do Ciclope",
+  "item.netheritesupremo.scorpion_venom": "Veneno de Escorpião",
+  "item.netheritesupremo.jetpack": "Jetpack",
+  "effect.netheritesupremo.scorpion_venom": "Veneno de Escorpião",
+  "message.netheritesupremo.dragon_second_form": "O Ender Dragon entrou na segunda forma!"
 }

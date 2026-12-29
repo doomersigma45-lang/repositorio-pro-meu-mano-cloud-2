@@ -26,6 +26,12 @@ public final class CovenBusEvents {
         event.put(Coven.CTHULHU.get(), com.netheritesupremo.cthulhu.Cthulhu.createAttributes().build());
         event.put(Coven.CTHULHU_SON.get(), com.netheritesupremo.cthulhu.CthulhuSon.createAttributes().build());
         event.put(Coven.GIANT_CRAB.get(), com.netheritesupremo.crab.GiantCrab.createAttributes().build());
+        event.put(Coven.TRIBE_CHIEF.get(), com.netheritesupremo.tribe.TribeChief.createAttributes().build());
+        event.put(Coven.TRIBE_MEMBER.get(), com.netheritesupremo.tribe.TribeMember.createAttributes().build());
+        event.put(Coven.CYCLOPS_SKELETON.get(), com.netheritesupremo.cyclops.CyclopsSkeleton.createAttributes().build());
+        event.put(Coven.SCORPION.get(), com.netheritesupremo.scorpion.Scorpion.createBossAttributes().build());
+        event.put(Coven.SCORPION_BABY.get(), com.netheritesupremo.scorpion.Scorpion.createBabyAttributes().build());
+        event.put(Coven.NETHER_FUSION.get(), com.netheritesupremo.entity.NetherFusion.createFusionAttributes().build());
         event.put(Coven.SNAKE.get(), CovenMob.createAttributes(CovenMob.Kind.SNAKE).build());
         event.put(Coven.BLACK_DOG.get(), CovenDog.createBlackDogAttributes().build());
         event.put(Coven.RAVEN.get(), CovenBird.createBirdAttributes().build());
@@ -50,6 +56,13 @@ public final class CovenBusEvents {
                         && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
                         && (level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) || level.getBlockState(pos).isAir())
                         && (level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER) || level.getBlockState(pos.above()).isAir()),
+                SpawnPlacementRegisterEvent.Operation.OR);
+        night(event, Coven.CYCLOPS_SKELETON.get());
+        event.register(Coven.SCORPION.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> random.nextInt(8) == 0 && Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.OR);
+        event.register(Coven.TRIBE_CHIEF.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> random.nextInt(10) == 0 && Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.OR);
         night(event, Coven.SHADOW_PERSON.get());
         night(event, Coven.GHOST.get());

@@ -1229,6 +1229,16 @@ def main():
             # 1.90.1: vida real do Cthulhu e do filho (nao 1024)
             gcmd("data get entity @e[type=netheritesupremo:cthulhu,limit=1] Health")
             gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] Health")
+            r.cmd("forceload add 1790 850 1830 890")
+            time.sleep(2)
+            for n,t2 in [("tribe_chief","1800"),("cyclops_skeleton","1804"),("scorpion","1808"),("nether_fusion","1812")]:
+                gcmd(f"summon netheritesupremo:{n} {t2} 62 872 {{NoAI:1b,Tags:[\"x191\"]}}")
+            gcmd("summon netheritesupremo:tribe_member 1816 62 872 {NoAI:1b,Tags:[\"x191\"]}")
+            gcmd("summon netheritesupremo:scorpion_baby 1820 62 872 {NoAI:1b,Tags:[\"x191\"]}")
+            time.sleep(3)
+            for n in ["tribe_chief","cyclops_skeleton","scorpion","nether_fusion","tribe_member","scorpion_baby"]:
+                gcmd(f"execute unless entity @e[type=netheritesupremo:{n},tag=x191] run say ERRO: {n} nao surgiu")
+            gcmd("kill @e[tag=x191]")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

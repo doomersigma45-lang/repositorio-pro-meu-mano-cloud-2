@@ -419,5 +419,22 @@
   "message.netheritesupremo.cthulhu_son_tamed": "You won! Cthulhu's Son is now your pet (right-click to ride, sneak + right-click to sit).",
   "entity.netheritesupremo.giant_crab": "Gigant Crab",
   "item.netheritesupremo.giant_crab_spawn_egg": "Gigant Crab Spawn Egg",
-  "item.netheritesupremo.crab_claw": "Crab Claw"
+  "item.netheritesupremo.crab_claw": "Crab Claw",
+  "entity.netheritesupremo.tribe_chief": "Tribe Chief",
+  "entity.netheritesupremo.tribe_member": "Tribe Helper",
+  "entity.netheritesupremo.cyclops_skeleton": "Cyclops Skeleton",
+  "entity.netheritesupremo.scorpion": "Giant Scorpion",
+  "entity.netheritesupremo.scorpion_baby": "Scorpion Hatchling",
+  "entity.netheritesupremo.venom_bolt": "Venom Bolt",
+  "entity.netheritesupremo.nether_fusion": "Nether Fusion",
+  "item.netheritesupremo.tribe_chief_spawn_egg": "Tribe Chief Spawn Egg",
+  "item.netheritesupremo.cyclops_skeleton_spawn_egg": "Cyclops Skeleton Spawn Egg",
+  "item.netheritesupremo.scorpion_spawn_egg": "Giant Scorpion Spawn Egg",
+  "item.netheritesupremo.nether_fusion_spawn_egg": "Nether Fusion Spawn Egg",
+  "item.netheritesupremo.tribe_staff": "Tribe Staff",
+  "item.netheritesupremo.cyclops_eye": "Cyclops Eye",
+  "item.netheritesupremo.scorpion_venom": "Scorpion Venom",
+  "item.netheritesupremo.jetpack": "Jetpack",
+  "effect.netheritesupremo.scorpion_venom": "Scorpion Venom",
+  "message.netheritesupremo.dragon_second_form": "The Ender Dragon entered its second form!"
 }

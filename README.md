@@ -695,3 +695,12 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ### Vida do Dr. Doom (1.90.3)
 **Não testado no jogo.** O **Dr. Doom** agora tem **753.000 de vida** (vida real, usando o teto de vida elevado do 1.90.2). Continua com 5000 de dano, totem de netherite (revive uma vez) e imunidade a dano infinito. Doom já existentes em mundos salvos mantêm a vida guardada antiga; use um novo.
+
+### Novos bosses, Dragão fase 2 e Jetpack (1.91.0)
+**Não testado no jogo.** Modelos, texturas (desenhadas por código) e números são meus (IA).
+- **Líder da Tribo** (ovo, selva/savana): 300 de vida, 6 de dano. Solta saraivada de 6 flechas envenenadas, invoca até 8 ajudantes (arqueiros e guerreiros de espada de pedra) e regenera a vida deles. Drop: **Cajado da Tribo** (botão direito regenera você, jogadores próximos e seus pets; recarga 15 s).
+- **Esqueleto Ciclope** (5 blocos, noite/cavernas escuras): 450 de vida, 12 de dano, laser pelo olho, agarra e "come" o oponente, queima no sol e foge de luz/fogo. Drop: **Olho do Ciclope** (restaura toda a fome).
+- **Escorpião Gigante** (deserto/badlands): 240 de vida, 7 de dano, arremessa o jogador, cospe projéteis venenosos e solta filhotes. Drop: **Veneno de Escorpião** (efeito sem duração, dobro do dano do veneno, só sai ao morrer ou beber leite; clique direito em um alvo para aplicar).
+- **Ender Dragon, segunda forma**: com 50% de vida cura 25%, causa 2,5x de dano, investe no jogador e solta várias bolas de fogo do dragão.
+- **Fusão do Nether** (só ovo, sem corpo de player): fusão de Cavaleiro de Netherite + Netherbot, 1000 de vida, voa, laser, totem, invoca cavaleiros. Drop: blocos de ferro, netherite e redstone.
+- **Jetpack** (slot do peitoral): voa como no criativo, um pouco mais lento, com partículas de fogo. Receita: barras de ferro + bloco de redstone no centro. A textura de armadura é simples.

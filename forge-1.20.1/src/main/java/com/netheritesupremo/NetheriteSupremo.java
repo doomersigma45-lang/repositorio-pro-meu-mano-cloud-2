@@ -76,6 +76,14 @@ public class NetheriteSupremo {
             event.accept(com.netheritesupremo.coven.Coven.CTHULHU_SON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.GIANT_CRAB_EGG);
             event.accept(com.netheritesupremo.coven.Coven.CRAB_CLAW);
+            event.accept(com.netheritesupremo.coven.Coven.TRIBE_CHIEF_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.CYCLOPS_SKELETON_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.SCORPION_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.NETHER_FUSION_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.TRIBE_STAFF);
+            event.accept(com.netheritesupremo.coven.Coven.CYCLOPS_EYE);
+            event.accept(com.netheritesupremo.coven.Coven.SCORPION_VENOM);
+            event.accept(com.netheritesupremo.coven.Coven.JETPACK);
             event.accept(com.netheritesupremo.coven.Coven.SHADOW_PERSON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.GHOST_EGG);
             event.accept(com.netheritesupremo.coven.Coven.DEMON_EGG);

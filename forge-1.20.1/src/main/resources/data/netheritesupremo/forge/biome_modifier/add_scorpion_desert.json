@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:desert",
+  "spawners": {
+    "type": "netheritesupremo:scorpion",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
