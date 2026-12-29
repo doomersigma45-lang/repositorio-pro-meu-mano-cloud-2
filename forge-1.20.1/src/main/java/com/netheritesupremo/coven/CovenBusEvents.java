@@ -23,6 +23,7 @@ public final class CovenBusEvents {
         event.put(Coven.DEMON.get(), CovenMob.createAttributes(CovenMob.Kind.DEMON).build());
         event.put(Coven.CAMBION.get(), CovenMob.createAttributes(CovenMob.Kind.CAMBION).build());
         event.put(Coven.DR_DOOM.get(), com.netheritesupremo.doom.DrDoom.createAttributes().build());
+        event.put(Coven.CTHULHU.get(), com.netheritesupremo.cthulhu.Cthulhu.createAttributes().build());
         event.put(Coven.SNAKE.get(), CovenMob.createAttributes(CovenMob.Kind.SNAKE).build());
         event.put(Coven.BLACK_DOG.get(), CovenDog.createBlackDogAttributes().build());
         event.put(Coven.RAVEN.get(), CovenBird.createBirdAttributes().build());
@@ -37,6 +38,10 @@ public final class CovenBusEvents {
 
     @SubscribeEvent
     public static void onSpawnPlacements(SpawnPlacementRegisterEvent event) {
+        event.register(Coven.CTHULHU.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
+                (type, level, reason, pos, random) -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
+                        && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER) && random.nextInt(3) == 0,
+                SpawnPlacementRegisterEvent.Operation.OR);
         night(event, Coven.SHADOW_PERSON.get());
         night(event, Coven.GHOST.get());
         event.register(Coven.BLACK_DOG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

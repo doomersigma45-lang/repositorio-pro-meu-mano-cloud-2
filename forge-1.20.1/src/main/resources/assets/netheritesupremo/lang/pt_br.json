@@ -409,5 +409,8 @@
   "entity.netheritesupremo.dr_doom": "Dr. Doom",
   "item.netheritesupremo.dr_doom_spawn_egg": "Ovo de Geração de Dr. Doom",
   "entity.netheritesupremo.doom_bolt": "Projétil do Doom",
-  "item.netheritesupremo.netherite_totem": "Totem de Netherite"
+  "item.netheritesupremo.netherite_totem": "Totem de Netherite",
+  "entity.netheritesupremo.cthulhu": "Cthulhu",
+  "item.netheritesupremo.cthulhu_spawn_egg": "Ovo de Geração de Cthulhu",
+  "message.netheritesupremo.cthulhu_awake": "Cthulhu acordou!"
 }

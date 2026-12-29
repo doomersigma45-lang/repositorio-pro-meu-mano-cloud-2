@@ -1194,6 +1194,21 @@ def main():
             gcmd("execute unless entity @e[type=netheritesupremo:strongest_zombie,tag=szfight] run say ERRO: strongest_zombie nao existe")
             gcmd("data get entity @e[type=netheritesupremo:strongest_zombie,tag=szfight,limit=1] SzFight")
             gcmd("attribute @e[type=netheritesupremo:strongest_zombie,tag=szfight,limit=1] minecraft:generic.max_health get")
+            # 1.88.0: Cthulhu (dormindo, acorda com explosao) e Dr. Doom imune a /kill
+            r.cmd("forceload add 1790 850 1830 890")
+            time.sleep(2)
+            r.cmd("summon netheritesupremo:cthulhu 1800 62 872 {NoAI:1b,Dormant:1b}")
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:cthulhu] run say ERRO: cthulhu nao existe")
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu,limit=1] Dormant")
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu,limit=1] CthulhuPool")
+            r.cmd("summon minecraft:tnt 1800 62 880 {Fuse:5}")
+            time.sleep(3)
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu,limit=1] Dormant")
+            r.cmd("kill @e[type=netheritesupremo:dr_doom]")
+            time.sleep(1)
+            gcmd("execute unless entity @e[type=netheritesupremo:dr_doom] run say ERRO: dr_doom morreu com /kill")
+            gcmd("data get entity @e[type=netheritesupremo:dr_doom,limit=1] DoomTotemUsed")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

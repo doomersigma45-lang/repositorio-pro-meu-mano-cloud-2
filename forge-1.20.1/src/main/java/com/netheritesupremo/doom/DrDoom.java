@@ -14,6 +14,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -39,18 +43,21 @@ import net.minecraftforge.common.ForgeHooks;
 import org.joml.Vector3f;
 
 /**
- * Dr. Doom: boss com 75000 de vida e 5000 de dano. O atributo de vida do jogo para em 1024 e o de dano em 2048, entao
- * a vida real e uma reserva propria ({@link #POOL_MAX}) e o dano e aplicado direto. Habilidades: explosoes, projeteis
- * verdes que ignoram armadura, raio que destroi construcoes, telecinese, agarrar e arremessar.
+ * Dr. Doom: boss com 1024 de vida e 5000 de dano (o dano e aplicado direto, pois o atributo para em 2048). Imune a
+ * dano infinito (/kill, void, valores absurdos) e carrega um Totem de Netherite: na primeira morte revive com a vida
+ * cheia. Habilidades: explosoes, projeteis verdes que ignoram armadura, raio que destroi construcoes, telecinese,
+ * agarrar e arremessar.
  */
 public class DrDoom extends Monster {
-    public static final double POOL_MAX = 75000.0D;
+    public static final double POOL_MAX = 1024.0D;
+    private static final float INFINITE_DAMAGE = 1.0E7F;
     public static final float MELEE_DAMAGE = 5000.0F;
     private static final double BEAM_RANGE = 64.0D;
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.GREEN,
             BossEvent.BossBarOverlay.NOTCHED_20);
     private double pool = POOL_MAX;
+    private boolean totemUsed;
     private int cooldown = 80;
     @Nullable
     private LivingEntity held;
@@ -63,6 +70,8 @@ public class DrDoom extends Monster {
         super(type, level);
         this.xpReward = 5000;
         this.setPersistenceRequired();
+        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Coven.NETHERITE_TOTEM.get()));
+        this.setDropChance(EquipmentSlot.OFFHAND, 0.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -92,14 +101,14 @@ public class DrDoom extends Monster {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)
+        return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)
                 || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypeTags.IS_DROWNING) || super.isInvulnerableTo(source);
     }
 
     @Override
     protected void actuallyHurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
-            return;
+        if (this.isInvulnerableTo(source) || Float.isNaN(amount) || Float.isInfinite(amount) || amount >= INFINITE_DAMAGE) {
+            return; // dano infinito nao faz nada
         }
         amount = ForgeHooks.onLivingHurt(this, source, amount);
         if (amount <= 0.0F) {
@@ -113,11 +122,30 @@ public class DrDoom extends Monster {
         this.getCombatTracker().recordDamage(source, amount);
         this.pool -= amount;
         if (this.pool <= 0.0D) {
+            if (!this.totemUsed) {
+                this.useTotem();
+                return;
+            }
             this.pool = 0.0D;
             super.actuallyHurt(source, 1.0E9F);
         } else {
             this.setHealth(Math.max(1.0F, (float) (this.pool / POOL_MAX) * this.getMaxHealth()));
         }
+    }
+
+    /** O Totem de Netherite dele: revive uma vez com a vida cheia e efeitos fortes. */
+    private void useTotem() {
+        this.totemUsed = true;
+        this.pool = POOL_MAX;
+        this.setHealth(this.getMaxHealth());
+        this.removeAllEffects();
+        this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 3));
+        this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 3));
+        this.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 9));
+        this.setAbsorptionAmount(40.0F);
+        this.invulnerableTime = 60;
+        this.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        this.level().broadcastEntityEvent(this, (byte) 35);
     }
 
     @Override
@@ -309,13 +337,18 @@ public class DrDoom extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putDouble("DoomPool", this.pool);
+        tag.putBoolean("DoomTotemUsed", this.totemUsed);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.totemUsed = tag.getBoolean("DoomTotemUsed");
+        if (this.totemUsed) {
+            this.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        }
         if (tag.contains("DoomPool")) {
-            this.pool = tag.getDouble("DoomPool");
+            this.pool = Math.min(POOL_MAX, tag.getDouble("DoomPool"));
             this.setHealth(Math.max(1.0F, (float) (this.pool / POOL_MAX) * this.getMaxHealth()));
         }
     }

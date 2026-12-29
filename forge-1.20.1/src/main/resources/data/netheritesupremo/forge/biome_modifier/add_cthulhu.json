@@ -1,0 +1,1 @@
+{"type": "forge:add_spawns", "biomes": ["sistemasolar:plutao_coracao_tombaugh", "sistemasolar:plutao_terra_escura_cthulhu"], "spawners": {"type": "netheritesupremo:cthulhu", "weight": 1, "minCount": 1, "maxCount": 1}}
