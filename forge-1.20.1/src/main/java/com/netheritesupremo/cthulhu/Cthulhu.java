@@ -80,7 +80,7 @@ public class Cthulhu extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1024.0D)
+                .add(Attributes.MAX_HEALTH, POOL_MAX)
                 .add(Attributes.ATTACK_DAMAGE, 2048.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.5D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
@@ -106,12 +106,6 @@ public class Cthulhu extends Monster {
     public void setDormant(boolean dormant) {
         this.entityData.set(DORMANT, dormant);
         this.bossEvent.setVisible(!dormant);
-    }
-
-    /** A vida real e a reserva propria: o atributo do jogo para em 1024, entao o maximo e informado direto. */
-    @Override
-    public float getMaxHealth() {
-        return (float) POOL_MAX;
     }
 
     public double getPool() {

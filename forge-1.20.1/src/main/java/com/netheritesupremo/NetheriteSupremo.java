@@ -19,6 +19,7 @@ public class NetheriteSupremo {
     public static final String MODID = "netheritesupremo";
 
     public NetheriteSupremo() {
+        AttributeCaps.raiseMaxHealth();
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITIES.register(modBus);
         com.netheritesupremo.registry.ModBlocks.BLOCKS.register(modBus);
