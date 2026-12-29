@@ -416,5 +416,8 @@
   "entity.netheritesupremo.cthulhu_son": "Cthulhu's Son",
   "item.netheritesupremo.cthulhu_son_spawn_egg": "Cthulhu's Son Spawn Egg",
   "message.netheritesupremo.cthulhu_son_appears": "Cthulhu's Son has appeared! Defeat him in a fight to tame him.",
-  "message.netheritesupremo.cthulhu_son_tamed": "You won! Cthulhu's Son is now your pet (right-click to ride, sneak + right-click to sit)."
+  "message.netheritesupremo.cthulhu_son_tamed": "You won! Cthulhu's Son is now your pet (right-click to ride, sneak + right-click to sit).",
+  "entity.netheritesupremo.giant_crab": "Gigant Crab",
+  "item.netheritesupremo.giant_crab_spawn_egg": "Gigant Crab Spawn Egg",
+  "item.netheritesupremo.crab_claw": "Crab Claw"
 }

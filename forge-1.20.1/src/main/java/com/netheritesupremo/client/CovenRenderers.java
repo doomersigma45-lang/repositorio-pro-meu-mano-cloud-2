@@ -212,11 +212,24 @@ public final class CovenRenderers {
                 pose.scale(3.37F, 3.37F, 3.37F); // 8 blocos de altura
             }
         });
+        event.registerEntityRenderer(Coven.GIANT_CRAB.get(), ctx -> new MobRenderer<com.netheritesupremo.crab.GiantCrab, GiantCrabModel>(ctx,
+                new GiantCrabModel(ctx.bakeLayer(GiantCrabModel.LAYER)), 1.8F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.crab.GiantCrab entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/giant_crab.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.crab.GiantCrab entity, PoseStack pose, float partialTick) {
+                pose.scale(2.0F, 2.0F, 2.0F);
+            }
+        });
         event.registerEntityRenderer(Coven.BROOM.get(), BroomRenderer::new);
     }
 
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CthulhuModel.LAYER, CthulhuModel::createLayer);
+        event.registerLayerDefinition(GiantCrabModel.LAYER, GiantCrabModel::createLayer);
         event.registerLayerDefinition(CthulhuSonModel.LAYER, CthulhuSonModel::createLayer);
         event.registerLayerDefinition(CovenModels.HEAD, CovenModels.Head::createLayer);
         event.registerLayerDefinition(CovenModels.GNAT, CovenModels.Gnat::createLayer);

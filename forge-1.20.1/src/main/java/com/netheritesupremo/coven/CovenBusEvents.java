@@ -25,6 +25,7 @@ public final class CovenBusEvents {
         event.put(Coven.DR_DOOM.get(), com.netheritesupremo.doom.DrDoom.createAttributes().build());
         event.put(Coven.CTHULHU.get(), com.netheritesupremo.cthulhu.Cthulhu.createAttributes().build());
         event.put(Coven.CTHULHU_SON.get(), com.netheritesupremo.cthulhu.CthulhuSon.createAttributes().build());
+        event.put(Coven.GIANT_CRAB.get(), com.netheritesupremo.crab.GiantCrab.createAttributes().build());
         event.put(Coven.SNAKE.get(), CovenMob.createAttributes(CovenMob.Kind.SNAKE).build());
         event.put(Coven.BLACK_DOG.get(), CovenDog.createBlackDogAttributes().build());
         event.put(Coven.RAVEN.get(), CovenBird.createBirdAttributes().build());
@@ -42,6 +43,13 @@ public final class CovenBusEvents {
         event.register(Coven.CTHULHU.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                 (type, level, reason, pos, random) -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                         && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER) && random.nextInt(3) == 0,
+                SpawnPlacementRegisterEvent.Operation.OR);
+        event.register(Coven.GIANT_CRAB.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> random.nextInt(6) == 0
+                        && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) > 0
+                        && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+                        && (level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) || level.getBlockState(pos).isAir())
+                        && (level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER) || level.getBlockState(pos.above()).isAir()),
                 SpawnPlacementRegisterEvent.Operation.OR);
         night(event, Coven.SHADOW_PERSON.get());
         night(event, Coven.GHOST.get());

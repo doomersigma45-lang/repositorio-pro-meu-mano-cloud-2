@@ -416,5 +416,8 @@
   "entity.netheritesupremo.cthulhu_son": "Filho do Cthulhu",
   "item.netheritesupremo.cthulhu_son_spawn_egg": "Ovo de Geração de Filho do Cthulhu",
   "message.netheritesupremo.cthulhu_son_appears": "O Filho do Cthulhu surgiu! Vença-o numa luta para domesticá-lo.",
-  "message.netheritesupremo.cthulhu_son_tamed": "Você venceu! O Filho do Cthulhu agora é seu pet (clique direito para montar, agachado + clique direito para sentar)."
+  "message.netheritesupremo.cthulhu_son_tamed": "Você venceu! O Filho do Cthulhu agora é seu pet (clique direito para montar, agachado + clique direito para sentar).",
+  "entity.netheritesupremo.giant_crab": "Gigant Crab",
+  "item.netheritesupremo.giant_crab_spawn_egg": "Ovo de Geração de Gigant Crab",
+  "item.netheritesupremo.crab_claw": "Garra do Caranguejo"
 }

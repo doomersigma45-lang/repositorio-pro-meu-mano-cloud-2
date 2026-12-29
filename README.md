@@ -683,3 +683,9 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - **Novo Cthulhu (pai)**: peitoral e barriga menores e **oito tentáculos no lugar das pernas** (textura nova). Mantém tudo do 1.88.0 (dormir em Plutão, ritual, raios, telecinese, feixe com explosão 240x122, voar, atravessar e quebrar blocos).
 - **O filho só surge quando o pai é derrotado** (no lugar onde ele morre), selvagem e agressivo contra quem o enfrentou. **Ele não morre para quem o enfrenta**: quando a vida dele chega a 0, quem deu o golpe final vira o **dono**, ele **recupera toda a vida** e vira **pet**. (`/kill` e void ainda o matam.)
 - **Pet**: segue o dono voando, ataca quem o dono ataca ou quem o machuca, teleporta se ficar a mais de 80 blocos, o dono não o machuca. **Clique direito** (dono) = **montar** e voar na direção em que você olha (W/S frente e trás, A/D lado). **Agachado + clique direito** = sentar/levantar.
+
+### Gigant Crab e Garra do Caranguejo (1.90.0)
+**Não testado no jogo.** Modelo, textura (corpo vermelho/laranja, rosto branco com manchas, olhos em haste, uma garra grande de mandíbula e outra levantada) e números são meus (IA), inspirados na imagem enviada.
+- **Gigant Crab** (mini-boss, ovo `giant_crab_spawn_egg`): **250 de vida, 9 de dano**, armadura 8. **Anda debaixo da água** (pelo fundo, um pouco mais rápido na água), **escala paredes** (como aranha) e **respira na água e em terra**. Tem barra de vida vermelha. **Surge em praias e oceanos** (raro, só onde chega luz do céu: praia e fundo raso).
+- **Drop**: sempre dropa a **Garra do Caranguejo**.
+- **Garra do Caranguejo**: **9,7 de dano** na mão (velocidade de ataque de espada lenta) e **botão direito puxa o oponente** na mira (até 24 blocos) até você, com recarga de 1,5 s. 1000 de durabilidade.

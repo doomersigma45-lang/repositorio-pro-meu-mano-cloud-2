@@ -1218,6 +1218,14 @@ def main():
             gcmd("execute unless entity @e[type=netheritesupremo:cthulhu_son,tag=son1] run say ERRO: filho selvagem morreu sem ser domesticado")
             gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] SonPool")
             gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] Owner")
+            # 1.90.0: Gigant Crab e Garra do Caranguejo
+            r.cmd("summon netheritesupremo:giant_crab 1820 62 872 {NoAI:1b,Tags:[\"crab1\"]}")
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:giant_crab,tag=crab1] run say ERRO: giant_crab nao existe")
+            gcmd("attribute @e[type=netheritesupremo:giant_crab,tag=crab1,limit=1] minecraft:generic.max_health get")
+            r.cmd("loot spawn 1820 70 880 loot netheritesupremo:entities/giant_crab")
+            time.sleep(1)
+            gcmd("execute unless entity @e[type=minecraft:item,nbt={Item:{id:\"netheritesupremo:crab_claw\"}}] run say ERRO: garra nao dropou")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []
