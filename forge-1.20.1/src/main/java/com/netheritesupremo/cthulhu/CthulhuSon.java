@@ -80,12 +80,18 @@ public class CthulhuSon extends TamableAnimal {
         return null;
     }
 
+    /** A vida real e a reserva propria: o atributo do jogo para em 1024, entao o maximo e informado direto. */
+    @Override
+    public float getMaxHealth() {
+        return (float) POOL_MAX;
+    }
+
     public double getPool() {
         return this.pool;
     }
 
     private void updateHealthBar() {
-        this.setHealth(Math.max(1.0F, (float) (this.pool / POOL_MAX) * this.getMaxHealth()));
+        this.setHealth(Math.max(1.0F, (float) this.pool));
         this.bossEvent.setProgress((float) (this.pool / POOL_MAX));
         this.bossEvent.setVisible(!this.isTame());
     }

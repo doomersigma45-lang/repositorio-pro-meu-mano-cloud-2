@@ -1226,6 +1226,9 @@ def main():
             r.cmd("loot spawn 1820 70 880 loot netheritesupremo:entities/giant_crab")
             time.sleep(1)
             gcmd("execute unless entity @e[type=minecraft:item,nbt={Item:{id:\"netheritesupremo:crab_claw\"}}] run say ERRO: garra nao dropou")
+            # 1.90.1: vida real do Cthulhu e do filho (nao 1024)
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu,limit=1] Health")
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] Health")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

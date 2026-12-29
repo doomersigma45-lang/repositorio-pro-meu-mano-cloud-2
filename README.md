@@ -689,3 +689,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - **Gigant Crab** (mini-boss, ovo `giant_crab_spawn_egg`): **250 de vida, 9 de dano**, armadura 8. **Anda debaixo da água** (pelo fundo, um pouco mais rápido na água), **escala paredes** (como aranha) e **respira na água e em terra**. Tem barra de vida vermelha. **Surge em praias e oceanos** (raro, só onde chega luz do céu: praia e fundo raso).
 - **Drop**: sempre dropa a **Garra do Caranguejo**.
 - **Garra do Caranguejo**: **9,7 de dano** na mão (velocidade de ataque de espada lenta) e **botão direito puxa o oponente** na mira (até 24 blocos) até você, com recarga de 1,5 s. 1000 de durabilidade.
+
+### Vida real do Cthulhu e do Filho (1.90.1)
+**Não testado no jogo.** O jogo limita o atributo de vida a 1024, então o Cthulhu e o Filho do Cthulhu mostravam 1024 de vida. Agora a **vida real** (`Health`) é a própria reserva deles: **Cthulhu 1.000.000** e **Filho do Cthulhu 250.000** (o máximo também é informado assim). O **Dr. Doom** continua com 1024, como pedido no 1.88.0.

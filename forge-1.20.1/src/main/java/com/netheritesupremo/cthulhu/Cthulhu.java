@@ -108,6 +108,12 @@ public class Cthulhu extends Monster {
         this.bossEvent.setVisible(!dormant);
     }
 
+    /** A vida real e a reserva propria: o atributo do jogo para em 1024, entao o maximo e informado direto. */
+    @Override
+    public float getMaxHealth() {
+        return (float) POOL_MAX;
+    }
+
     public double getPool() {
         return this.pool;
     }
@@ -175,7 +181,7 @@ public class Cthulhu extends Monster {
             this.pool = 0.0D;
             super.actuallyHurt(source, 1.0E9F);
         } else {
-            this.setHealth(Math.max(1.0F, (float) (this.pool / POOL_MAX) * this.getMaxHealth()));
+            this.setHealth(Math.max(1.0F, (float) this.pool));
         }
     }
 
@@ -465,7 +471,7 @@ public class Cthulhu extends Monster {
         this.setDormant(tag.getBoolean("Dormant"));
         if (tag.contains("CthulhuPool")) {
             this.pool = Math.min(POOL_MAX, tag.getDouble("CthulhuPool"));
-            this.setHealth(Math.max(1.0F, (float) (this.pool / POOL_MAX) * this.getMaxHealth()));
+            this.setHealth(Math.max(1.0F, (float) this.pool));
         }
     }
 }
