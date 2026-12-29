@@ -1,6 +1,5 @@
 package com.netheritesupremo.coven;
 
-import com.netheritesupremo.parasite.ParasiteLeapGoal;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -43,7 +42,6 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class CovenMob extends Monster {
     public enum Kind {
-        WEREWOLF(60, 9, 0.36D, 1.1F, false, false, 0),
         SHADOW_PERSON(26, 5, 0.3D, 1.0F, false, false, 0),
         GHOST(22, 4, 0.25D, 1.0F, false, false, 0),
         DEMON(260, 15, 0.3D, 1.5F, true, true, 70),
@@ -111,11 +109,7 @@ public class CovenMob extends Monster {
         // registerGoals roda dentro do construtor da superclasse, quando "kind" ainda nao existe: decide pelo tipo.
         boolean ghost = this.getType() == Coven.GHOST.get();
         boolean snake = this.getType() == Coven.SNAKE.get();
-        boolean wolf = this.getType() == Coven.WEREWOLF.get();
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        if (wolf) {
-            this.goalSelector.addGoal(2, new ParasiteLeapGoal(this, 0.7D, 50));
-        }
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, false));
         if (ghost) {
             this.goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 1.0D));
@@ -171,10 +165,6 @@ public class CovenMob extends Monster {
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity victim) {
             switch (this.kind) {
-                case WEREWOLF -> {
-                    victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-                    this.heal(2.0F);
-                }
                 case SHADOW_PERSON -> curse(victim, Coven.CURSE_DARKNESS, 300);
                 case GHOST -> {
                     curse(victim, Coven.CURSE_PARANOIA, 300);
@@ -259,7 +249,6 @@ public class CovenMob extends Monster {
             return null;
         }
         return switch (this.kind) {
-            case WEREWOLF -> SoundEvents.WOLF_GROWL;
             case SHADOW_PERSON -> SoundEvents.ENDERMAN_AMBIENT;
             case GHOST -> SoundEvents.PHANTOM_AMBIENT;
             case DEMON -> SoundEvents.RAVAGER_AMBIENT;

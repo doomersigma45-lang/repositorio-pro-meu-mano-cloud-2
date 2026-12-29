@@ -46,7 +46,6 @@ public final class CovenRenderers {
 
     private static ResourceLocation textureOf(CovenMob.Kind kind) {
         return switch (kind) {
-            case WEREWOLF -> CovenTextures.WEREWOLF;
             case SHADOW_PERSON -> CovenTextures.SHADOW_PERSON;
             case GHOST -> CovenTextures.GHOST;
             case DEMON -> CovenTextures.DEMON;
@@ -82,7 +81,6 @@ public final class CovenRenderers {
     }
 
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        humanoid(event, Coven.WEREWOLF);
         humanoid(event, Coven.SHADOW_PERSON);
         humanoid(event, Coven.GHOST);
         humanoid(event, Coven.DEMON);

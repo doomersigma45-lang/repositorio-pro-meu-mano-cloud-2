@@ -36,7 +36,6 @@ public final class Coven {
     public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, NetheriteSupremo.MODID);
 
     // ------------------------------------------------------------------ criaturas do covil
-    public static final RegistryObject<EntityType<CovenMob>> WEREWOLF = mob("werewolf", CovenMob.Kind.WEREWOLF, 0.7F, 2.1F, 0x3B2A1E, 0xD8C080);
     public static final RegistryObject<EntityType<CovenMob>> SHADOW_PERSON = mob("shadow_person", CovenMob.Kind.SHADOW_PERSON, 0.6F, 1.95F, 0x050507, 0xF0F0F0);
     public static final RegistryObject<EntityType<CovenMob>> GHOST = mob("ghost", CovenMob.Kind.GHOST, 0.6F, 1.9F, 0xB8C8E0, 0xFFFFFF);
     public static final RegistryObject<EntityType<CovenMob>> DEMON = mob("demon", CovenMob.Kind.DEMON, 0.9F, 2.9F, 0x500000, 0xFF3010);
@@ -105,7 +104,6 @@ public final class Coven {
     public static final RegistryObject<Enchantment> MAGIC_PROTECTION = ENCHANTMENTS.register("magic_protection", MagicProtectionEnchantment::new);
 
     // ------------------------------------------------------------------ ovos
-    public static final RegistryObject<Item> WEREWOLF_EGG = egg("werewolf", WEREWOLF);
     public static final RegistryObject<Item> SHADOW_PERSON_EGG = egg("shadow_person", SHADOW_PERSON);
     public static final RegistryObject<Item> GHOST_EGG = egg("ghost", GHOST);
     public static final RegistryObject<Item> DEMON_EGG = egg("demon", DEMON);
@@ -143,7 +141,6 @@ public final class Coven {
 
     private static RegistryObject<Item> egg(String id, RegistryObject<EntityType<CovenMob>> type) {
         int c1 = switch (id) {
-            case "werewolf" -> 0x3B2A1E;
             case "shadow_person" -> 0x050507;
             case "ghost" -> 0xB8C8E0;
             case "demon" -> 0x500000;
@@ -151,7 +148,6 @@ public final class Coven {
             default -> 0x4A7A20;
         };
         int c2 = switch (id) {
-            case "werewolf" -> 0xD8C080;
             case "shadow_person" -> 0xF0F0F0;
             case "ghost" -> 0xFFFFFF;
             case "demon" -> 0xFF3010;

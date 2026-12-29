@@ -665,3 +665,6 @@ O cavalo esqueleto dele usava o renderer vanilla, que só tem textura para os ca
 **Não testado no jogo.**
 - **Infecção**: mobs que têm versão parasita (aranha, vaca, zumbi, etc.) viraram Abominação/Quimera/Amálgama quando infectados de novo (30%). Agora eles sempre viram a própria versão parasita; a assimilação só vale para mobs sem versão parasita.
 - **Strongest Zombie**: a regeneração agora acontece 2x mais seguido e é 2x mais forte (de 0,6% da vida máxima a cada 0,5 s, subindo até 6,6% com 100 lutas).
+
+### Lobisomem removido (1.87.2)
+O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet_werewolf" da Bola de Cristal). Inclui os ajustes do 1.87.1. **Não testado no jogo.**

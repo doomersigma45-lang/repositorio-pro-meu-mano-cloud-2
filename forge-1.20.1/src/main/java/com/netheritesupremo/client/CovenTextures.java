@@ -20,7 +20,6 @@ import org.slf4j.Logger;
 public class CovenTextures implements ResourceManagerReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final ResourceLocation WEREWOLF = gen("werewolf");
     public static final ResourceLocation SHADOW_PERSON = gen("shadow_person");
     public static final ResourceLocation GHOST = gen("ghost");
     public static final ResourceLocation DEMON = gen("demon");
@@ -45,7 +44,6 @@ public class CovenTextures implements ResourceManagerReloadListener {
         ResourceLocation zombie = new ResourceLocation("textures/entity/zombie/zombie.png");
         ResourceLocation wolf = new ResourceLocation("textures/entity/wolf/wolf.png");
         ResourceLocation parrot = new ResourceLocation("textures/entity/parrot/parrot_grey.png");
-        tint(m, zombie, WEREWOLF, new int[]{22, 16, 12}, new int[]{125, 92, 64}, 26, 255, false);
         tint(m, zombie, SHADOW_PERSON, new int[]{0, 0, 0}, new int[]{20, 18, 26}, 3, 255, true);
         tint(m, zombie, GHOST, new int[]{150, 170, 205}, new int[]{245, 250, 255}, 6, 150, false);
         tint(m, zombie, DEMON, new int[]{24, 0, 0}, new int[]{170, 24, 20}, 14, 255, false);

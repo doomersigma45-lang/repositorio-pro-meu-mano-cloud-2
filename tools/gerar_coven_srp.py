@@ -10,7 +10,6 @@ D = f"{RES}/data/netheritesupremo"
 NS = "netheritesupremo"
 
 MOBS = {  # id: (en, pt, drops[(item,min,max,chance)])
-    "werewolf": ("Werewolf", "Lobisomem", [("minecraft:leather", 1, 3, 1), ("minecraft:bone", 1, 2, 1)]),
     "shadow_person": ("Shadow Person", "Pessoa-Sombra", [("minecraft:coal", 1, 3, 1), ("minecraft:ender_pearl", 1, 1, 0.25)]),
     "ghost": ("Ghost", "Fantasma", [("minecraft:phantom_membrane", 0, 2, 1), ("minecraft:glowstone_dust", 1, 3, 1)]),
     "demon": ("Demon", "Demônio", [("minecraft:blaze_rod", 2, 4, 1), ("minecraft:gold_ingot", 3, 7, 1), ("minecraft:netherite_scrap", 1, 1, 0.5)]),
@@ -54,7 +53,6 @@ FORTUNES = {
     "meet_shadow_person": ("The shadows watch you.", "As sombras observam você."),
     "meet_dog": ("A rabid beast will soon stumble upon you.", "Uma fera raivosa logo vai te encontrar."),
     "thunderbolt": ("A bright flash of light occludes my vision.", "Um clarão ofusca a minha visão."),
-    "meet_werewolf": ("The moon calls something hungry from the woods.", "A lua chama algo faminto da floresta."),
     "curse": ("Something wicked this way comes.", "Algo maligno vem em sua direção."),
 }
 

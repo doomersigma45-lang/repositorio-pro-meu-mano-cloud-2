@@ -1159,12 +1159,12 @@ def main():
             # 1.85.0: criaturas do covil + novos parasitas (summon sem IA, itens, blocos, efeitos)
             r.cmd("forceload add 1720 850 1760 890")
             time.sleep(2)
-            for i, name in enumerate(["werewolf", "shadow_person", "ghost", "demon", "cambion", "snake", "black_dog",
+            for i, name in enumerate(["shadow_person", "ghost", "demon", "cambion", "snake", "black_dog",
                                       "raven", "owl", "toad", "parasite_head", "parasite_gnat", "parasite_bomber",
                                       "parasite_blaze", "parasite_rooter", "broom"]):
                 r.cmd(f"summon netheritesupremo:{name} {1724 + i * 2} 62 872 {{NoAI:1b}}")
             time.sleep(2)
-            for name in ["werewolf", "ghost", "demon", "black_dog", "owl", "toad", "parasite_head", "parasite_rooter", "broom"]:
+            for name in ["ghost", "demon", "black_dog", "owl", "toad", "parasite_head", "parasite_rooter", "broom"]:
                 gcmd(f"execute unless entity @e[type=netheritesupremo:{name}] run say ERRO: {name} nao existe")
             gcmd("give @a netheritesupremo:broom 1")
             gcmd("give @a netheritesupremo:crystal_ball 1")

@@ -18,7 +18,6 @@ public final class CovenBusEvents {
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
-        event.put(Coven.WEREWOLF.get(), CovenMob.createAttributes(CovenMob.Kind.WEREWOLF).build());
         event.put(Coven.SHADOW_PERSON.get(), CovenMob.createAttributes(CovenMob.Kind.SHADOW_PERSON).build());
         event.put(Coven.GHOST.get(), CovenMob.createAttributes(CovenMob.Kind.GHOST).build());
         event.put(Coven.DEMON.get(), CovenMob.createAttributes(CovenMob.Kind.DEMON).build());
@@ -38,7 +37,6 @@ public final class CovenBusEvents {
 
     @SubscribeEvent
     public static void onSpawnPlacements(SpawnPlacementRegisterEvent event) {
-        night(event, Coven.WEREWOLF.get());
         night(event, Coven.SHADOW_PERSON.get());
         night(event, Coven.GHOST.get());
         event.register(Coven.BLACK_DOG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

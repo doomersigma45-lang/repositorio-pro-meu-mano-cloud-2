@@ -39,7 +39,7 @@ public class CrystalBallBlock extends Block {
     private static final String TAG = "NsFortuneAt";
     private static final String[] FORTUNES = {"bad_luck", "good_luck", "illness", "vitality", "resilience", "courage",
             "treasure", "cornucopia", "meet_pet", "meet_demon", "meet_imps", "meet_shadow_person", "meet_dog",
-            "thunderbolt", "meet_werewolf", "curse"};
+            "thunderbolt", "curse"};
 
     public CrystalBallBlock(Properties properties) {
         super(properties);
@@ -114,7 +114,6 @@ public class CrystalBallBlock extends Block {
             }
             case "meet_shadow_person" -> spawn(level, Coven.SHADOW_PERSON.get(), pos);
             case "meet_dog" -> spawn(level, Coven.BLACK_DOG.get(), pos);
-            case "meet_werewolf" -> spawn(level, Coven.WEREWOLF.get(), pos);
             case "thunderbolt" -> {
                 LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
                 if (bolt != null) {
