@@ -704,3 +704,11 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - **Ender Dragon, segunda forma**: com 50% de vida cura 25%, causa 2,5x de dano, investe no jogador e solta várias bolas de fogo do dragão.
 - **Fusão do Nether** (só ovo, sem corpo de player): fusão de Cavaleiro de Netherite + Netherbot, 1000 de vida, voa, laser, totem, invoca cavaleiros. Drop: blocos de ferro, netherite e redstone.
 - **Jetpack** (slot do peitoral): voa como no criativo, um pouco mais lento, com partículas de fogo. Receita: barras de ferro + bloco de redstone no centro. A textura de armadura é simples.
+
+### Ajustes dos bosses e do Jetpack (1.91.1)
+**Não testado no jogo.** Modelos, texturas e números são meus (IA).
+- **Jetpack**: agora aparece como mochila a jato nas costas (dois tanques vermelhos, placa e bocais) em vez de parecer armadura; a chama sai dos bocais para baixo. O item e o ícone também mudaram. A mochila só é desenhada em jogadores.
+- **Fusão do Nether**: pernas bem maiores (coxa + canela + pé, com animação de andar), mais alto (4,3 blocos) e a espada agora aponta para a frente. Ela **anda quase sempre** e só voa quando o oponente está longe (>16 blocos) ou bem acima; volta a andar ao chegar perto.
+- **Escorpião**: braços abertos para os lados com as garras fechando à frente (antes pareciam cruzados).
+- **Líder da Tribo** e **Ajudantes**: novo visual inspirado no Barako do Mowzie's Mobs: líder grande e musculoso com máscara de sol dourada com raios, cocar de penas, colar de ossos e saia de palha; ajudantes pequenos com máscaras grandes de madeira (vermelha = guerreiro, verde = arqueiro). Modelos próprios (não usam mais o corpo de player).
+- **Esqueleto Ciclope**: novo **feixe contínuo** pelo olho (cerca de 4 s, segue o alvo devagar) que fere quem atravessa e **quebra blocos** no caminho (respeita a regra mobGriefing). Mantém o laser rápido de antes.

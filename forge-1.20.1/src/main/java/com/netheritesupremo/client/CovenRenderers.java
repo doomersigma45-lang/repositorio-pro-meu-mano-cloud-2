@@ -224,8 +224,8 @@ public final class CovenRenderers {
                 pose.scale(2.0F, 2.0F, 2.0F);
             }
         });
-        event.registerEntityRenderer(Coven.TRIBE_CHIEF.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeChief, net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeChief>>(ctx,
-                new net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeChief>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F) {
+        event.registerEntityRenderer(Coven.TRIBE_CHIEF.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeChief, TribeChiefModel>(ctx,
+                new TribeChiefModel(ctx.bakeLayer(TribeChiefModel.LAYER)), 0.8F) {
             @Override
             public ResourceLocation getTextureLocation(com.netheritesupremo.tribe.TribeChief entity) {
                 return new ResourceLocation("netheritesupremo", "textures/entity/tribe_chief.png");
@@ -233,14 +233,15 @@ public final class CovenRenderers {
 
             @Override
             protected void scale(com.netheritesupremo.tribe.TribeChief entity, PoseStack pose, float partialTick) {
-                pose.scale(1.3F, 1.3F, 1.3F);
+                pose.scale(1.5F, 1.5F, 1.5F);
             }
         });
-        event.registerEntityRenderer(Coven.TRIBE_MEMBER.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeMember, net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeMember>>(ctx,
-                new net.minecraft.client.model.PlayerModel<com.netheritesupremo.tribe.TribeMember>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F) {
+        event.registerEntityRenderer(Coven.TRIBE_MEMBER.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.tribe.TribeMember, TribeMemberModel>(ctx,
+                new TribeMemberModel(ctx.bakeLayer(TribeMemberModel.LAYER)), 0.4F) {
             @Override
             public ResourceLocation getTextureLocation(com.netheritesupremo.tribe.TribeMember entity) {
-                return new ResourceLocation("netheritesupremo", "textures/entity/tribe_member.png");
+                return new ResourceLocation("netheritesupremo", entity.isArcher()
+                        ? "textures/entity/tribe_member_archer.png" : "textures/entity/tribe_member_warrior.png");
             }
         });
         event.registerEntityRenderer(Coven.CYCLOPS_SKELETON.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.cyclops.CyclopsSkeleton, net.minecraft.client.model.HumanoidModel<com.netheritesupremo.cyclops.CyclopsSkeleton>>(ctx,
@@ -300,6 +301,9 @@ public final class CovenRenderers {
         event.registerLayerDefinition(GiantCrabModel.LAYER, GiantCrabModel::createLayer);
         event.registerLayerDefinition(CthulhuSonModel.LAYER, CthulhuSonModel::createLayer);
         event.registerLayerDefinition(ScorpionModel.LAYER, ScorpionModel::createLayer);
+        event.registerLayerDefinition(TribeChiefModel.LAYER, TribeChiefModel::createLayer);
+        event.registerLayerDefinition(TribeMemberModel.LAYER, TribeMemberModel::createLayer);
+        event.registerLayerDefinition(JetpackModel.LAYER, JetpackModel::createLayer);
         event.registerLayerDefinition(NetherFusionModel.LAYER, NetherFusionModel::createLayer);
         event.registerLayerDefinition(CovenModels.HEAD, CovenModels.Head::createLayer);
         event.registerLayerDefinition(CovenModels.GNAT, CovenModels.Gnat::createLayer);

@@ -42,12 +42,17 @@ public final class JetpackEvents {
             player.getPersistentData().putBoolean(TAG, true);
             if (player.getAbilities().flying && player.level() instanceof ServerLevel level) {
                 double yaw = Math.toRadians(player.yBodyRot);
-                double bx = player.getX() + Math.sin(yaw) * 0.35D;
-                double bz = player.getZ() - Math.cos(yaw) * 0.35D;
-                level.sendParticles(ParticleTypes.FLAME, bx, player.getY(0.55D), bz, 4, 0.12D, 0.05D, 0.12D, 0.02D);
-                level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.1D, player.getZ(), 3, 0.15D, 0.02D, 0.15D, 0.03D);
+                double bx = player.getX() + Math.sin(yaw) * 0.4D;
+                double bz = player.getZ() - Math.cos(yaw) * 0.4D;
+                double sx = Math.cos(yaw) * 0.17D;
+                double sz = Math.sin(yaw) * 0.17D;
+                double by = player.getY(0.5D);
+                for (int side = -1; side <= 1; side += 2) {
+                    level.sendParticles(ParticleTypes.FLAME, bx + sx * side, by, bz + sz * side, 0, 0.0D, -1.0D, 0.0D, 0.12D);
+                    level.sendParticles(ParticleTypes.FLAME, bx + sx * side, by, bz + sz * side, 0, 0.02D, -1.0D, 0.0D, 0.18D);
+                }
                 if (player.tickCount % 2 == 0) {
-                    level.sendParticles(ParticleTypes.SMOKE, bx, player.getY(0.5D), bz, 1, 0.1D, 0.1D, 0.1D, 0.0D);
+                    level.sendParticles(ParticleTypes.SMOKE, bx, by - 0.1D, bz, 1, 0.1D, 0.1D, 0.1D, 0.0D);
                 }
                 if (player.tickCount % 40 == 0) {
                     player.getItemBySlot(EquipmentSlot.CHEST).hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.CHEST));

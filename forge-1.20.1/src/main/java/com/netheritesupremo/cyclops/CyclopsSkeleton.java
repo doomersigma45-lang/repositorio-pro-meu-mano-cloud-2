@@ -99,6 +99,18 @@ public class CyclopsSkeleton extends Monster {
         if (this.isNoAi() || target == null || !target.isAlive() || this.held != null) {
             return;
         }
+        if (this.beamTicks > 0) {
+            this.tickBeam(level, target);
+            return;
+        }
+        if (this.beamCooldown > 0) {
+            this.beamCooldown--;
+        } else if (this.laserCharge <= 0 && !this.isScared() && this.distanceTo(target) < 30.0F && this.hasLineOfSight(target)) {
+            this.beamTicks = 80;
+            this.beamDir = null;
+            this.playSound(SoundEvents.BEACON_POWER_SELECT, 4.0F, 0.4F);
+            return;
+        }
         if (this.laserCharge > 0) {
             this.getLookControl().setLookAt(target, 60.0F, 60.0F);
             Vec3 eye = this.getEyePosition();
@@ -114,6 +126,62 @@ public class CyclopsSkeleton extends Monster {
             this.laserCooldown = 100;
             this.laserCharge = 30;
             this.playSound(SoundEvents.BEACON_POWER_SELECT, 3.0F, 0.6F);
+        }
+    }
+
+    private int beamTicks;
+    private int beamCooldown = 160;
+    private Vec3 beamDir;
+
+    /** Feixe continuo pelo olho: segue o alvo devagar, fere quem atravessa e QUEBRA blocos no caminho. */
+    private void tickBeam(ServerLevel level, LivingEntity target) {
+        this.beamTicks--;
+        Vec3 eye = this.getEyePosition();
+        Vec3 want = target.getEyePosition().subtract(eye).normalize();
+        this.beamDir = this.beamDir == null ? want : this.beamDir.scale(0.88D).add(want.scale(0.12D)).normalize();
+        Vec3 aim = eye.add(this.beamDir.scale(12.0D));
+        this.getLookControl().setLookAt(aim.x, aim.y, aim.z, 60.0F, 60.0F);
+        this.getNavigation().stop();
+        if (this.beamTicks > 50) {
+            level.sendParticles(new DustParticleOptions(new Vector3f(1.0F, 0.1F, 0.1F), 2.5F), eye.x, eye.y, eye.z, 6, 0.3D, 0.3D, 0.3D, 0.0D);
+            return;
+        }
+        if (this.beamTicks == 50) {
+            this.playSound(SoundEvents.BEACON_ACTIVATE, 4.0F, 0.5F);
+        }
+        boolean grief = level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+        boolean damageTick = this.beamTicks % 5 == 0;
+        int broken = 0;
+        java.util.Set<Entity> hit = new java.util.HashSet<>();
+        for (double d = 1.0D; d <= 32.0D; d += 0.5D) {
+            Vec3 pt = eye.add(this.beamDir.scale(d));
+            if (((int) (d * 2.0D)) % 2 == 0) {
+                level.sendParticles(new DustParticleOptions(new Vector3f(1.0F, 0.05F, 0.05F), 2.2F), pt.x, pt.y, pt.z, 1, 0.05D, 0.05D, 0.05D, 0.0D);
+            }
+            if (damageTick) {
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pt, pt).inflate(0.8D), e -> e != this)) {
+                    if (hit.add(e)) {
+                        e.hurt(this.damageSources().indirectMagic(this, this), 9.0F);
+                        e.setSecondsOnFire(3);
+                    }
+                }
+            }
+            if (grief && broken < 60) {
+                BlockPos bp = BlockPos.containing(pt);
+                int[][] offs = {{0, 0, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+                for (int[] o : offs) {
+                    BlockPos q = bp.offset(o[0], o[1], o[2]);
+                    net.minecraft.world.level.block.state.BlockState st = level.getBlockState(q);
+                    if (!st.isAir() && st.getFluidState().isEmpty() && st.getDestroySpeed(level, q) >= 0.0F) {
+                        level.destroyBlock(q, false);
+                        broken++;
+                    }
+                }
+            }
+        }
+        if (this.beamTicks <= 0) {
+            this.beamDir = null;
+            this.beamCooldown = 260;
         }
     }
 

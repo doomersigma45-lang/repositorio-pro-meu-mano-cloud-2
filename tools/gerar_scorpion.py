@@ -11,8 +11,8 @@ P.append(("t2", "t1", (0, 0, 6, 0.7, 0, 0), [(-1.8, -1.8, 0, 3.6, 3.6, 6, "tail"
 P.append(("t3", "t2", (0, 0, 6, 0.7, 0, 0), [(-1.6, -1.6, 0, 3.2, 3.2, 5, "tail")]))
 P.append(("sting", "t3", (0, 0, 5, 0.5, 0, 0), [(-1, -1, 0, 2, 2, 4, "sting"), (-0.5, -0.5, 4, 1, 1, 3, "sting")]))
 for side, sx in (("R", -1), ("L", 1)):
-    P.append((f"arm{side}", None, (5 * sx, 16, -8, 0, 0.5 * sx, 0), [(-1.5, -1.5, -7, 3, 3, 7, "claw")]))
-    P.append((f"claw{side}", f"arm{side}", (0, 0, -7, 0, 0, 0), [(-3, -2, -6, 6, 4, 6, "claw")]))
+    P.append((f"arm{side}", None, (5 * sx, 16, -8, 0, -0.55 * sx, 0), [(-1.5, -1.5, -7, 3, 3, 7, "claw")]))
+    P.append((f"claw{side}", f"arm{side}", (0, 0, -7, 0, 0.9 * sx, 0), [(-3, -2, -6, 6, 4, 6, "claw")]))
     P.append((f"jawU{side}", f"claw{side}", (0, -1, -6, 0, 0, 0), [(-2.5, -1.5, -6, 5, 1.5, 6, "claw")]))
     P.append((f"jawD{side}", f"claw{side}", (0, 1, -6, 0, 0, 0), [(-2.5, 0, -6, 5, 1.5, 6, "claw")]))
     for i in range(4):

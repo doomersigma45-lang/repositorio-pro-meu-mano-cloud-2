@@ -24,6 +24,10 @@ public class NetherFusionModel extends EntityModel<NetherFusion> {
     private final ModelPart armR;
     private final ModelPart armL;
     private final ModelPart foreR;
+    private final ModelPart thighR;
+    private final ModelPart thighL;
+    private final ModelPart shinR;
+    private final ModelPart shinL;
 
     public NetherFusionModel(ModelPart root) {
         this.root = root;
@@ -31,6 +35,10 @@ public class NetherFusionModel extends EntityModel<NetherFusion> {
         this.armR = root.getChild("armR");
         this.armL = root.getChild("armL");
         this.foreR = this.armR.getChild("foreR");
+        this.thighR = root.getChild("thighR");
+        this.thighL = root.getChild("thighL");
+        this.shinR = this.thighR.getChild("shinR");
+        this.shinL = this.thighL.getChild("shinL");
     }
 
     public static LayerDefinition createLayer() {
@@ -52,6 +60,17 @@ public class NetherFusionModel extends EntityModel<NetherFusion> {
         this.armR.xRot = -0.5F - swing + Mth.cos(age * 0.08F) * 0.05F;
         this.foreR.xRot = -0.6F;
         this.armL.xRot = -0.2F + Mth.cos(age * 0.08F + 1.5F) * 0.05F;
+        if (e.onGround()) {
+            this.thighR.xRot = Mth.cos(limbSwing * 0.5F) * 0.9F * limbSwingAmount;
+            this.thighL.xRot = Mth.cos(limbSwing * 0.5F + (float) Math.PI) * 0.9F * limbSwingAmount;
+            this.shinR.xRot = Math.max(0.0F, this.thighR.xRot) * 1.1F;
+            this.shinL.xRot = Math.max(0.0F, this.thighL.xRot) * 1.1F;
+        } else {
+            this.thighR.xRot = 0.25F;
+            this.thighL.xRot = 0.1F;
+            this.shinR.xRot = 0.5F;
+            this.shinL.xRot = 0.35F;
+        }
     }
 
     @Override

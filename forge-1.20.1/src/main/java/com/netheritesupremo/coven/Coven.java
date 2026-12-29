@@ -84,10 +84,10 @@ public final class Coven {
 
     public static final RegistryObject<EntityType<com.netheritesupremo.tribe.TribeChief>> TRIBE_CHIEF = ENTITIES.register("tribe_chief",
             () -> EntityType.Builder.<com.netheritesupremo.tribe.TribeChief>of(com.netheritesupremo.tribe.TribeChief::new, MobCategory.MONSTER)
-                    .sized(0.8F, 2.5F).clientTrackingRange(10).build("tribe_chief"));
+                    .sized(1.2F, 3.0F).clientTrackingRange(10).build("tribe_chief"));
     public static final RegistryObject<EntityType<com.netheritesupremo.tribe.TribeMember>> TRIBE_MEMBER = ENTITIES.register("tribe_member",
             () -> EntityType.Builder.<com.netheritesupremo.tribe.TribeMember>of(com.netheritesupremo.tribe.TribeMember::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F).clientTrackingRange(8).build("tribe_member"));
+                    .sized(0.6F, 1.7F).clientTrackingRange(8).build("tribe_member"));
     public static final RegistryObject<EntityType<com.netheritesupremo.cyclops.CyclopsSkeleton>> CYCLOPS_SKELETON = ENTITIES.register("cyclops_skeleton",
             () -> EntityType.Builder.<com.netheritesupremo.cyclops.CyclopsSkeleton>of(com.netheritesupremo.cyclops.CyclopsSkeleton::new, MobCategory.MONSTER)
                     .sized(1.5F, 5.0F).clientTrackingRange(12).build("cyclops_skeleton"));
@@ -102,7 +102,7 @@ public final class Coven {
                     .sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(2).build("venom_bolt"));
     public static final RegistryObject<EntityType<com.netheritesupremo.entity.NetherFusion>> NETHER_FUSION = ENTITIES.register("nether_fusion",
             () -> EntityType.Builder.<com.netheritesupremo.entity.NetherFusion>of(com.netheritesupremo.entity.NetherFusion::new, MobCategory.MONSTER)
-                    .sized(1.6F, 3.4F).fireImmune().clientTrackingRange(12).updateInterval(2).build("nether_fusion"));
+                    .sized(1.9F, 4.3F).fireImmune().clientTrackingRange(12).updateInterval(2).build("nether_fusion"));
 
     // ------------------------------------------------------------------ itens e blocos
     public static final RegistryObject<Item> NETHERITE_TOTEM = ITEMS.register("netherite_totem",

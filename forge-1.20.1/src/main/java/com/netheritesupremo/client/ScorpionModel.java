@@ -59,9 +59,9 @@ public class ScorpionModel extends EntityModel<Scorpion> {
         PartDefinition v_sting = v_t3.addOrReplaceChild("sting", CubeListBuilder.create().texOffs(22, 39).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 4.0F).texOffs(50, 39).addBox(-0.5F, -0.5F, 4.0F, 1.0F, 1.0F, 3.0F),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.5F, 0.0F, 0.0F));
         PartDefinition v_armR = p.addOrReplaceChild("armR", CubeListBuilder.create().texOffs(64, 18).addBox(-1.5F, -1.5F, -7.0F, 3.0F, 3.0F, 7.0F),
-                PartPose.offsetAndRotation(-5.0F, 16.0F, -8.0F, 0.0F, -0.5F, 0.0F));
+                PartPose.offsetAndRotation(-5.0F, 16.0F, -8.0F, 0.0F, 0.55F, 0.0F));
         PartDefinition v_clawR = v_armR.addOrReplaceChild("clawR", CubeListBuilder.create().texOffs(84, 18).addBox(-3.0F, -2.0F, -6.0F, 6.0F, 4.0F, 6.0F),
-                PartPose.offsetAndRotation(0.0F, 0.0F, -7.0F, 0.0F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, 0.0F, -7.0F, 0.0F, -0.9F, 0.0F));
         PartDefinition v_jawUR = v_clawR.addOrReplaceChild("jawUR", CubeListBuilder.create().texOffs(41, 29).addBox(-2.5F, -1.5F, -6.0F, 5.0F, 1.5F, 6.0F),
                 PartPose.offsetAndRotation(0.0F, -1.0F, -6.0F, 0.0F, 0.0F, 0.0F));
         PartDefinition v_jawDR = v_clawR.addOrReplaceChild("jawDR", CubeListBuilder.create().texOffs(63, 29).addBox(-2.5F, 0.0F, -6.0F, 5.0F, 1.5F, 6.0F),
@@ -83,9 +83,9 @@ public class ScorpionModel extends EntityModel<Scorpion> {
         PartDefinition v_tipR3 = v_legR3.addOrReplaceChild("tipR3", CubeListBuilder.create().texOffs(106, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 9.0F, 2.0F),
                 PartPose.offsetAndRotation(-6.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.25F));
         PartDefinition v_armL = p.addOrReplaceChild("armL", CubeListBuilder.create().texOffs(108, 18).addBox(-1.5F, -1.5F, -7.0F, 3.0F, 3.0F, 7.0F),
-                PartPose.offsetAndRotation(5.0F, 16.0F, -8.0F, 0.0F, 0.5F, 0.0F));
+                PartPose.offsetAndRotation(5.0F, 16.0F, -8.0F, 0.0F, -0.55F, 0.0F));
         PartDefinition v_clawL = v_armL.addOrReplaceChild("clawL", CubeListBuilder.create().texOffs(0, 29).addBox(-3.0F, -2.0F, -6.0F, 6.0F, 4.0F, 6.0F),
-                PartPose.offsetAndRotation(0.0F, 0.0F, -7.0F, 0.0F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, 0.0F, -7.0F, 0.0F, 0.9F, 0.0F));
         PartDefinition v_jawUL = v_clawL.addOrReplaceChild("jawUL", CubeListBuilder.create().texOffs(85, 29).addBox(-2.5F, -1.5F, -6.0F, 5.0F, 1.5F, 6.0F),
                 PartPose.offsetAndRotation(0.0F, -1.0F, -6.0F, 0.0F, 0.0F, 0.0F));
         PartDefinition v_jawDL = v_clawL.addOrReplaceChild("jawDL", CubeListBuilder.create().texOffs(0, 39).addBox(-2.5F, 0.0F, -6.0F, 5.0F, 1.5F, 6.0F),
