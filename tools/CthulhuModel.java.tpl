@@ -16,8 +16,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Modelo do Cthulhu (gerado por tools/gerar_cthulhu.py; desenho e textura feitos por IA, inspirados nas imagens enviadas).
- * Escala de 6.74x no renderizador deixa ele com 16 blocos de altura. Textura 128x128.
+ * Modelo do Cthulhu pai (gerado por tools/gerar_cthulhu.py; desenho e textura feitos por IA, inspirados nas imagens
+ * enviadas): peito e barriga menores e oito tentaculos no lugar das pernas. Escala 6.1x no renderizador = 16 blocos.
+ * Textura 128x128.
  */
 public class CthulhuModel extends EntityModel<Cthulhu> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(NetheriteSupremo.MODID, "cthulhu"), "main");
@@ -26,31 +27,29 @@ public class CthulhuModel extends EntityModel<Cthulhu> {
     private final ModelPart head;
     private final ModelPart armR;
     private final ModelPart armL;
-    private final ModelPart foreR;
-    private final ModelPart foreL;
-    private final ModelPart legR;
-    private final ModelPart legL;
     private final ModelPart wingR;
     private final ModelPart wingL;
     private final ModelPart wingtipR;
     private final ModelPart wingtipL;
     private final ModelPart[] tents = new ModelPart[5];
+    private final ModelPart[] legs = new ModelPart[8];
+    private final ModelPart[] legTips = new ModelPart[8];
 
     public CthulhuModel(ModelPart root) {
         this.root = root;
         this.head = root.getChild("head");
         this.armR = root.getChild("armR");
         this.armL = root.getChild("armL");
-        this.foreR = this.armR.getChild("foreR");
-        this.foreL = this.armL.getChild("foreL");
-        this.legR = root.getChild("legR");
-        this.legL = root.getChild("legL");
         this.wingR = root.getChild("wingR");
         this.wingL = root.getChild("wingL");
         this.wingtipR = this.wingR.getChild("wingtipR");
         this.wingtipL = this.wingL.getChild("wingtipL");
         for (int i = 0; i < 5; i++) {
             this.tents[i] = this.head.getChild("tent" + i);
+        }
+        for (int i = 0; i < 8; i++) {
+            this.legs[i] = root.getChild("leg" + i);
+            this.legTips[i] = this.legs[i].getChild("legtip" + i);
         }
     }
 
@@ -69,30 +68,38 @@ public class CthulhuModel extends EntityModel<Cthulhu> {
         if (asleep) {
             this.head.xRot = 0.55F + breathe * 0.03F;
             this.head.yRot = 0.0F;
-            this.armR.xRot = 0.3F; this.armL.xRot = 0.3F;
-            this.armR.zRot = 0.15F; this.armL.zRot = -0.15F;
+            this.armR.xRot = 0.3F;
+            this.armL.xRot = 0.3F;
+            this.armR.zRot = 0.15F;
+            this.armL.zRot = -0.15F;
             this.wingR.zRot = -0.9F;
-            this.wingtipR.zRot = -0.6F; this.wingtipL.zRot = 0.6F;
+            this.wingtipR.zRot = -0.6F;
+            this.wingtipL.zRot = 0.6F;
         } else {
             this.head.yRot = netHeadYaw * rad * 0.6F;
             this.head.xRot = headPitch * rad * 0.6F;
-            float flap = Mth.sin(age * 0.22F);
-            this.wingR.zRot = 0.7F + flap * 0.45F;
-            this.wingtipR.zRot = 0.9F + flap * 0.3F;
-            this.wingtipL.zRot = -(0.9F + flap * 0.3F);
+            float flap = Mth.sin(age * 0.2F);
+            this.wingR.zRot = 0.5F + flap * 0.4F;
+            this.wingtipR.zRot = 0.2F + flap * 0.25F;
+            this.wingtipL.zRot = -(0.2F + flap * 0.25F);
             this.armR.xRot = Mth.cos(age * 0.07F) * 0.12F - 0.3F;
             this.armL.xRot = Mth.cos(age * 0.07F + 1.5F) * 0.12F - 0.3F;
             this.armR.zRot = 0.3F + breathe * 0.04F;
             this.armL.zRot = -0.3F - breathe * 0.04F;
         }
         this.wingL.zRot = -this.wingR.zRot;
-        float dangle = asleep ? 0.0F : 0.35F + breathe * 0.05F;
-        float walk = Mth.cos(limbSwing * 0.5F) * 0.8F * limbSwingAmount;
-        this.legR.xRot = walk + dangle;
-        this.legL.xRot = -walk + dangle;
         for (int i = 0; i < 5; i++) {
-            this.tents[i].xRot = 0.1F + Mth.sin(age * 0.12F + i * 0.9F) * 0.18F;
+            this.tents[i].xRot = -0.1F + Mth.sin(age * 0.12F + i * 0.9F) * 0.15F;
             this.tents[i].zRot = Mth.cos(age * 0.1F + i * 1.3F) * 0.12F;
+        }
+        float amp = asleep ? 0.12F : 0.3F;
+        float speed = asleep ? 0.05F : 0.14F;
+        for (int i = 0; i < 8; i++) {
+            float ph = i * 0.8F;
+            this.legs[i].xRot = Mth.sin(age * speed + ph) * amp + (float) Math.sin(i * Math.PI / 4.0D) * 0.15F;
+            this.legs[i].zRot = Mth.cos(age * speed + ph) * amp - (float) Math.cos(i * Math.PI / 4.0D) * 0.15F;
+            this.legTips[i].xRot = Mth.sin(age * speed + ph + 1.2F) * amp * 1.5F;
+            this.legTips[i].zRot = Mth.cos(age * speed + ph + 1.2F) * amp;
         }
     }
 

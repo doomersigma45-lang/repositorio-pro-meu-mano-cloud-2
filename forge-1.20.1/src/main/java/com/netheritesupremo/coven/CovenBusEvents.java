@@ -24,6 +24,7 @@ public final class CovenBusEvents {
         event.put(Coven.CAMBION.get(), CovenMob.createAttributes(CovenMob.Kind.CAMBION).build());
         event.put(Coven.DR_DOOM.get(), com.netheritesupremo.doom.DrDoom.createAttributes().build());
         event.put(Coven.CTHULHU.get(), com.netheritesupremo.cthulhu.Cthulhu.createAttributes().build());
+        event.put(Coven.CTHULHU_SON.get(), com.netheritesupremo.cthulhu.CthulhuSon.createAttributes().build());
         event.put(Coven.SNAKE.get(), CovenMob.createAttributes(CovenMob.Kind.SNAKE).build());
         event.put(Coven.BLACK_DOG.get(), CovenDog.createBlackDogAttributes().build());
         event.put(Coven.RAVEN.get(), CovenBird.createBirdAttributes().build());

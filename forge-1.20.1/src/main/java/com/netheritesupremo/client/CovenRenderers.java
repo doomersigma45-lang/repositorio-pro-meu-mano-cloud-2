@@ -197,7 +197,19 @@ public final class CovenRenderers {
 
             @Override
             protected void scale(com.netheritesupremo.cthulhu.Cthulhu entity, PoseStack pose, float partialTick) {
-                pose.scale(6.74F, 6.74F, 6.74F); // 16 blocos de altura
+                pose.scale(6.1F, 6.1F, 6.1F); // 16 blocos de altura
+            }
+        });
+        event.registerEntityRenderer(Coven.CTHULHU_SON.get(), ctx -> new MobRenderer<com.netheritesupremo.cthulhu.CthulhuSon, CthulhuSonModel>(ctx,
+                new CthulhuSonModel(ctx.bakeLayer(CthulhuSonModel.LAYER)), 3.0F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.cthulhu.CthulhuSon entity) {
+                return new ResourceLocation("netheritesupremo", "textures/entity/cthulhu_son.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.cthulhu.CthulhuSon entity, PoseStack pose, float partialTick) {
+                pose.scale(3.37F, 3.37F, 3.37F); // 8 blocos de altura
             }
         });
         event.registerEntityRenderer(Coven.BROOM.get(), BroomRenderer::new);
@@ -205,6 +217,7 @@ public final class CovenRenderers {
 
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CthulhuModel.LAYER, CthulhuModel::createLayer);
+        event.registerLayerDefinition(CthulhuSonModel.LAYER, CthulhuSonModel::createLayer);
         event.registerLayerDefinition(CovenModels.HEAD, CovenModels.Head::createLayer);
         event.registerLayerDefinition(CovenModels.GNAT, CovenModels.Gnat::createLayer);
         event.registerLayerDefinition(CovenModels.ROOTER, CovenModels.Rooter::createLayer);

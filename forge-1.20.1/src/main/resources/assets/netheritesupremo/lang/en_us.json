@@ -412,5 +412,9 @@
   "item.netheritesupremo.netherite_totem": "Netherite Totem",
   "entity.netheritesupremo.cthulhu": "Cthulhu",
   "item.netheritesupremo.cthulhu_spawn_egg": "Cthulhu Spawn Egg",
-  "message.netheritesupremo.cthulhu_awake": "Cthulhu has awakened!"
+  "message.netheritesupremo.cthulhu_awake": "Cthulhu has awakened!",
+  "entity.netheritesupremo.cthulhu_son": "Cthulhu's Son",
+  "item.netheritesupremo.cthulhu_son_spawn_egg": "Cthulhu's Son Spawn Egg",
+  "message.netheritesupremo.cthulhu_son_appears": "Cthulhu's Son has appeared! Defeat him in a fight to tame him.",
+  "message.netheritesupremo.cthulhu_son_tamed": "You won! Cthulhu's Son is now your pet (right-click to ride, sneak + right-click to sit)."
 }

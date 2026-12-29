@@ -70,6 +70,9 @@ public final class Coven {
     public static final RegistryObject<EntityType<com.netheritesupremo.cthulhu.Cthulhu>> CTHULHU = ENTITIES.register("cthulhu",
             () -> EntityType.Builder.<com.netheritesupremo.cthulhu.Cthulhu>of(com.netheritesupremo.cthulhu.Cthulhu::new, MobCategory.WATER_CREATURE)
                     .sized(8.0F, 16.0F).fireImmune().clientTrackingRange(32).updateInterval(2).build("cthulhu"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.cthulhu.CthulhuSon>> CTHULHU_SON = ENTITIES.register("cthulhu_son",
+            () -> EntityType.Builder.<com.netheritesupremo.cthulhu.CthulhuSon>of(com.netheritesupremo.cthulhu.CthulhuSon::new, MobCategory.CREATURE)
+                    .sized(4.0F, 8.0F).fireImmune().clientTrackingRange(24).updateInterval(2).build("cthulhu_son"));
     public static final RegistryObject<EntityType<com.netheritesupremo.doom.DoomBolt>> DOOM_BOLT = ENTITIES.register("doom_bolt",
             () -> EntityType.Builder.<com.netheritesupremo.doom.DoomBolt>of(com.netheritesupremo.doom.DoomBolt::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(2).build("doom_bolt"));
@@ -83,6 +86,8 @@ public final class Coven {
             () -> new ForgeSpawnEggItem(DR_DOOM, 0x2A3A1A, 0x20C040, new Item.Properties()));
     public static final RegistryObject<Item> CTHULHU_EGG = ITEMS.register("cthulhu_spawn_egg",
             () -> new ForgeSpawnEggItem(CTHULHU, 0x1E3F26, 0xFF2A20, new Item.Properties()));
+    public static final RegistryObject<Item> CTHULHU_SON_EGG = ITEMS.register("cthulhu_son_spawn_egg",
+            () -> new ForgeSpawnEggItem(CTHULHU_SON, 0x2E5A38, 0xE8C020, new Item.Properties()));
     public static final RegistryObject<Item> BROOM_ITEM = ITEMS.register("broom", () -> new BroomItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Block> CRYSTAL_BALL = BLOCKS.register("crystal_ball",

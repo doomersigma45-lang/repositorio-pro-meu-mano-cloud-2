@@ -179,6 +179,23 @@ public class Cthulhu extends Monster {
         }
     }
 
+    /** Quando o pai e derrotado surge o filho (selvagem, para ser vencido e domesticado). */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (this.level() instanceof ServerLevel level && !this.isDormant()) {
+            CthulhuSon son = com.netheritesupremo.coven.Coven.CTHULHU_SON.get().create(level);
+            if (son != null) {
+                son.moveTo(this.getX(), this.getY() + 2.0D, this.getZ(), this.getYRot(), 0.0F);
+                son.setTarget(this.lastHurtByPlayer);
+                level.addFreshEntity(son);
+                for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(160.0D))) {
+                    p.displayClientMessage(Component.translatable("message.netheritesupremo.cthulhu_son_appears"), false);
+                }
+            }
+        }
+    }
+
     @Override
     public boolean isPushable() {
         return false;

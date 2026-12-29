@@ -1209,6 +1209,15 @@ def main():
             time.sleep(1)
             gcmd("execute unless entity @e[type=netheritesupremo:dr_doom] run say ERRO: dr_doom morreu com /kill")
             gcmd("data get entity @e[type=netheritesupremo:dr_doom,limit=1] DoomTotemUsed")
+            # 1.89.0: Filho do Cthulhu (selvagem nao morre; vira pet de quem vence)
+            r.cmd("summon netheritesupremo:cthulhu_son 1810 62 872 {NoAI:1b,Tags:[\"son1\"]}")
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:cthulhu_son,tag=son1] run say ERRO: cthulhu_son nao existe")
+            r.cmd("damage @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] 300000 minecraft:generic")
+            time.sleep(1)
+            gcmd("execute unless entity @e[type=netheritesupremo:cthulhu_son,tag=son1] run say ERRO: filho selvagem morreu sem ser domesticado")
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] SonPool")
+            gcmd("data get entity @e[type=netheritesupremo:cthulhu_son,tag=son1,limit=1] Owner")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

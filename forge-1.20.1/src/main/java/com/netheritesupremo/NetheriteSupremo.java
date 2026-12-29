@@ -72,6 +72,7 @@ public class NetheriteSupremo {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(com.netheritesupremo.coven.Coven.DR_DOOM_EGG);
             event.accept(com.netheritesupremo.coven.Coven.CTHULHU_EGG);
+            event.accept(com.netheritesupremo.coven.Coven.CTHULHU_SON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.SHADOW_PERSON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.GHOST_EGG);
             event.accept(com.netheritesupremo.coven.Coven.DEMON_EGG);
