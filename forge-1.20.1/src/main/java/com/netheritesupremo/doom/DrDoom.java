@@ -43,13 +43,13 @@ import net.minecraftforge.common.ForgeHooks;
 import org.joml.Vector3f;
 
 /**
- * Dr. Doom: boss com 1024 de vida e 5000 de dano (o dano e aplicado direto, pois o atributo para em 2048). Imune a
+ * Dr. Doom: boss com 753.000 de vida e 5000 de dano (o dano e aplicado direto, pois o atributo para em 2048). Imune a
  * dano infinito (/kill, void, valores absurdos) e carrega um Totem de Netherite: na primeira morte revive com a vida
  * cheia. Habilidades: explosoes, projeteis verdes que ignoram armadura, raio que destroi construcoes, telecinese,
  * agarrar e arremessar.
  */
 public class DrDoom extends Monster {
-    public static final double POOL_MAX = 1024.0D;
+    public static final double POOL_MAX = 753_000.0D;
     private static final float INFINITE_DAMAGE = 1.0E7F;
     public static final float MELEE_DAMAGE = 5000.0F;
     private static final double BEAM_RANGE = 64.0D;
@@ -76,7 +76,7 @@ public class DrDoom extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1024.0D)
+                .add(Attributes.MAX_HEALTH, POOL_MAX)
                 .add(Attributes.ATTACK_DAMAGE, 2048.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.ARMOR, 30.0D)

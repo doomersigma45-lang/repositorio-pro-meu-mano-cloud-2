@@ -692,3 +692,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ### Vida real do Cthulhu e do Filho (1.90.2)
 **Não testado no jogo.** O jogo limita o atributo de vida a 1024, então o Cthulhu e o Filho do Cthulhu mostravam 1024 de vida. Agora o teto do atributo de vida é elevado (ajuste no código do mod) e a **vida real** (`Health`) é a própria reserva deles: **Cthulhu 1.000.000** e **Filho do Cthulhu 250.000** (o máximo também é informado assim). O **Dr. Doom** continua com 1024, como pedido no 1.88.0.
+
+### Vida do Dr. Doom (1.90.3)
+**Não testado no jogo.** O **Dr. Doom** agora tem **753.000 de vida** (vida real, usando o teto de vida elevado do 1.90.2). Continua com 5000 de dano, totem de netherite (revive uma vez) e imunidade a dano infinito. Doom já existentes em mundos salvos mantêm a vida guardada antiga; use um novo.
