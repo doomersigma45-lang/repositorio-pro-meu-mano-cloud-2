@@ -243,9 +243,9 @@ public class StrongestZombie extends Zombie {
             this.breakCooldown--;
         }
         this.tickHold();
-        if (this.fight > 0 && this.isAlive() && ++this.fightHealTimer >= 20) {
+        if (this.fight > 0 && this.isAlive() && ++this.fightHealTimer >= 10) {
             this.fightHealTimer = 0;
-            this.heal(this.getMaxHealth() * (0.003F + this.fight * 0.0003F));
+            this.heal(this.getMaxHealth() * (0.006F + this.fight * 0.0006F));
         }
         LivingEntity target = this.getTarget();
         if (target == null || !target.isAlive()) {

@@ -660,3 +660,8 @@ O cavalo esqueleto dele usava o renderer vanilla, que só tem textura para os ca
 - **Cabeça do Strongest Zombie removida** (item, drop, capacete que invocava zumbis, textura e modelo).
 - **Textura do Strongest Zombie**: é a que você mandou (strongestzombiebetter.png).
 - **Strongest Zombie evolutivo**: cada golpe dado ou recebido conta como "luta" (até 100, salva no mob). Cada luta dá **+3% de dano** e **+5% de vida máxima** (até 4x dano e 6x vida, respeitando o limite de 1024 de vida do jogo) e aumenta a **regeneração** (cura a cada segundo, maior quanto mais lutou). Também **quebra blocos** no caminho até o alvo (dureza até 30, só com mobGriefing ligado; bedrock e obsidiana ficam) e **agarra** o oponente: segura à frente, machuca (metade do dano a cada 0,5 s) por 2 s e depois **arremessa** (recarga de 5 s). A versão parasita herda tudo isso.
+
+### Ajustes (1.87.1)
+**Não testado no jogo.**
+- **Infecção**: mobs que têm versão parasita (aranha, vaca, zumbi, etc.) viraram Abominação/Quimera/Amálgama quando infectados de novo (30%). Agora eles sempre viram a própria versão parasita; a assimilação só vale para mobs sem versão parasita.
+- **Strongest Zombie**: a regeneração agora acontece 2x mais seguido e é 2x mais forte (de 0,6% da vida máxima a cada 0,5 s, subindo até 6,6% com 100 lutas).

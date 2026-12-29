@@ -303,6 +303,7 @@ public final class ParasiteBehavior {
             return false;
         }
         if (!(mob.hasEffect(ModEffects.INFESTATION.get()) || mob.hasEffect(ModEffects.PARASITIZED.get()))
+                || versionFor(mob.getType()) != null // quem tem versao parasita (aranha, vaca...) vira ela, nunca assimilado
                 || isImmuneToInfection(mob) || isParasitic(mob) || mob instanceof EnderDragon || mob instanceof WitherBoss
                 || mob.getMaxHealth() > 400.0F || mob.getRandom().nextInt(10) >= 3) {
             return false;
