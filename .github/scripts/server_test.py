@@ -857,7 +857,6 @@ def main():
             r.cmd("kill @e[type=minecraft:item]")
             r.cmd("kill @e[type=netheritesupremo:strongest_zombie]")
             time.sleep(1)
-            qcmd("execute if entity @e[type=minecraft:item,nbt={Item:{id:\"netheritesupremo:strongest_zombie_head\"}}]")
             annotate("notice", "mosquito e zumbi forte", mq)
             # perseguidor, besouro colossal, fungus
             h3 = []
@@ -1189,6 +1188,12 @@ def main():
             time.sleep(2)
             gcmd("execute unless entity @e[type=netheritesupremo:dr_doom] run say ERRO: dr_doom nao existe")
             gcmd("data get entity @e[type=netheritesupremo:dr_doom,limit=1] DoomPool")
+            # 1.87.0: Strongest Zombie escalavel (luta, quebra blocos, agarra)
+            r.cmd("summon netheritesupremo:strongest_zombie 1780 62 872 {Tags:[\"szfight\"]}")
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:strongest_zombie,tag=szfight] run say ERRO: strongest_zombie nao existe")
+            gcmd("data get entity @e[type=netheritesupremo:strongest_zombie,tag=szfight,limit=1] SzFight")
+            gcmd("attribute @e[type=netheritesupremo:strongest_zombie,tag=szfight,limit=1] minecraft:generic.max_health get")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

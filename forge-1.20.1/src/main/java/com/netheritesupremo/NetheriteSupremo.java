@@ -182,7 +182,6 @@ public class NetheriteSupremo {
             event.accept(ModItems.HYBRID_VILLAGER_SPAWN_EGG);
             event.accept(ModItems.GIANT_GLOW_SQUID_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(ModItems.STRONGEST_ZOMBIE_HEAD);
             event.accept(ModItems.HORSEMAN_SWORD);
             event.accept(ModItems.OBSIDIAN_SWORD);
             event.accept(ModItems.OBSIDIAN_AXE);

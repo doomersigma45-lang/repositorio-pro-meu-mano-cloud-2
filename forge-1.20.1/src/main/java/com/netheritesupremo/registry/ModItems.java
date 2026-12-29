@@ -302,11 +302,6 @@ public final class ModItems {
             "strongest_zombie_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.STRONGEST_ZOMBIE, 0x2F5A2A, 0x6B1A1A, new Item.Properties()));
 
-    /** Cabeca do zumbi mais forte: capacete que invoca zumbis defensores. */
-    public static final RegistryObject<Item> STRONGEST_ZOMBIE_HEAD = ITEMS.register("strongest_zombie_head",
-            () -> new com.netheritesupremo.item.StrongestZombieHeadItem(new Item.Properties().stacksTo(1)
-                    .rarity(net.minecraft.world.item.Rarity.EPIC)));
-
     public static final RegistryObject<Item> STALKER_SPAWN_EGG = ITEMS.register(
             "stalker_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.STALKER, 0x1C1C20, 0xF0F0F0, new Item.Properties()));

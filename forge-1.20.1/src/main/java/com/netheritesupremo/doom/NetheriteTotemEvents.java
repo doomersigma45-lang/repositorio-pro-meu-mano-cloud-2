@@ -15,8 +15,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Totem de Netherite: como o Totem da Imortalidade, na mao principal ou secundaria, mas devolve a vida toda e dá
- * efeitos bem mais fortes. Nao salva de /kill nem do void.
+ * Totem de Netherite: como o Totem da Imortalidade, na mao principal ou secundaria, mas devolve a vida toda, da +40 HP
+ * (Absorcao X) e efeitos bem mais fortes (Forca, Velocidade, Regeneracao IV, etc.). Nao salva de /kill nem do void.
  */
 @Mod.EventBusSubscriber(modid = NetheriteSupremo.MODID)
 public final class NetheriteTotemEvents {
@@ -44,10 +44,15 @@ public final class NetheriteTotemEvents {
         event.setCanceled(true);
         player.setHealth(player.getMaxHealth());
         player.removeAllEffects();
-        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 2));
-        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 4));
-        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0));
-        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 4));
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1200, 3));
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 4));
+        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 3600, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1800, 9)); // +40 HP (4 por nivel)
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2));
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 3600, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 200, 0));
+        player.setAbsorptionAmount(40.0F);
         player.getFoodData().setFoodLevel(20);
         player.invulnerableTime = 60;
         level.broadcastEntityEvent(player, (byte) 35);
