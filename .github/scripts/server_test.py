@@ -1253,6 +1253,22 @@ def main():
             gcmd("cavebiome terror")
             gcmd("cavebiome limao")
             gcmd("cavebiome diamante")
+            # 1.92.2: a geracao natural das regioes realmente troca a pedra?
+            cave_out = []
+            for kn, cmdn, blk2 in [("terror", "terror", "horror_stone"), ("limao", "limao", "lemon_stone"), ("diamante", "diamante", "minecraft:diamond_block")]:
+                reply = r.cmd(f"cavebiome {cmdn}")
+                mm = re.search(r"x=(-?\d+) z=(-?\d+)", reply)
+                cave_out.append(f"{kn}: {reply}")
+                if not mm:
+                    continue
+                cx, cz = int(mm.group(1)), int(mm.group(2))
+                r.cmd(f"forceload add {cx - 24} {cz - 24} {cx + 24} {cz + 24}")
+                time.sleep(25)
+                full = blk2 if ":" in blk2 else f"netheritesupremo:{blk2}"
+                cnt = r.cmd(f"fill {cx - 8} -30 {cz - 8} {cx + 7} -15 {cz + 7} minecraft:glass replace {full}")
+                cave_out.append(f"  contagem {full}: {cnt}")
+                r.cmd(f"forceload remove {cx - 24} {cz - 24} {cx + 24} {cz + 24}")
+            annotate("notice", "regioes de caverna", cave_out)
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

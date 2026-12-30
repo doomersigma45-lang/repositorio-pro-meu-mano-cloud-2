@@ -206,10 +206,29 @@ public final class CaveBiomeEvents {
                 .then(Commands.literal("terror").executes(c -> locate(c, CaveRegions.Kind.HORROR)))
                 .then(Commands.literal("limao").executes(c -> locate(c, CaveRegions.Kind.LEMON)))
                 .then(Commands.literal("diamante").executes(c -> locate(c, CaveRegions.Kind.DIAMOND)))
+                .then(Commands.literal("criar").requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("terror").executes(c -> create(c, CaveRegions.Kind.HORROR)))
+                        .then(Commands.literal("limao").executes(c -> create(c, CaveRegions.Kind.LEMON)))
+                        .then(Commands.literal("diamante").executes(c -> create(c, CaveRegions.Kind.DIAMOND))))
                 .then(Commands.literal("tp").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("terror").executes(c -> teleport(c, CaveRegions.Kind.HORROR)))
                         .then(Commands.literal("limao").executes(c -> teleport(c, CaveRegions.Kind.LEMON)))
                         .then(Commands.literal("diamante").executes(c -> teleport(c, CaveRegions.Kind.DIAMOND)))));
+    }
+
+    /** Transforma a area (7x7 chunks) em volta do jogador na regiao pedida, mesmo em chunks ja gerados. */
+    private static int create(CommandContext<CommandSourceStack> ctx, CaveRegions.Kind kind) {
+        CommandSourceStack src = ctx.getSource();
+        ServerLevel level = src.getLevel();
+        int pcx = Math.floorDiv((int) Math.floor(src.getPosition().x), 16);
+        int pcz = Math.floorDiv((int) Math.floor(src.getPosition().z), 16);
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                CaveRegionFeature.apply(level, level.getRandom(), (pcx + dx) * 16, (pcz + dz) * 16, kind);
+            }
+        }
+        src.sendSuccess(() -> Component.literal("Regiao criada em volta de voce (raio ~56 blocos, abaixo de y=38). Desca para ver."), true);
+        return 1;
     }
 
     private static int teleport(CommandContext<CommandSourceStack> ctx, CaveRegions.Kind kind) {

@@ -24,11 +24,12 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-        WorldGenLevel level = ctx.level();
-        RandomSource rnd = ctx.random();
         BlockPos origin = ctx.origin();
-        int x0 = origin.getX() & ~15;
-        int z0 = origin.getZ() & ~15;
+        return apply(ctx.level(), ctx.random(), origin.getX() & ~15, origin.getZ() & ~15, null);
+    }
+
+    /** Aplica a regiao ao chunk que comeca em (x0,z0). Com 'forced' != null, o chunk inteiro vira esse tipo (comando /cavebiome criar). */
+    public static boolean apply(WorldGenLevel level, RandomSource rnd, int x0, int z0, CaveRegions.Kind forced) {
         long seed = level.getSeed();
         int minY = level.getMinBuildHeight();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -37,7 +38,7 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
             for (int dz = 0; dz < 16; dz++) {
                 int x = x0 + dx;
                 int z = z0 + dz;
-                CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
+                CaveRegions.Kind kind = forced != null ? forced : CaveRegions.kindAt(seed, x, z);
                 if (kind == CaveRegions.Kind.NONE) {
                     continue;
                 }
@@ -67,18 +68,18 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         if (any) {
-            this.spawnResidents(level, rnd, x0, z0, seed, minY);
+            spawnResidents(level, rnd, x0, z0, seed, minY, forced);
         }
         return any;
     }
 
     /** Ja deixa moradores na regiao ao gerar o chunk (limaozinhos, golems de diamante, monstros do terror). */
-    private void spawnResidents(WorldGenLevel level, RandomSource rnd, int x0, int z0, long seed, int minY) {
+    private static void spawnResidents(WorldGenLevel level, RandomSource rnd, int x0, int z0, long seed, int minY, CaveRegions.Kind forced) {
         int attempts = 3;
         for (int i = 0; i < attempts; i++) {
             int x = x0 + rnd.nextInt(16);
             int z = z0 + rnd.nextInt(16);
-            CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
+            CaveRegions.Kind kind = forced != null ? forced : CaveRegions.kindAt(seed, x, z);
             float chance = switch (kind) {
                 case LEMON -> 0.5F;
                 case HORROR -> 0.18F;

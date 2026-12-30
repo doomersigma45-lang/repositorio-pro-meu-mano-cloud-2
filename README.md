@@ -726,3 +726,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - **Limão iluminado**: as pedras de limão (amarela e verde) emitem luz (nível 11) e o minério de limão nível 13, então a caverna inteira fica clara.
 - **Limãozinhos**: já nascem junto com a região (ao gerar o chunk) e o spawner próprio tenta várias vezes por segundo (até 14 por região perto de você); eles não somem ao se afastar.
 - **Terror e Diamante**: regiões bem mais comuns (terror 22% das células, limão 20%, diamante 8%, antes 18/18/3) e maiores; já nascem com moradores (Cave Dweller/Sem Rosto, Golem de Diamante). Chunks gerados antes da 1.92 **não mudam**. Novo comando (precisa de permissão de operador): `/cavebiome tp terror|limao|diamante` teleporta você para dentro da região mais próxima (gera os chunks na hora). `/cavebiome terror|limao|diamante` continua só mostrando as coordenadas.
+
+### Biomas de caverna: comando criar (1.92.2)
+**Não testado no jogo.** Novo comando (operador): `/cavebiome criar terror|limao|diamante` transforma a área em volta de você (7x7 chunks, ~56 blocos de raio, abaixo de y=38) na região pedida, **mesmo em chunks já gerados**, com cavernas, pedras, minérios e moradores. O teste de servidor agora conta os blocos de cada região gerada naturalmente.
