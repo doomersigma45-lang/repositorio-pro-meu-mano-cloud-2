@@ -1,6 +1,13 @@
 package com.netheritesupremo.cyclops;
 
 import java.util.EnumSet;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -39,6 +46,9 @@ import org.joml.Vector3f;
 public class CyclopsSkeleton extends Monster {
     private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.WHITE,
             BossEvent.BossBarOverlay.PROGRESS);
+    private static final EntityDataAccessor<Boolean> STONE = SynchedEntityData.defineId(CyclopsSkeleton.class, EntityDataSerializers.BOOLEAN);
+    private static final UUID STONE_HEALTH_ID = UUID.fromString("7c1e9b44-3a52-4f0e-9d7e-2b8a6c1d5e11");
+    private int sunTicks;
     private int laserCooldown = 80;
     private int laserCharge;
     private Vec3 laserDir = Vec3.ZERO;
@@ -73,8 +83,67 @@ public class CyclopsSkeleton extends Monster {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(STONE, false);
+    }
+
+    /** Versao de pedra (apos 15 s no sol): +400 de vida e imune a flechas. E o mesmo mob. */
+    public boolean isStone() {
+        return this.entityData.get(STONE);
+    }
+
+    /** Se queima ao sol (o gladiador nao queima). */
+    protected boolean canBurn() {
+        return true;
+    }
+
+    protected boolean inSun() {
+        return this.level().isDay() && this.level().canSeeSky(this.blockPosition()) && !this.level().isRaining();
+    }
+
+    private void turnToStone(ServerLevel level) {
+        this.entityData.set(STONE, true);
+        AttributeInstance hp = this.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null && hp.getModifier(STONE_HEALTH_ID) == null) {
+            hp.addPermanentModifier(new AttributeModifier(STONE_HEALTH_ID, "cyclops stone", 400.0D, AttributeModifier.Operation.ADDITION));
+        }
+        this.heal(400.0F);
+        this.clearFire();
+        this.sunTicks = 0;
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, this.getX(), this.getY(2.0D), this.getZ(), 60, 0.8D, 2.0D, 0.8D, 0.02D);
+        this.playSound(SoundEvents.STONE_BREAK, 3.0F, 0.5F);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (this.isStone() && source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow) {
+            this.playSound(SoundEvents.STONE_HIT, 1.0F, 1.0F);
+            return false;
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("CyclopsStone", this.isStone());
+        tag.putInt("CyclopsSunTicks", this.sunTicks);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.entityData.set(STONE, tag.getBoolean("CyclopsStone"));
+        this.sunTicks = tag.getInt("CyclopsSunTicks");
+    }
+
     /** Sol, luz forte ou fogo assustam o ciclope. */
     public boolean isScared() {
+        if (this.isStone()) {
+            return false;
+        }
         BlockPos pos = this.blockPosition();
         boolean sun = this.level().isDay() && this.level().canSeeSky(pos) && !this.level().isRaining();
         boolean light = this.level().getBrightness(LightLayer.BLOCK, pos) >= 9;
@@ -88,8 +157,17 @@ public class CyclopsSkeleton extends Monster {
             return;
         }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-        if (this.tickCount % 40 == 0 && this.level().isDay() && this.level().canSeeSky(this.blockPosition()) && !this.level().isRaining()) {
-            this.setSecondsOnFire(6); // queima ao sol
+        if (!this.isStone()) {
+            if (this.inSun()) {
+                if (this.canBurn() && this.tickCount % 40 == 0) {
+                    this.setSecondsOnFire(6); // queima ao sol
+                }
+                if (++this.sunTicks >= 300) { // 15 segundos no sol -> versao de pedra
+                    this.turnToStone(level);
+                }
+            } else if (this.sunTicks > 0) {
+                this.sunTicks--;
+            }
         }
         if (this.eatCooldown > 0) {
             this.eatCooldown--;

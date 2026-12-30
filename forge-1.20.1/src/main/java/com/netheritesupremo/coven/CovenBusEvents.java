@@ -29,6 +29,7 @@ public final class CovenBusEvents {
         event.put(Coven.TRIBE_CHIEF.get(), com.netheritesupremo.tribe.TribeChief.createAttributes().build());
         event.put(Coven.TRIBE_MEMBER.get(), com.netheritesupremo.tribe.TribeMember.createAttributes().build());
         event.put(Coven.CYCLOPS_SKELETON.get(), com.netheritesupremo.cyclops.CyclopsSkeleton.createAttributes().build());
+        event.put(Coven.CYCLOPS_GLADIATOR.get(), com.netheritesupremo.cyclops.CyclopsGladiator.createGladiatorAttributes().build());
         event.put(Coven.SCORPION.get(), com.netheritesupremo.scorpion.Scorpion.createBossAttributes().build());
         event.put(Coven.SCORPION_BABY.get(), com.netheritesupremo.scorpion.Scorpion.createBabyAttributes().build());
         event.put(Coven.NETHER_FUSION.get(), com.netheritesupremo.entity.NetherFusion.createFusionAttributes().build());
@@ -58,6 +59,7 @@ public final class CovenBusEvents {
                         && (level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER) || level.getBlockState(pos.above()).isAir()),
                 SpawnPlacementRegisterEvent.Operation.OR);
         night(event, Coven.CYCLOPS_SKELETON.get());
+        night(event, Coven.CYCLOPS_GLADIATOR.get());
         event.register(Coven.SCORPION.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> random.nextInt(8) == 0 && Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.OR);

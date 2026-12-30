@@ -454,5 +454,7 @@
   "item.netheritesupremo.diamond_golem_spawn_egg": "Ovo de Geração do Golem de Diamante",
   "message.netheritesupremo.cave_horror": "Você entrou no Bioma do Terror...",
   "message.netheritesupremo.cave_lemon": "Você entrou no Bioma de Limão",
-  "message.netheritesupremo.cave_diamond": "Você entrou no Bioma de Diamante!"
+  "message.netheritesupremo.cave_diamond": "Você entrou no Bioma de Diamante!",
+  "entity.netheritesupremo.cyclops_gladiator": "Esqueleto Ciclope Gladiador",
+  "item.netheritesupremo.cyclops_gladiator_spawn_egg": "Ovo de Geração do Ciclope Gladiador"
 }

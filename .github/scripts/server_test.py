@@ -1268,7 +1268,15 @@ def main():
                 cnt = r.cmd(f"fill {cx - 8} -30 {cz - 8} {cx + 7} -15 {cz + 7} minecraft:glass replace {full}")
                 cave_out.append(f"  contagem {full}: {cnt}")
                 r.cmd(f"forceload remove {cx - 24} {cz - 24} {cx + 24} {cz + 24}")
-            annotate("notice", "regioes de caverna", cave_out)
+            annotate("warning", "regioes de caverna", cave_out)
+            # 1.93.0: ciclope gladiador
+            gcmd('summon netheritesupremo:cyclops_gladiator 1800 62 884 {NoAI:1b,Tags:["gl193"]}')
+            time.sleep(2)
+            gcmd("execute unless entity @e[type=netheritesupremo:cyclops_gladiator,tag=gl193] run say ERRO: gladiador nao surgiu")
+            gcmd("attribute @e[type=netheritesupremo:cyclops_gladiator,limit=1] minecraft:generic.max_health get")
+            gcmd("data get entity @e[type=netheritesupremo:cyclops_gladiator,limit=1] HandItems[0].id")
+            gcmd("data get entity @e[type=netheritesupremo:cyclops_gladiator,limit=1] ArmorItems[3].id")
+            gcmd("kill @e[tag=gl193]")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

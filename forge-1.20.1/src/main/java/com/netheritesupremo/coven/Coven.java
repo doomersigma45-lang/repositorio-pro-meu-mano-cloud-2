@@ -91,6 +91,9 @@ public final class Coven {
     public static final RegistryObject<EntityType<com.netheritesupremo.cyclops.CyclopsSkeleton>> CYCLOPS_SKELETON = ENTITIES.register("cyclops_skeleton",
             () -> EntityType.Builder.<com.netheritesupremo.cyclops.CyclopsSkeleton>of(com.netheritesupremo.cyclops.CyclopsSkeleton::new, MobCategory.MONSTER)
                     .sized(1.5F, 5.0F).clientTrackingRange(12).build("cyclops_skeleton"));
+    public static final RegistryObject<EntityType<com.netheritesupremo.cyclops.CyclopsGladiator>> CYCLOPS_GLADIATOR = ENTITIES.register("cyclops_gladiator",
+            () -> EntityType.Builder.<com.netheritesupremo.cyclops.CyclopsGladiator>of(com.netheritesupremo.cyclops.CyclopsGladiator::new, MobCategory.MONSTER)
+                    .sized(2.1F, 7.0F).clientTrackingRange(14).build("cyclops_gladiator"));
     public static final RegistryObject<EntityType<com.netheritesupremo.scorpion.Scorpion>> SCORPION = ENTITIES.register("scorpion",
             () -> EntityType.Builder.<com.netheritesupremo.scorpion.Scorpion>of(com.netheritesupremo.scorpion.Scorpion::new, MobCategory.MONSTER)
                     .sized(3.2F, 2.0F).clientTrackingRange(10).build("scorpion"));
@@ -122,6 +125,8 @@ public final class Coven {
             () -> new ForgeSpawnEggItem(TRIBE_CHIEF, 0x96643C, 0xDC2828, new Item.Properties()));
     public static final RegistryObject<Item> CYCLOPS_SKELETON_EGG = ITEMS.register("cyclops_skeleton_spawn_egg",
             () -> new ForgeSpawnEggItem(CYCLOPS_SKELETON, 0xCDCDBE, 0xDC1E14, new Item.Properties()));
+    public static final RegistryObject<Item> CYCLOPS_GLADIATOR_EGG = ITEMS.register("cyclops_gladiator_spawn_egg",
+            () -> new ForgeSpawnEggItem(CYCLOPS_GLADIATOR, 0xCDCDBE, 0x8C8C96, new Item.Properties()));
     public static final RegistryObject<Item> SCORPION_EGG = ITEMS.register("scorpion_spawn_egg",
             () -> new ForgeSpawnEggItem(SCORPION, 0x4A3A22, 0x8228C8, new Item.Properties()));
     public static final RegistryObject<Item> NETHER_FUSION_EGG = ITEMS.register("nether_fusion_spawn_egg",

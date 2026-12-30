@@ -454,5 +454,7 @@
   "item.netheritesupremo.diamond_golem_spawn_egg": "Diamond Golem Spawn Egg",
   "message.netheritesupremo.cave_horror": "You entered the Horror Biome...",
   "message.netheritesupremo.cave_lemon": "You entered the Lemon Biome",
-  "message.netheritesupremo.cave_diamond": "You entered the Diamond Biome!"
+  "message.netheritesupremo.cave_diamond": "You entered the Diamond Biome!",
+  "entity.netheritesupremo.cyclops_gladiator": "Gladiator Cyclops Skeleton",
+  "item.netheritesupremo.cyclops_gladiator_spawn_egg": "Gladiator Cyclops Skeleton Spawn Egg"
 }

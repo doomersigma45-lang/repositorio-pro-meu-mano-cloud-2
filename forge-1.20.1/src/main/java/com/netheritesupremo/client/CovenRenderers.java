@@ -248,12 +248,24 @@ public final class CovenRenderers {
                 new net.minecraft.client.model.HumanoidModel<com.netheritesupremo.cyclops.CyclopsSkeleton>(ctx.bakeLayer(ModelLayers.SKELETON)), 1.2F) {
             @Override
             public ResourceLocation getTextureLocation(com.netheritesupremo.cyclops.CyclopsSkeleton entity) {
-                return new ResourceLocation("netheritesupremo", "textures/entity/cyclops_skeleton.png");
+                return new ResourceLocation("netheritesupremo", entity.isStone() ? "textures/entity/cyclops_skeleton_stone.png" : "textures/entity/cyclops_skeleton.png");
             }
 
             @Override
             protected void scale(com.netheritesupremo.cyclops.CyclopsSkeleton entity, PoseStack pose, float partialTick) {
                 pose.scale(2.5F, 2.5F, 2.5F);
+            }
+        });
+        event.registerEntityRenderer(Coven.CYCLOPS_GLADIATOR.get(), ctx -> new net.minecraft.client.renderer.entity.HumanoidMobRenderer<com.netheritesupremo.cyclops.CyclopsGladiator, CyclopsGladiatorModel>(ctx,
+                new CyclopsGladiatorModel(ctx.bakeLayer(CyclopsGladiatorModel.LAYER)), 1.6F) {
+            @Override
+            public ResourceLocation getTextureLocation(com.netheritesupremo.cyclops.CyclopsGladiator entity) {
+                return new ResourceLocation("netheritesupremo", entity.isStone() ? "textures/entity/cyclops_gladiator_stone.png" : "textures/entity/cyclops_gladiator.png");
+            }
+
+            @Override
+            protected void scale(com.netheritesupremo.cyclops.CyclopsGladiator entity, PoseStack pose, float partialTick) {
+                pose.scale(3.5F, 3.5F, 3.5F);
             }
         });
         event.registerEntityRenderer(Coven.SCORPION.get(), ctx -> new MobRenderer<com.netheritesupremo.scorpion.Scorpion, ScorpionModel>(ctx,
@@ -302,6 +314,7 @@ public final class CovenRenderers {
         event.registerLayerDefinition(CthulhuSonModel.LAYER, CthulhuSonModel::createLayer);
         event.registerLayerDefinition(ScorpionModel.LAYER, ScorpionModel::createLayer);
         event.registerLayerDefinition(TribeChiefModel.LAYER, TribeChiefModel::createLayer);
+        event.registerLayerDefinition(CyclopsGladiatorModel.LAYER, CyclopsGladiatorModel::createLayer);
         event.registerLayerDefinition(TribeMemberModel.LAYER, TribeMemberModel::createLayer);
         event.registerLayerDefinition(JetpackModel.LAYER, JetpackModel::createLayer);
         event.registerLayerDefinition(NetherFusionModel.LAYER, NetherFusionModel::createLayer);

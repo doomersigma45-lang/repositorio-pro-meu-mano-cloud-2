@@ -729,3 +729,8 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ### Biomas de caverna: comando criar (1.92.2)
 **Não testado no jogo.** Novo comando (operador): `/cavebiome criar terror|limao|diamante` transforma a área em volta de você (7x7 chunks, ~56 blocos de raio, abaixo de y=38) na região pedida, **mesmo em chunks já gerados**, com cavernas, pedras, minérios e moradores. O teste de servidor agora conta os blocos de cada região gerada naturalmente.
+
+### Ciclope Gladiador e Ciclope de Pedra (1.93.0)
+**Não testado no jogo.** Modelo, textura e números são meus (IA).
+- **Esqueleto Ciclope Gladiador** (ovo; também nasce à noite, raro): mesmo corpo e textura do ciclope, mas com **7 blocos de altura**, **706 de vida**, **ombreiras de ferro** (parte do modelo), **machado de ferro** (18 de dano: 10 base + machado), **escudo**, peitoral de ferro e **capacete de spectrite** (a armadura conta nos atributos, mas não é desenhada). **Não tem medo de nada**: não foge do sol, da luz ou do fogo e não queima. O escudo **bloqueia ~75% dos golpes e flechas que vêm de frente** (com som e o braço levantando) e empurra o atacante. Mantém o laser, o feixe que quebra blocos e o "comer" do ciclope. Dropa Olho de Ciclope, lingotes de ferro e, às vezes, o machado e o escudo.
+- **Versão de pedra** (vale para o ciclope comum e o gladiador): depois de **mais de 15 segundos seguidos no sol** ele vira a versão de pedra (é o mesmo mob): textura cinza, **+400 de vida máxima** (e cura 400), **imune a flechas** e deixa de ter medo. Se sair do sol o contador volta devagar.
