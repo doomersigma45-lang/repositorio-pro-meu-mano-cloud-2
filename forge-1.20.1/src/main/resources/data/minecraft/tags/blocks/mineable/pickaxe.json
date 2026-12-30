@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "netheritesupremo:spectrite_ore",
-    "netheritesupremo:spectrite_block"
+    "netheritesupremo:spectrite_block",
+    "netheritesupremo:horror_stone",
+    "netheritesupremo:lemon_stone",
+    "netheritesupremo:lime_stone",
+    "netheritesupremo:lemon_ore"
   ]
 }

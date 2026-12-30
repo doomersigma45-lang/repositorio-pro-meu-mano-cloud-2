@@ -1239,6 +1239,20 @@ def main():
             for n in ["tribe_chief","cyclops_skeleton","scorpion","nether_fusion","tribe_member","scorpion_baby"]:
                 gcmd(f"execute unless entity @e[type=netheritesupremo:{n},tag=x191] run say ERRO: {n} nao surgiu")
             gcmd("kill @e[tag=x191]")
+            # 1.92.0: biomas de caverna
+            for n,t2 in [("cave_dweller","1800"),("faceless","1804"),("lemon_creature","1808"),("diamond_golem","1812")]:
+                gcmd(f"summon netheritesupremo:{n} {t2} 62 876 {{NoAI:1b,Tags:[\"cv192\"]}}")
+            time.sleep(3)
+            for n in ["cave_dweller","faceless","lemon_creature","diamond_golem"]:
+                gcmd(f"execute unless entity @e[type=netheritesupremo:{n},tag=cv192] run say ERRO: {n} nao surgiu")
+            gcmd("kill @e[tag=cv192]")
+            for b in ["horror_stone","lemon_stone","lime_stone","lemon_ore","lemon_leaves","lemon_sapling"]:
+                gcmd(f"setblock 1800 70 880 netheritesupremo:{b}")
+                gcmd(f"execute unless block 1800 70 880 netheritesupremo:{b} run say ERRO: bloco {b} nao existe")
+            gcmd("setblock 1800 70 880 minecraft:air")
+            gcmd("cavebiome terror")
+            gcmd("cavebiome limao")
+            gcmd("cavebiome diamante")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

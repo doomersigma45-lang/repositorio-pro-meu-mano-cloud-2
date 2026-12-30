@@ -32,6 +32,7 @@ public class NetheriteSupremo {
         com.netheritesupremo.parasite.ParasiteBlood.register(modBus);
         com.netheritesupremo.parasite.ParasiteTree.register(modBus);
         com.netheritesupremo.coven.Coven.register(modBus);
+        com.netheritesupremo.cavebiome.CaveBiomes.register(modBus);
         com.netheritesupremo.viladeferro.VilaDeFerro.register(modBus);
         com.netheritesupremo.network.ModNetwork.register();
         modBus.addListener(this::commonSetup);
@@ -84,6 +85,17 @@ public class NetheriteSupremo {
             event.accept(com.netheritesupremo.coven.Coven.CYCLOPS_EYE);
             event.accept(com.netheritesupremo.coven.Coven.SCORPION_VENOM);
             event.accept(com.netheritesupremo.coven.Coven.JETPACK);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.CAVE_DWELLER_EGG);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.FACELESS_EGG);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_CREATURE_EGG);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.DIAMOND_GOLEM_EGG);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.HORROR_STONE_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_STONE_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LIME_STONE_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_ORE_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_LEAVES_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_SAPLING_ITEM);
+            event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON);
             event.accept(com.netheritesupremo.coven.Coven.SHADOW_PERSON_EGG);
             event.accept(com.netheritesupremo.coven.Coven.GHOST_EGG);
             event.accept(com.netheritesupremo.coven.Coven.DEMON_EGG);
