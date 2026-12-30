@@ -87,60 +87,77 @@ public final class CaveBiomeEvents {
             if (player.isSpectator()) {
                 continue;
             }
-            int dist = 16 + player.getRandom().nextInt(20);
-            double ang = player.getRandom().nextDouble() * Math.PI * 2.0D;
-            int x = (int) Math.floor(player.getX() + Math.cos(ang) * dist);
-            int z = (int) Math.floor(player.getZ() + Math.sin(ang) * dist);
-            CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
-            if (kind == CaveRegions.Kind.NONE) {
-                continue;
-            }
-            int y0 = player.blockPosition().getY() + player.getRandom().nextInt(17) - 8;
-            BlockPos pos = new BlockPos(x, y0, z);
-            if (!underground(level, pos) || !level.isLoaded(pos)) {
-                continue;
-            }
-            int h = kind == CaveRegions.Kind.DIAMOND ? 4 : 3;
-            boolean free = level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP);
-            for (int i = 0; i < h && free; i++) {
-                free = level.getBlockState(pos.above(i)).isAir();
-            }
-            if (!free) {
-                continue;
-            }
-            EntityType<? extends Mob> type;
-            int cap;
-            switch (kind) {
-                case HORROR -> {
-                    boolean dweller = player.getRandom().nextInt(3) != 0;
-                    type = dweller ? CaveBiomes.CAVE_DWELLER.get() : CaveBiomes.FACELESS.get();
-                    cap = dweller ? 4 : 2;
+            for (int attempt = 0; attempt < 10; attempt++) {
+                int dist = 12 + player.getRandom().nextInt(26);
+                double ang = player.getRandom().nextDouble() * Math.PI * 2.0D;
+                int x = (int) Math.floor(player.getX() + Math.cos(ang) * dist);
+                int z = (int) Math.floor(player.getZ() + Math.sin(ang) * dist);
+                CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
+                if (kind == CaveRegions.Kind.NONE || !level.isLoaded(new BlockPos(x, player.blockPosition().getY(), z))) {
+                    continue;
                 }
-                case LEMON -> {
-                    type = CaveBiomes.LEMON_CREATURE.get();
-                    cap = 8;
+                int h = kind == CaveRegions.Kind.DIAMOND ? 4 : (kind == CaveRegions.Kind.LEMON ? 2 : 3);
+                BlockPos pos = findSpot(level, x, z, player.blockPosition().getY() + 14, player.blockPosition().getY() - 16, h);
+                if (pos == null || !underground(level, pos)) {
+                    continue;
                 }
-                default -> {
-                    type = CaveBiomes.DIAMOND_GOLEM.get();
-                    cap = 2;
+                EntityType<? extends Mob> type;
+                int cap;
+                switch (kind) {
+                    case HORROR -> {
+                        boolean dweller = player.getRandom().nextInt(3) != 0;
+                        type = dweller ? CaveBiomes.CAVE_DWELLER.get() : CaveBiomes.FACELESS.get();
+                        cap = dweller ? 4 : 2;
+                    }
+                    case LEMON -> {
+                        type = CaveBiomes.LEMON_CREATURE.get();
+                        cap = 14;
+                    }
+                    default -> {
+                        type = CaveBiomes.DIAMOND_GOLEM.get();
+                        cap = 2;
+                    }
                 }
+                AABB box = new AABB(pos).inflate(64.0D);
+                if (level.getEntitiesOfClass(Mob.class, box, e -> e.getType() == type).size() >= cap
+                        || level.getNearestPlayer(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 8.0D, false) != null) {
+                    continue;
+                }
+                Mob mob = type.create(level);
+                if (mob == null) {
+                    continue;
+                }
+                mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, player.getRandom().nextFloat() * 360.0F, 0.0F);
+                if (!level.noCollision(mob)) {
+                    mob.discard();
+                    continue;
+                }
+                mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
+                level.addFreshEntity(mob);
+                break;
             }
-            AABB box = new AABB(pos).inflate(64.0D);
-            if (level.getEntitiesOfClass(Mob.class, box, e -> e.getType() == type).size() >= cap || level.getNearestPlayer(x + 0.5D, y0, z + 0.5D, 10.0D, false) != null) {
-                continue;
-            }
-            Mob mob = type.create(level);
-            if (mob == null) {
-                continue;
-            }
-            mob.moveTo(x + 0.5D, y0, z + 0.5D, player.getRandom().nextFloat() * 360.0F, 0.0F);
-            if (!level.noCollision(mob)) {
-                mob.discard();
-                continue;
-            }
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
-            level.addFreshEntity(mob);
         }
+    }
+
+    /** Procura, de cima para baixo, um chao firme com 'height' blocos de ar acima. */
+    static BlockPos findSpot(Level level, int x, int z, int yTop, int yBottom, int height) {
+        int top = Math.min(yTop, 38);
+        int bottom = Math.max(yBottom, level.getMinBuildHeight() + 6);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = top; y >= bottom; y--) {
+            p.set(x, y, z);
+            if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) {
+                continue;
+            }
+            boolean free = true;
+            for (int i = 0; i < height && free; i++) {
+                free = level.getBlockState(p.above(i)).isAir();
+            }
+            if (free) {
+                return p.immutable();
+            }
+        }
+        return null;
     }
 
     // ---------------------------------------------------------------- monstros mais fortes no terror
@@ -188,7 +205,71 @@ public final class CaveBiomeEvents {
         event.getDispatcher().register(Commands.literal("cavebiome")
                 .then(Commands.literal("terror").executes(c -> locate(c, CaveRegions.Kind.HORROR)))
                 .then(Commands.literal("limao").executes(c -> locate(c, CaveRegions.Kind.LEMON)))
-                .then(Commands.literal("diamante").executes(c -> locate(c, CaveRegions.Kind.DIAMOND))));
+                .then(Commands.literal("diamante").executes(c -> locate(c, CaveRegions.Kind.DIAMOND)))
+                .then(Commands.literal("tp").requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("terror").executes(c -> teleport(c, CaveRegions.Kind.HORROR)))
+                        .then(Commands.literal("limao").executes(c -> teleport(c, CaveRegions.Kind.LEMON)))
+                        .then(Commands.literal("diamante").executes(c -> teleport(c, CaveRegions.Kind.DIAMOND)))));
+    }
+
+    private static int teleport(CommandContext<CommandSourceStack> ctx, CaveRegions.Kind kind) {
+        CommandSourceStack src = ctx.getSource();
+        ServerPlayer player = src.getPlayer();
+        if (player == null) {
+            src.sendFailure(Component.literal("Use como jogador."));
+            return 0;
+        }
+        ServerLevel level = src.getLevel();
+        long seed = level.getSeed();
+        int px = player.blockPosition().getX();
+        int pz = player.blockPosition().getZ();
+        int pcx = Math.floorDiv(px, CaveRegions.CELL);
+        int pcz = Math.floorDiv(pz, CaveRegions.CELL);
+        double best = Double.MAX_VALUE;
+        int bx = 0;
+        int bz = 0;
+        for (int cx = pcx - 30; cx <= pcx + 30; cx++) {
+            for (int cz = pcz - 30; cz <= pcz + 30; cz++) {
+                if (CaveRegions.cellKind(seed, cx, cz) != kind) {
+                    continue;
+                }
+                int x = CaveRegions.centerX(seed, cx, cz);
+                int z = CaveRegions.centerZ(seed, cx, cz);
+                double d = (double) (x - px) * (x - px) + (double) (z - pz) * (z - pz);
+                if (d < best && d > 40.0D * 40.0D) {
+                    best = d;
+                    bx = x;
+                    bz = z;
+                }
+            }
+        }
+        if (best == Double.MAX_VALUE) {
+            src.sendFailure(Component.literal("Nenhuma regiao encontrada por perto."));
+            return 0;
+        }
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                level.getChunk((bx >> 4) + dx, (bz >> 4) + dz);
+            }
+        }
+        for (int r = 0; r <= 42; r += 3) {
+            for (int a = 0; a < 12; a++) {
+                int x = bx + (int) Math.round(Math.cos(a * Math.PI / 6.0D) * r);
+                int z = bz + (int) Math.round(Math.sin(a * Math.PI / 6.0D) * r);
+                if (CaveRegions.kindAt(seed, x, z) != kind) {
+                    continue;
+                }
+                BlockPos spot = findSpot(level, x, z, 36, level.getMinBuildHeight() + 8, 3);
+                if (spot != null) {
+                    player.teleportTo(level, spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, player.getYRot(), 0.0F);
+                    src.sendSuccess(() -> Component.literal("Teleportado para a regiao (x=" + spot.getX() + " y=" + spot.getY() + " z=" + spot.getZ()
+                            + "). Se estiver tudo normal, essa area ja tinha sido gerada antes da 1.92: va a outra regiao (os chunks velhos nao mudam)."), false);
+                    return 1;
+                }
+            }
+        }
+        src.sendFailure(Component.literal("Nao achei um espaco aberto na regiao em x=" + bx + " z=" + bz + "."));
+        return 0;
     }
 
     private static int locate(CommandContext<CommandSourceStack> ctx, CaveRegions.Kind kind) {

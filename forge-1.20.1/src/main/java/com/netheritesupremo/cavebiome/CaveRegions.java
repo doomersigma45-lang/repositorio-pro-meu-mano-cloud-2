@@ -4,7 +4,7 @@ package com.netheritesupremo.cavebiome;
 public final class CaveRegions {
     public enum Kind { NONE, HORROR, LEMON, DIAMOND }
 
-    public static final int CELL = 192;
+    public static final int CELL = 224;
 
     private CaveRegions() {
     }
@@ -21,29 +21,29 @@ public final class CaveRegions {
 
     public static Kind cellKind(long seed, int cx, int cz) {
         double r = ((cellHash(seed, cx, cz) >>> 11) & 0xFFFFF) / 1048576.0D;
-        if (r < 0.18D) {
+        if (r < 0.22D) {
             return Kind.HORROR;
         }
-        if (r < 0.36D) {
+        if (r < 0.42D) {
             return Kind.LEMON;
         }
-        if (r < 0.39D) {
+        if (r < 0.50D) {
             return Kind.DIAMOND;
         }
         return Kind.NONE;
     }
 
     public static int centerX(long seed, int cx, int cz) {
-        return cx * CELL + 72 + (int) ((cellHash(seed, cx, cz) >>> 20) & 0x2F);
+        return cx * CELL + 80 + (int) ((cellHash(seed, cx, cz) >>> 20) & 0x2F);
     }
 
     public static int centerZ(long seed, int cx, int cz) {
-        return cz * CELL + 72 + (int) ((cellHash(seed, cx, cz) >>> 28) & 0x2F);
+        return cz * CELL + 80 + (int) ((cellHash(seed, cx, cz) >>> 28) & 0x2F);
     }
 
     private static double radius(long seed, int cx, int cz, Kind kind) {
         double f = ((cellHash(seed, cx, cz) >>> 36) & 0xFF) / 255.0D;
-        return kind == Kind.DIAMOND ? 34.0D + 10.0D * f : 40.0D + 16.0D * f;
+        return kind == Kind.DIAMOND ? 38.0D + 12.0D * f : 44.0D + 16.0D * f;
     }
 
     public static Kind kindAt(long seed, int x, int z) {

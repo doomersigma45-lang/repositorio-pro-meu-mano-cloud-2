@@ -66,7 +66,54 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
+        if (any) {
+            this.spawnResidents(level, rnd, x0, z0, seed, minY);
+        }
         return any;
+    }
+
+    /** Ja deixa moradores na regiao ao gerar o chunk (limaozinhos, golems de diamante, monstros do terror). */
+    private void spawnResidents(WorldGenLevel level, RandomSource rnd, int x0, int z0, long seed, int minY) {
+        int attempts = 3;
+        for (int i = 0; i < attempts; i++) {
+            int x = x0 + rnd.nextInt(16);
+            int z = z0 + rnd.nextInt(16);
+            CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
+            float chance = switch (kind) {
+                case LEMON -> 0.5F;
+                case HORROR -> 0.18F;
+                case DIAMOND -> 0.3F;
+                default -> 0.0F;
+            };
+            if (chance <= 0.0F || rnd.nextFloat() >= chance) {
+                continue;
+            }
+            int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+            int top = Math.min(30, surface - 12);
+            BlockPos spot = null;
+            for (int y = top; y > minY + 8 && spot == null; y--) {
+                BlockPos p = new BlockPos(x, y, z);
+                if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && level.getBlockState(p.above(2)).isAir()
+                        && level.getBlockState(p.below()).isSolid()) {
+                    spot = p;
+                }
+            }
+            if (spot == null) {
+                continue;
+            }
+            net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type = switch (kind) {
+                case LEMON -> CaveBiomes.LEMON_CREATURE.get();
+                case DIAMOND -> CaveBiomes.DIAMOND_GOLEM.get();
+                default -> rnd.nextInt(4) == 0 ? CaveBiomes.FACELESS.get() : CaveBiomes.CAVE_DWELLER.get();
+            };
+            net.minecraft.world.entity.Mob mob = type.create(level.getLevel());
+            if (mob == null) {
+                continue;
+            }
+            mob.moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, rnd.nextFloat() * 360.0F, 0.0F);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION, null, null);
+            level.addFreshEntity(mob);
+        }
     }
 
     private static BlockState ore(Block normal, Block deep, int y) {

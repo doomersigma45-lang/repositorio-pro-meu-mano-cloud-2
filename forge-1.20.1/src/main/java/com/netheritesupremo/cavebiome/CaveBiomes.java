@@ -37,11 +37,11 @@ public final class CaveBiomes {
     public static final RegistryObject<Block> HORROR_STONE = BLOCKS.register("horror_stone",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
     public static final RegistryObject<Block> LEMON_STONE = BLOCKS.register("lemon_stone",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 11)));
     public static final RegistryObject<Block> LIME_STONE = BLOCKS.register("lime_stone",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 11)));
     public static final RegistryObject<Block> LEMON_ORE = BLOCKS.register("lemon_ore",
-            () -> new DropExperienceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(3.0F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE),
+            () -> new DropExperienceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(3.0F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 13),
                     UniformInt.of(1, 3)));
     public static final RegistryObject<Block> LEMON_LEAVES = BLOCKS.register("lemon_leaves",
             () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));

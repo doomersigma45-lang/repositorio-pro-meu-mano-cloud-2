@@ -38,6 +38,11 @@ public class LemonCreature extends PathfinderMob {
     }
 
     @Override
+    public boolean removeWhenFarAway(double distance) {
+        return false;
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.FROG_AMBIENT;
     }

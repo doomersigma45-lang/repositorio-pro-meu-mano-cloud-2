@@ -720,3 +720,9 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - **Limão** (comum): pedras amarelas e verdes (**Pedra de Limão** e **Pedra Verde de Limão**), minério de ferro, carvão e **Minério de Limão** (dropa **Limão**, comida, e às vezes **Semente de Limoeiro**, que vira uma árvore de limoeiro com folhas que também dropam limão). Mobs: **Limãozinho**, pequeno e pacífico (foge se machucado).
 - **Diamante** (o mais raro): a pedra vira minério de diamante (65%) ou bloco de diamante (30%). Mobs: **Golem de Diamante** (350 de vida, 40 a 45 de dano). Eles ficam andando/parados e **atacam quem quebrar diamante** a menos de 40 blocos (por 2 minutos) ou quem bater neles.
 - Todos os mobs têm ovo de geração no menu de criativo, e os blocos novos também.
+
+### Biomas de caverna: ajustes (1.92.1)
+**Não testado no jogo.**
+- **Limão iluminado**: as pedras de limão (amarela e verde) emitem luz (nível 11) e o minério de limão nível 13, então a caverna inteira fica clara.
+- **Limãozinhos**: já nascem junto com a região (ao gerar o chunk) e o spawner próprio tenta várias vezes por segundo (até 14 por região perto de você); eles não somem ao se afastar.
+- **Terror e Diamante**: regiões bem mais comuns (terror 22% das células, limão 20%, diamante 8%, antes 18/18/3) e maiores; já nascem com moradores (Cave Dweller/Sem Rosto, Golem de Diamante). Chunks gerados antes da 1.92 **não mudam**. Novo comando (precisa de permissão de operador): `/cavebiome tp terror|limao|diamante` teleporta você para dentro da região mais próxima (gera os chunks na hora). `/cavebiome terror|limao|diamante` continua só mostrando as coordenadas.
