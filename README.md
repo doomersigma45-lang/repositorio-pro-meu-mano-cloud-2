@@ -749,3 +749,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - Mobs aquáticos agora detectam água primordial e suco como água (não se afogam mais).
 - Bioma de limão: sem água, lava, nem vegetação/blocos de outras cavernas (musgo, dripstone, sculk, ametista etc.); regiões de caverna não se sobrepõem mais.
 - Modelos e texturas gerados por IA; não testado no jogo.
+
+## 1.95.1
+- O mob que era chamado de Omnidens agora se chama Caranguejo-ferradura (o Omnidens de verdade ainda não foi feito).
