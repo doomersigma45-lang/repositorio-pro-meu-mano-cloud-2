@@ -88,6 +88,9 @@ public final class CaveBiomes {
             () -> EntityType.Builder.<Omnidens>of(Omnidens::new, MobCategory.CREATURE).sized(1.0F, 0.5F).clientTrackingRange(8).build("omnidens"));
     public static final RegistryObject<EntityType<Submarine>> SUBMARINE = ENTITIES.register("submarine",
             () -> EntityType.Builder.<Submarine>of(Submarine::new, MobCategory.MISC).sized(1.8F, 1.5F).clientTrackingRange(10).build("submarine"));
+    public static final RegistryObject<EntityType<SubmarineMissile>> SUBMARINE_MISSILE = ENTITIES.register("submarine_missile",
+            () -> EntityType.Builder.<SubmarineMissile>of(SubmarineMissile::new, MobCategory.MISC).sized(0.4F, 0.4F)
+                    .clientTrackingRange(8).updateInterval(1).build("submarine_missile"));
 
     public static final RegistryObject<Item> LEMON_FISH_BUCKET = ITEMS.register("lemon_fish_bucket",
             () -> new MobBucketItem(LEMON_FISH, CaveFluids.LEMON_JUICE.source, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));

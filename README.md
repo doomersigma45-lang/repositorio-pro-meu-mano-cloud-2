@@ -742,3 +742,10 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - Petróleo (raro, em cavernas e oceano) usado como combustível do Submarino.
 - Comandos: `/cavebiome oceano`, `/cavebiome criar limao|oceano`, `/cavebiome tp oceano`.
 - Modelos, texturas e números gerados por IA; não testado no jogo.
+
+## 1.95.0
+- Submarino: cabine com interior (bancos, painel, volante), cúpula de vidro mais atrás e sem grades, lanternas que brilham, mais rápido e com mísseis (botão esquerdo do mouse ao pilotar; 100 de dano; custa combustível).
+- Omnidens refeito com modelo de caranguejo-ferradura (casco em ferradura, cauda, 5 pares de patas).
+- Mobs aquáticos agora detectam água primordial e suco como água (não se afogam mais).
+- Bioma de limão: sem água, lava, nem vegetação/blocos de outras cavernas (musgo, dripstone, sculk, ametista etc.); regiões de caverna não se sobrepõem mais.
+- Modelos e texturas gerados por IA; não testado no jogo.

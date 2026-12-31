@@ -85,44 +85,64 @@ build(F, {"fish": ((116, 196, 60), 8), "fhead": ((144, 216, 88), 6), "ffin": ((8
       "tools/LemonFishModel.java.tpl", 24, 32, sp_fish((70, 130, 34)))
 os.remove(JAVA + "_unused.java")
 
-# ---------------------------------------------------------------- Omnidens (caranguejo-ferradura)
-O = [("shield", None, (0, 20, 0, 0, 0, 0), [(-6, -3, -7, 12, 3, 8, "shell")]),
-     ("shieldL", "shield", (6, 0, -3, 0, 0, 0.35), [(0, -2.5, -4, 3, 2.5, 7, "shell")]),
-     ("shieldR", "shield", (-6, 0, -3, 0, 0, -0.35), [(-3, -2.5, -4, 3, 2.5, 7, "shell")]),
-     ("eyeL", "shield", (2.2, -3, -2.5, 0, 0, 0), [(-0.7, -1, -0.7, 1.4, 1, 1.4, "eye")]),
-     ("eyeR", "shield", (-2.2, -3, -2.5, 0, 0, 0), [(-0.7, -1, -0.7, 1.4, 1, 1.4, "eye")]),
-     ("abdomen", None, (0, 20, 1, 0, 0, 0), [(-4.5, -2.5, 0, 9, 2.5, 6, "shell2")]),
-     ("telson", "abdomen", (0, -1.2, 6, -0.15, 0, 0), [(-0.5, -0.5, 0, 1, 1, 9, "tail")])]
-for i in range(3):
-    z = -4 + i * 3.2
-    O.append((f"legL{i}", None, (3.5, 20, z, 0, 0, -0.6), [(-0.5, 0, -0.5, 1, 5, 1, "leg")]))
-    O.append((f"legR{i}", None, (-3.5, 20, z, 0, 0, 0.6), [(-0.5, 0, -0.5, 1, 5, 1, "leg")]))
-PAL_O = {"shell": ((96, 86, 64), 9), "shell2": ((84, 76, 58), 9), "eye": ((20, 18, 14), 4), "tail": ((60, 54, 42), 6), "leg": ((70, 62, 48), 6)}
+# ---------------------------------------------------------------- Omnidens (caranguejo-ferradura, 1.95.0)
+O = [("shield", None, (0, 19, 0, 0, 0, 0),
+      [(-3, -3, -10, 6, 3, 2, "shell"), (-5, -3, -8, 10, 3, 2, "shell"), (-6.5, -3, -6, 13, 3, 2, "shell"),
+       (-7.5, -3, -4, 15, 3, 5, "shell"), (-5.5, -4.5, -7, 11, 1.5, 8, "shell2"), (-1, -6, -6, 2, 1.5, 6, "ridge")]),
+     ("spineL", "shield", (7, 0, 0.5, 0, -0.25, 0), [(-0.5, -3, 0, 1.5, 2, 6, "shell2")]),
+     ("spineR", "shield", (-7, 0, 0.5, 0, 0.25, 0), [(-1, -3, 0, 1.5, 2, 6, "shell2")]),
+     ("eyeL", "shield", (4.2, -4.5, -4.5, 0, 0, 0), [(-0.8, -1.2, -0.8, 1.6, 1.2, 1.6, "eye")]),
+     ("eyeR", "shield", (-4.2, -4.5, -4.5, 0, 0, 0), [(-0.8, -1.2, -0.8, 1.6, 1.2, 1.6, "eye")]),
+     ("eyeM", "shield", (0, -6, -7, 0, 0, 0), [(-0.5, -0.8, -0.5, 1, 0.8, 1, "eye")]),
+     ("abdomen", None, (0, 19, 1, 0, 0, 0),
+      [(-4.5, -2.5, 0, 9, 2.5, 4, "shell2"), (-3.2, -2.5, 4, 6.4, 2.5, 2, "shell2"),
+       (4.5, -2, 0.3, 1.5, 1, 1, "ridge"), (4.5, -2, 2, 1.5, 1, 1, "ridge"), (-6, -2, 0.3, 1.5, 1, 1, "ridge"), (-6, -2, 2, 1.5, 1, 1, "ridge")]),
+     ("telson", "abdomen", (0, -1.2, 6, -0.12, 0, 0), [(-0.9, -0.9, 0, 1.8, 1.8, 5, "tail"), (-0.5, -0.5, 5, 1, 1, 5, "tail")])]
+for i in range(5):
+    z = -6 + i * 2.6
+    O.append((f"legL{i}", None, (4 - 0.3 * i, 19.5, z, 0, 0, -0.55), [(-0.5, 0, -0.5, 1, 5, 1, "leg")]))
+    O.append((f"legR{i}", None, (-4 + 0.3 * i, 19.5, z, 0, 0, 0.55), [(-0.5, 0, -0.5, 1, 5, 1, "leg")]))
+PAL_O = {"shell": ((92, 80, 58), 9), "shell2": ((80, 70, 52), 9), "ridge": ((112, 98, 70), 7), "eye": ((18, 16, 12), 4),
+         "tail": ((58, 50, 38), 6), "leg": ((66, 58, 44), 6)}
 def sp_o(put, rnd, x0, y0, w, h, kind, name):
     if kind in ("shell", "shell2") and name == "top":
         for i in range(0, w, 3):
             for j in range(h):
-                put(x0 + i, y0 + j, (122, 110, 82))
+                put(x0 + i, y0 + j, (116, 104, 78))
         for _ in range(w * h // 12):
-            put(x0 + rnd.randrange(w), y0 + rnd.randrange(h), (66, 58, 42))
-    if kind == "shell" and name in ("front", "left", "right"):
+            put(x0 + rnd.randrange(w), y0 + rnd.randrange(h), (62, 54, 40))
+    if kind in ("shell", "shell2") and name in ("front", "left", "right", "back"):
         for i in range(w):
-            put(x0 + i, y0 + h - 1, (60, 52, 38))
+            put(x0 + i, y0 + h - 1, (56, 48, 36))
 build(O, PAL_O, "omnidens.png", "OmnidensModel.java", "tools/OmnidensModel.java.tpl", 25, 64, sp_o)
 
-# ---------------------------------------------------------------- Submarino
-S = [("hull", None, (0, 24, 0, 0, 0, 0), [(-9, -14, -15, 18, 14, 30, "hull")]),
+# ---------------------------------------------------------------- Submarino (1.95.0: cabine com interior, cupula atras, lanternas)
+S = [("floor", None, (0, 24, 0, 0, 0, 0), [(-9, -4, -15, 18, 4, 30, "hull")]),
+     ("wallL", None, (0, 20, 0, 0, 0, 0), [(7, -6, -7, 2, 6, 20, "hull")]),
+     ("wallR", None, (0, 20, 0, 0, 0, 0), [(-9, -6, -7, 2, 6, 20, "hull")]),
+     ("dash", None, (0, 20, 0, 0, 0, 0), [(-9, -6, -15, 18, 6, 8, "hull")]),
+     ("rearwall", None, (0, 20, 0, 0, 0, 0), [(-9, -6, 13, 18, 6, 2, "hull")]),
      ("nose", None, (0, 24, 0, 0, 0, 0), [(-6, -11, -20, 12, 10, 5, "nose")]),
      ("tail", None, (0, 24, 0, 0, 0, 0), [(-5, -11, 15, 10, 8, 6, "nose")]),
-     ("dome", None, (0, 10, 0, 0, 0, 0), [(-6, -6, -12, 12, 6, 12, "glass")]),
-     ("fin", None, (0, 10, 11, 0, 0, 0), [(-1, -8, 0, 2, 8, 7, "nose")]),
+     ("panel", None, (0, 20, 0, 0, 0, 0), [(-6, -9, -13, 12, 3, 5, "panel")]),
+     ("wheel", None, (0, 13, -8, -0.6, 0, 0),
+      [(-3, -3, 0, 6, 1, 1, "dark"), (-3, 2, 0, 6, 1, 1, "dark"), (-3, -3, 0, 1, 6, 1, "dark"), (2, -3, 0, 1, 6, 1, "dark")]),
+     ("seat0", None, (0, 20, -1, 0, 0, 0), [(-3, -2, -3, 6, 2, 6, "seat"), (-3, -9, 3, 6, 9, 2, "seat")]),
+     ("seat1", None, (0, 20, 8, 0, 0, 0), [(-3, -2, -3, 6, 2, 6, "seat"), (-3, -9, 3, 6, 9, 2, "seat")]),
+     ("domeLow", None, (0, 14, 0, 0, 0, 0), [(-8, -8, -7, 16, 8, 21, "glass")]),
+     ("domeUp", None, (0, 6, 0, 0, 0, 0), [(-6, -6, -5, 12, 6, 17, "glass")]),
+     ("fin", None, (0, 13, 15, 0, 0, 0), [(-1, -8, 0, 2, 8, 6, "nose")]),
      ("finL", None, (0, 19, 9, 0, 0, 0), [(9, -1, -3, 7, 2, 8, "nose")]),
      ("finR", None, (0, 19, 9, 0, 0, 0), [(-16, -1, -3, 7, 2, 8, "nose")]),
-     ("lamp", None, (0, 18, -20, 0, 0, 0), [(-2, -2, -1, 4, 3, 1, "lamp")]),
+     ("lampL", None, (0, 24, 0, 0, 0, 0), [(2.5, -9, -21.5, 3, 3, 1.5, "lamp")]),
+     ("lampR", None, (0, 24, 0, 0, 0, 0), [(-5.5, -9, -21.5, 3, 3, 1.5, "lamp")]),
+     ("sideL", None, (0, 24, 0, 0, 0, 0), [(9, -8, -11, 1.5, 3, 3, "lamp")]),
+     ("sideR", None, (0, 24, 0, 0, 0, 0), [(-10.5, -8, -11, 1.5, 3, 3, "lamp")]),
+     ("beacon", None, (0, 0, 3, 0, 0, 0), [(-1.5, -2, -1.5, 3, 2, 3, "lamp")]),
      ("hub", None, (0, 17, 21, 0, 0, 0), [(-1.5, -1.5, 0, 3, 3, 3, "dark")]),
      ("prop", None, (0, 17, 24, 0, 0, 0), [(-1, -8, 0, 2, 16, 1, "prop"), (-8, -1, 0, 16, 2, 1, "prop")])]
-PAL_S = {"hull": ((234, 182, 34), 7), "nose": ((206, 148, 28), 7), "glass": ((150, 206, 236), 6), "lamp": ((255, 250, 200), 3),
-         "dark": ((60, 56, 52), 4), "prop": ((92, 92, 100), 5)}
+PAL_S = {"hull": ((234, 182, 34), 7), "nose": ((206, 148, 28), 7), "glass": ((170, 222, 246), 4), "lamp": ((255, 250, 200), 3),
+         "dark": ((50, 48, 46), 4), "prop": ((92, 92, 100), 5), "seat": ((160, 46, 40), 8), "panel": ((52, 58, 64), 5)}
 def sp_s(put, rnd, x0, y0, w, h, kind, name):
     if kind == "hull" and name in ("left", "right"):
         for j in range(h):
@@ -137,9 +157,25 @@ def sp_s(put, rnd, x0, y0, w, h, kind, name):
     if kind == "nose" and name in ("front", "back"):
         for i in range(w):
             put(x0 + i, y0 + h // 2, (130, 92, 16))
+    if kind == "panel" and name in ("top", "back"):
+        for j in range(h):
+            for i in range(w):
+                if (i + j) % 3 == 0 and rnd.random() < 0.55:
+                    put(x0 + i, y0 + j, rnd.choice([(80, 220, 120), (240, 90, 70), (250, 210, 80), (90, 190, 250)]))
+    if kind == "seat" and name == "top":
+        for i in range(0, w, 3):
+            for j in range(h):
+                put(x0 + i, y0 + j, (120, 30, 28))
     if kind == "glass":
         for j in range(h):
             for i in range(w):
-                edge = i in (0, w - 1) or j in (0, h - 1) or i % 4 == 0
-                put(x0 + i, y0 + j, (70, 104, 124, 210) if edge else (170 + rnd.randint(-8, 8), 222, 246, 85))
-build(S, PAL_S, "submarine.png", "SubmarineModel.java", "tools/SubmarineModel.java.tpl", 26, 128, sp_s)
+                put(x0 + i, y0 + j, (176 + rnd.randint(-6, 6), 226, 248, 62))
+build(S, PAL_S, "submarine.png", "SubmarineModel.java", "tools/SubmarineModel.java.tpl", 26, (128, 160), sp_s)
+
+# textura de brilho das lanternas (so as lampadas, desenhadas no escuro)
+def sp_glow(put, rnd, x0, y0, w, h, kind, name):
+    for j in range(h):
+        for i in range(w):
+            put(x0 + i, y0 + j, (255, 244, 170, 255) if kind == "lamp" else (0, 0, 0, 0))
+build(S, PAL_S, "submarine_glow.png", "_unused.java", "tools/SubmarineModel.java.tpl", 26, (128, 160), sp_glow)
+os.remove(JAVA + "_unused.java")

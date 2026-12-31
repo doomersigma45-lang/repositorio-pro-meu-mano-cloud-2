@@ -32,7 +32,9 @@ public class Submarine extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> THRUST = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     public static final int MAX_FUEL = 24000;
     public static final int BUCKET_FUEL = 6000;
-    private static final double MAX_SPEED = 0.34D;
+    public static final int MISSILE_FUEL = 500;
+    private long nextMissile;
+    private static final double MAX_SPEED = 0.62D;
 
     public Submarine(EntityType<? extends Submarine> type, Level level) {
         super(type, level);
@@ -106,12 +108,12 @@ public class Submarine extends PathfinderMob {
 
     @Override
     public double getPassengersRidingOffset() {
-        return 0.35D;
+        return 0.4D;
     }
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction func) {
-        double back = this.getPassengers().indexOf(passenger) == 0 ? 0.1D : -0.9D;
+        double back = this.getPassengers().indexOf(passenger) == 0 ? 0.1D : -0.8D;
         Vec3 off = new Vec3(0.0D, 0.0D, back).yRot(-this.getYRot() * ((float) Math.PI / 180F));
         super.positionRider(passenger, (e, x, y, z) -> func.accept(e, x + off.x, y, z + off.z));
     }
@@ -147,6 +149,31 @@ public class Submarine extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    /** Disparado pelo piloto (botao esquerdo do mouse): custa combustivel e tem pausa de 1,25 s. */
+    public void fireMissile(Player pilot) {
+        if (this.level().isClientSide) {
+            return;
+        }
+        long now = this.level().getGameTime();
+        if (now < this.nextMissile) {
+            return;
+        }
+        if (this.getFuel() < MISSILE_FUEL) {
+            pilot.displayClientMessage(Component.translatable("message.netheritesupremo.submarine_empty"), true);
+            return;
+        }
+        this.nextMissile = now + 25L;
+        this.setFuel(this.getFuel() - MISSILE_FUEL);
+        Vec3 look = pilot.getLookAngle();
+        SubmarineMissile missile = new SubmarineMissile(CaveBiomes.SUBMARINE_MISSILE.get(), this.level());
+        missile.setOwner(pilot);
+        Vec3 start = pilot.getEyePosition().add(look.scale(2.4D));
+        missile.setPos(start.x, start.y, start.z);
+        missile.shoot(look.x, look.y, look.z, 2.2F, 0.0F);
+        this.level().addFreshEntity(missile);
+        this.level().playSound(null, this.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.NEUTRAL, 1.0F, 0.8F);
     }
 
     @Override
@@ -209,9 +236,9 @@ public class Submarine extends PathfinderMob {
                 if (inWater) {
                     Vec3 look = Vec3.directionFromRotation(rider.getXRot(), this.getYRot());
                     Vec3 target = look.scale(fwd * (fwd > 0.0D ? MAX_SPEED : MAX_SPEED * 0.5D)).add(left.scale(side * MAX_SPEED * 0.45D));
-                    dm = dm.add(target.subtract(dm).scale(0.1D));
+                    dm = dm.add(target.subtract(dm).scale(0.12D));
                 } else {
-                    Vec3 flat = Vec3.directionFromRotation(0.0F, this.getYRot()).scale(fwd * 0.06D);
+                    Vec3 flat = Vec3.directionFromRotation(0.0F, this.getYRot()).scale(fwd * 0.1D);
                     dm = new Vec3(dm.x * 0.8D + flat.x, (dm.y - 0.05D) * 0.98D, dm.z * 0.8D + flat.z);
                 }
                 this.setDeltaMovement(dm);

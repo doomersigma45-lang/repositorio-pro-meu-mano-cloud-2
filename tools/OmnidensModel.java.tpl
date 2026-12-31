@@ -20,13 +20,13 @@ public class OmnidensModel extends EntityModel<Omnidens> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(NetheriteSupremo.MODID, "omnidens"), "main");
 
     private final ModelPart root;
-    private final ModelPart[] legL = new ModelPart[3];
-    private final ModelPart[] legR = new ModelPart[3];
+    private final ModelPart[] legL = new ModelPart[5];
+    private final ModelPart[] legR = new ModelPart[5];
     private final ModelPart telson;
 
     public OmnidensModel(ModelPart root) {
         this.root = root;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             this.legL[i] = root.getChild("legL" + i);
             this.legR[i] = root.getChild("legR" + i);
         }
@@ -42,7 +42,7 @@ public class OmnidensModel extends EntityModel<Omnidens> {
 
     @Override
     public void setupAnim(Omnidens e, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             float ph = i * 1.1F;
             this.legL[i].yRot = Mth.cos(limbSwing * 1.2F + ph) * 0.6F * limbSwingAmount;
             this.legR[i].yRot = Mth.cos(limbSwing * 1.2F + ph + (float) Math.PI) * 0.6F * limbSwingAmount;

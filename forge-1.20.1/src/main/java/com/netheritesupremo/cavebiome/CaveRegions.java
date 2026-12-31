@@ -59,25 +59,16 @@ public final class CaveRegions {
         };
     }
 
-    private static int priority(Kind kind) {
-        return switch (kind) {
-            case DIAMOND -> 4;
-            case HORROR -> 3;
-            case PRIMORDIAL -> 2;
-            case LEMON -> 1;
-            default -> 0;
-        };
-    }
-
-    /** Tipo de regiao na coluna (x,z): olha as 9 celulas vizinhas (as regioes grandes passam da propria celula); diamante e terror tem prioridade. */
+    /** Tipo de regiao na coluna (x,z): olha as 9 celulas vizinhas e fica com a regiao em que a coluna esta mais perto do centro (sem sobreposicao). */
     public static Kind kindAt(long seed, int x, int z) {
         int cx0 = Math.floorDiv(x, CELL);
         int cz0 = Math.floorDiv(z, CELL);
         Kind best = Kind.NONE;
+        double bestScore = 1.0D;
         for (int cx = cx0 - 1; cx <= cx0 + 1; cx++) {
             for (int cz = cz0 - 1; cz <= cz0 + 1; cz++) {
                 Kind kind = cellKind(seed, cx, cz);
-                if (kind == Kind.NONE || priority(kind) <= priority(best)) {
+                if (kind == Kind.NONE) {
                     continue;
                 }
                 long h = cellHash(seed, cx, cz);
@@ -87,7 +78,9 @@ public final class CaveRegions {
                 double dz = z - centerZ(seed, cx, cz);
                 double d = Math.sqrt(dx * dx + dz * dz);
                 double wob = 9.0D * Math.sin(x * 0.055D + ph1) + 8.0D * Math.sin(z * 0.05D + ph2);
-                if (d + wob < radius(seed, cx, cz, kind)) {
+                double score = (d + wob) / radius(seed, cx, cz, kind);
+                if (score < bestScore) {
+                    bestScore = score;
                     best = kind;
                 }
             }

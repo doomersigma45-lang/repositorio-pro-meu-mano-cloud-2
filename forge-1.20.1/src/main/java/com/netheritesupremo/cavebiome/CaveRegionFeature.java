@@ -12,12 +12,26 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import java.util.Set;
 
 /**
  * Transforma a pedra do subsolo nas regioes dos biomas de caverna (terror, limao, diamante) e abre grandes cavernas nelas.
  * Mexe so no proprio chunk, com base numa funcao deterministica da semente (CaveRegions).
  */
 public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
+    /** Vegetacao e enfeites das cavernas do jogo (cavernas exuberantes, dripstone, geodos, sculk): somem das regioes. */
+    private static final Set<Block> FOREIGN_AIR = Set.of(Blocks.GLOW_LICHEN, Blocks.SCULK_VEIN, Blocks.MOSS_CARPET, Blocks.HANGING_ROOTS,
+            Blocks.SPORE_BLOSSOM, Blocks.CAVE_VINES, Blocks.CAVE_VINES_PLANT, Blocks.AZALEA, Blocks.FLOWERING_AZALEA,
+            Blocks.AZALEA_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES, Blocks.BIG_DRIPLEAF, Blocks.BIG_DRIPLEAF_STEM,
+            Blocks.SMALL_DRIPLEAF, Blocks.POINTED_DRIPSTONE, Blocks.AMETHYST_CLUSTER, Blocks.LARGE_AMETHYST_BUD,
+            Blocks.MEDIUM_AMETHYST_BUD, Blocks.SMALL_AMETHYST_BUD, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, Blocks.KELP, Blocks.KELP_PLANT);
+    /** Blocos solidos de cavernas do jogo: viram a pedra da regiao. */
+    private static final Set<Block> FOREIGN_SOLID = Set.of(Blocks.DRIPSTONE_BLOCK, Blocks.MOSS_BLOCK, Blocks.CLAY, Blocks.ROOTED_DIRT,
+            Blocks.CALCITE, Blocks.AMETHYST_BLOCK, Blocks.BUDDING_AMETHYST, Blocks.SMOOTH_BASALT, Blocks.SCULK, Blocks.SCULK_CATALYST,
+            Blocks.SCULK_SHRIEKER, Blocks.SCULK_SENSOR);
+
     public CaveRegionFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }
@@ -51,10 +65,17 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
                 int top = Math.min(38, surface - 6);
                 boolean river = kind == CaveRegions.Kind.LEMON && top >= CaveRegions.RIVER_TOP + 3 && CaveRegions.isRiver(seed, x, z);
                 BlockState juice = CaveRegions.limeRiver(seed, x, z) ? limeJuice : lemonJuice;
-                for (int y = minY + 5; y <= top; y++) {
+                int limit = Math.min(64, surface - 3);
+                for (int y = minY + 5; y <= Math.max(top, limit); y++) {
                     pos.set(x, y, z);
                     BlockState state = level.getBlockState(pos);
                     if (state.is(Blocks.BEDROCK)) {
+                        continue;
+                    }
+                    if (clean(level, pos, state, kind, seed, rnd, x, y, z, caveAir, pwater)) {
+                        continue;
+                    }
+                    if (y > top) {
                         continue;
                     }
                     if (river && y >= CaveRegions.RIVER_BOTTOM && y <= CaveRegions.RIVER_TOP) {
@@ -83,13 +104,7 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
                     if (!state.is(BlockTags.BASE_STONE_OVERWORLD)) {
                         continue;
                     }
-                    BlockState repl = switch (kind) {
-                        case HORROR -> horror(rnd, y);
-                        case LEMON -> lemon(seed, rnd, x, y, z);
-                        case PRIMORDIAL -> primordial(rnd, y);
-                        default -> diamond(rnd, y);
-                    };
-                    level.setBlock(pos, repl, 2);
+                    level.setBlock(pos, stoneFor(kind, seed, rnd, x, y, z), 2);
                 }
             }
         }
@@ -103,6 +118,42 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return any;
+    }
+
+    /** Tira o que vem de outros biomas: agua e lava do jogo, vegetacao e blocos das cavernas vanilla. Verdadeiro se mexeu no bloco. */
+    private static boolean clean(WorldGenLevel level, BlockPos pos, BlockState state, CaveRegions.Kind kind, long seed, RandomSource rnd,
+            int x, int y, int z, BlockState caveAir, BlockState pwater) {
+        FluidState fluid = state.getFluidState();
+        if (!fluid.isEmpty()) {
+            if (fluid.getType().isSame(Fluids.LAVA)) {
+                level.setBlock(pos, stoneFor(kind, seed, rnd, x, y, z), 2);
+                return true;
+            }
+            if (fluid.getType().isSame(Fluids.WATER)) {
+                level.setBlock(pos, kind == CaveRegions.Kind.PRIMORDIAL && y <= CaveRegions.OCEAN_WATER_Y ? pwater : caveAir, 2);
+                return true;
+            }
+            return false;
+        }
+        Block block = state.getBlock();
+        if (FOREIGN_AIR.contains(block)) {
+            level.setBlock(pos, caveAir, 2);
+            return true;
+        }
+        if (FOREIGN_SOLID.contains(block)) {
+            level.setBlock(pos, stoneFor(kind, seed, rnd, x, y, z), 2);
+            return true;
+        }
+        return false;
+    }
+
+    private static BlockState stoneFor(CaveRegions.Kind kind, long seed, RandomSource rnd, int x, int y, int z) {
+        return switch (kind) {
+            case HORROR -> horror(rnd, y);
+            case LEMON -> lemon(seed, rnd, x, y, z);
+            case PRIMORDIAL -> primordial(rnd, y);
+            default -> diamond(rnd, y);
+        };
     }
 
     /** Ja deixa moradores na regiao ao gerar o chunk (limaozinhos, golems de diamante, monstros do terror). */

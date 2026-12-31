@@ -21,6 +21,29 @@ public final class ModNetwork {
     public static void register() {
         CHANNEL.registerMessage(0, PhasePacket.class, PhasePacket::encode, PhasePacket::decode, PhasePacket::handle);
         CHANNEL.registerMessage(1, PortalPacket.class, PortalPacket::encode, PortalPacket::decode, PortalPacket::handle);
+        CHANNEL.registerMessage(2, MissilePacket.class, MissilePacket::encode, MissilePacket::decode, MissilePacket::handle);
+    }
+
+    /** Cliente -> servidor: botao esquerdo do mouse enquanto pilota o submarino (dispara um missil). */
+    public record MissilePacket() {
+        static void encode(MissilePacket p, FriendlyByteBuf buf) {
+        }
+
+        static MissilePacket decode(FriendlyByteBuf buf) {
+            return new MissilePacket();
+        }
+
+        static void handle(MissilePacket p, Supplier<NetworkEvent.Context> ctx) {
+            NetworkEvent.Context context = ctx.get();
+            context.enqueueWork(() -> {
+                ServerPlayer player = context.getSender();
+                if (player != null && player.getVehicle() instanceof com.netheritesupremo.cavebiome.Submarine sub
+                        && sub.getControllingPassenger() == player) {
+                    sub.fireMissile(player);
+                }
+            });
+            context.setPacketHandled(true);
+        }
     }
 
     /** Cliente -> servidor: tecla K (liga/desliga atravessar paredes). */

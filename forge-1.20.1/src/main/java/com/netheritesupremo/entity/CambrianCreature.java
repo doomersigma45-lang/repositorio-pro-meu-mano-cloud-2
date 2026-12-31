@@ -85,4 +85,9 @@ public abstract class CambrianCreature extends WaterAnimal {
             MobSpawnType reason, BlockPos pos, RandomSource random) {
         return level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
     }
+
+    @Override
+    public boolean isInWater() {
+        return super.isInWater() || com.netheritesupremo.cavebiome.CaveFluids.inOwnWater(this);
+    }
 }

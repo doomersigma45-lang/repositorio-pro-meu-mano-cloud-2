@@ -75,6 +75,16 @@ public final class CaveFluids {
     public static final Def PRIMORDIAL_WATER = new Def("primordial_water", MapColor.COLOR_LIGHT_BLUE, 9, 1000, 1000, 5, 4, 1, true);
     public static final Def PETROLEUM = new Def("petroleum", MapColor.COLOR_BLACK, 0, 1200, 6000, 30, 2, 2, false);
 
+    /** Verdadeiro se a entidade esta dentro de suco ou agua primordial (que contam como agua para os mobs aquaticos). */
+    public static boolean inOwnWater(net.minecraft.world.entity.Entity e) {
+        net.minecraft.world.level.material.FluidState fs = e.level().getFluidState(e.blockPosition());
+        if (fs.isEmpty()) {
+            return false;
+        }
+        net.minecraft.world.level.material.Fluid f = fs.getType();
+        return f.isSame(LEMON_JUICE.source.get()) || f.isSame(LIME_JUICE.source.get()) || f.isSame(PRIMORDIAL_WATER.source.get());
+    }
+
     private CaveFluids() {
     }
 

@@ -7,7 +7,7 @@ JAVA = "forge-1.20.1/src/main/java/com/netheritesupremo/client/"
 
 
 def build(P, PAL, tex_name, java_name, tpl, seed, size=128, special=None):
-    W = H = size
+    W, H = (size, size) if isinstance(size, int) else size
     boxes = [(pi, bi, b) for pi, (_, _, _, bl) in enumerate(P) for bi, b in enumerate(bl)]
     foot = lambda b: (math.ceil(2 * b[5] + 2 * b[3]), math.ceil(b[5] + b[4]))
     uv = {}

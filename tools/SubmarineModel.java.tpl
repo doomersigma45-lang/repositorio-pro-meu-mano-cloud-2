@@ -15,7 +15,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
-/** Submarino amarelo com cupula de vidro e helice (gerado por tools/gerar_oceano_modelos.py; IA). 128x128. */
+/** Submarino amarelo com cupula de vidro e helice (gerado por tools/gerar_oceano_modelos.py; IA). 128x160. */
 public class SubmarineModel extends EntityModel<Submarine> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(NetheriteSupremo.MODID, "submarine"), "main");
 
@@ -32,7 +32,7 @@ public class SubmarineModel extends EntityModel<Submarine> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition p = mesh.getRoot();
 //@@PARTS@@
-        return LayerDefinition.create(mesh, 128, 128);
+        return LayerDefinition.create(mesh, 128, 160);
     }
 
     @Override

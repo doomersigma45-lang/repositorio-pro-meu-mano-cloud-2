@@ -69,6 +69,10 @@ public final class CaveBiomeRenderers {
         });
         event.registerEntityRenderer(CaveBiomes.SUBMARINE.get(), ctx -> new MobRenderer<Submarine, SubmarineModel>(ctx,
                 new SubmarineModel(ctx.bakeLayer(SubmarineModel.LAYER)), 1.0F) {
+            {
+                this.addLayer(new SubmarineGlowLayer(this));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Submarine entity) {
                 return new ResourceLocation(NetheriteSupremo.MODID, "textures/entity/submarine.png");
@@ -79,6 +83,7 @@ public final class CaveBiomeRenderers {
                 pose.scale(1.5F, 1.5F, 1.5F);
             }
         });
+        event.registerEntityRenderer(CaveBiomes.SUBMARINE_MISSILE.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.5F, true));
         event.registerEntityRenderer(CaveBiomes.DIAMOND_GOLEM.get(), ctx -> new MobRenderer<DiamondGolem, DiamondGolemModel>(ctx,
                 new DiamondGolemModel(ctx.bakeLayer(DiamondGolemModel.LAYER)), 1.2F) {
             @Override

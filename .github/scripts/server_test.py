@@ -1290,6 +1290,28 @@ def main():
                 gcmd("setblock 1800 70 880 netheritesupremo:%s" % blk_id)
                 gcmd("execute unless block 1800 70 880 netheritesupremo:%s run say ERRO: bloco %s" % (blk_id, blk_id))
             gcmd("setblock 1800 70 880 minecraft:air")
+            # 1.95.0: agua primordial deve se comportar como agua (ar dos mobs aquaticos), missil e limpeza de regioes
+            gcmd("forceload add 1800 890 1820 900")
+            time.sleep(2)
+            gcmd("fill 1802 60 892 1808 66 898 minecraft:glass hollow")
+            gcmd("fill 1803 61 893 1807 64 897 netheritesupremo:primordial_water")
+            gcmd('summon netheritesupremo:opabinia 1805 62 895 {Tags:["pw195"],NoAI:1b}')
+            gcmd("fill 1812 60 892 1818 66 898 minecraft:glass hollow")
+            gcmd("fill 1813 61 893 1817 64 897 minecraft:water")
+            gcmd('summon netheritesupremo:opabinia 1815 62 895 {Tags:["vw195"],NoAI:1b}')
+            gcmd('summon netheritesupremo:opabinia 1805 75 895 {Tags:["aw195"],NoAI:1b}')
+            time.sleep(14)
+            pw_out = []
+            for tag in ["pw195", "vw195", "aw195"]:
+                pw_out.append(tag + ": " + str(r.cmd("data get entity @e[tag=%s,limit=1] Air" % tag)))
+            gcmd("kill @e[tag=pw195]")
+            gcmd("kill @e[tag=vw195]")
+            gcmd("kill @e[tag=aw195]")
+            annotate("warning", "ar na agua primordial (pw=primordial, vw=vanilla, aw=no ar)", pw_out)
+            gcmd('summon netheritesupremo:submarine_missile 1860 62 880 {Tags:["ms195"]}')
+            time.sleep(1)
+            gcmd("execute unless entity @e[type=netheritesupremo:submarine_missile] run say ERRO: missil")
+            gcmd("kill @e[type=netheritesupremo:submarine_missile]")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

@@ -78,4 +78,9 @@ public class Omnidens extends PathfinderMob {
         }
         return below.is(BlockTags.SAND) && level.getBlockState(pos).isAir() && level.getRawBrightness(pos, 0) > 8;
     }
+
+    @Override
+    public boolean isInWater() {
+        return super.isInWater() || CaveFluids.inOwnWater(this);
+    }
 }

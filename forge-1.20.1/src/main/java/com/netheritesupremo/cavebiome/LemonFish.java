@@ -48,4 +48,9 @@ public class LemonFish extends AbstractSchoolingFish {
     protected SoundEvent getDeathSound() {
         return SoundEvents.COD_DEATH;
     }
+
+    @Override
+    public boolean isInWater() {
+        return super.isInWater() || CaveFluids.inOwnWater(this);
+    }
 }
