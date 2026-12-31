@@ -734,3 +734,11 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 **Não testado no jogo.** Modelo, textura e números são meus (IA).
 - **Esqueleto Ciclope Gladiador** (ovo; também nasce à noite, raro): mesmo corpo e textura do ciclope, mas com **7 blocos de altura**, **706 de vida**, **ombreiras de ferro** (parte do modelo), **machado de ferro** (18 de dano: 10 base + machado), **escudo**, peitoral de ferro e **capacete de spectrite** (a armadura conta nos atributos, mas não é desenhada). **Não tem medo de nada**: não foge do sol, da luz ou do fogo e não queima. O escudo **bloqueia ~75% dos golpes e flechas que vêm de frente** (com som e o braço levantando) e empurra o atacante. Mantém o laser, o feixe que quebra blocos e o "comer" do ciclope. Dropa Olho de Ciclope, lingotes de ferro e, às vezes, o machado e o escudo.
 - **Versão de pedra** (vale para o ciclope comum e o gladiador): depois de **mais de 15 segundos seguidos no sol** ele vira a versão de pedra (é o mesmo mob): textura cinza, **+400 de vida máxima** (e cura 400), **imune a flechas** e deixa de ter medo. Se sair do sol o contador volta devagar.
+
+## 1.94.0
+- Bioma de limão maior, com rios de suco (limão/lima), peixes de limão, árvores que dropam limão e limão taiti, casas de Limãozinho com barril, blocos comestíveis e sons do Lemonling.
+- Novos mobs: Lime Monster (70 HP, 7 de dano) e híbrido neutro (Lemon Monster).
+- Novo bioma de caverna: Oceano Primordial (água azul clara, corais, trilobitas, opabinia, anomalocaris e Omnidens, que também aparece em oceanos e praias).
+- Petróleo (raro, em cavernas e oceano) usado como combustível do Submarino.
+- Comandos: `/cavebiome oceano`, `/cavebiome criar limao|oceano`, `/cavebiome tp oceano`.
+- Modelos, texturas e números gerados por IA; não testado no jogo.

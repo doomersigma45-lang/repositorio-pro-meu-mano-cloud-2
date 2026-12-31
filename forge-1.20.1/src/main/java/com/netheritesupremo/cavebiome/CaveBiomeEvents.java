@@ -20,7 +20,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.util.RandomSource;
+import com.netheritesupremo.registry.ModEntities;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -63,6 +66,7 @@ public final class CaveBiomeEvents {
                 case HORROR -> "message.netheritesupremo.cave_horror";
                 case LEMON -> "message.netheritesupremo.cave_lemon";
                 case DIAMOND -> "message.netheritesupremo.cave_diamond";
+                case PRIMORDIAL -> "message.netheritesupremo.cave_primordial";
                 default -> null;
             };
             if (key != null) {
@@ -93,30 +97,66 @@ public final class CaveBiomeEvents {
                 int x = (int) Math.floor(player.getX() + Math.cos(ang) * dist);
                 int z = (int) Math.floor(player.getZ() + Math.sin(ang) * dist);
                 CaveRegions.Kind kind = CaveRegions.kindAt(seed, x, z);
-                if (kind == CaveRegions.Kind.NONE || !level.isLoaded(new BlockPos(x, player.blockPosition().getY(), z))) {
+                int py = player.blockPosition().getY();
+                if (kind == CaveRegions.Kind.NONE || !level.isLoaded(new BlockPos(x, py, z))) {
                     continue;
                 }
-                int h = kind == CaveRegions.Kind.DIAMOND ? 4 : (kind == CaveRegions.Kind.LEMON ? 2 : 3);
-                BlockPos pos = findSpot(level, x, z, player.blockPosition().getY() + 14, player.blockPosition().getY() - 16, h);
-                if (pos == null || !underground(level, pos)) {
-                    continue;
-                }
+                RandomSource rnd = player.getRandom();
+                BlockPos pos;
                 EntityType<? extends Mob> type;
                 int cap;
-                switch (kind) {
-                    case HORROR -> {
-                        boolean dweller = player.getRandom().nextInt(3) != 0;
-                        type = dweller ? CaveBiomes.CAVE_DWELLER.get() : CaveBiomes.FACELESS.get();
-                        cap = dweller ? 4 : 2;
-                    }
-                    case LEMON -> {
-                        type = CaveBiomes.LEMON_CREATURE.get();
-                        cap = 14;
-                    }
-                    default -> {
-                        type = CaveBiomes.DIAMOND_GOLEM.get();
+                if (kind == CaveRegions.Kind.PRIMORDIAL) {
+                    float r = rnd.nextFloat();
+                    boolean floor = r < 0.6F;
+                    pos = findWater(level, x, z, py + 14, py - 16, CaveFluids.PRIMORDIAL_WATER.block.get(), floor, rnd);
+                    if (r < 0.35F) {
+                        type = ModEntities.TRILOBITE.get();
+                        cap = 8;
+                    } else if (r < 0.6F) {
+                        type = CaveBiomes.OMNIDENS.get();
+                        cap = 6;
+                    } else if (r < 0.9F) {
+                        type = ModEntities.OPABINIA.get();
+                        cap = 5;
+                    } else {
+                        type = ModEntities.ANOMALOCARIS.get();
                         cap = 2;
                     }
+                } else if (kind == CaveRegions.Kind.LEMON && rnd.nextInt(4) == 0) {
+                    boolean lime = CaveRegions.limeRiver(seed, x, z);
+                    pos = findWater(level, x, z, py + 14, py - 16, (lime ? CaveFluids.LIME_JUICE : CaveFluids.LEMON_JUICE).block.get(), false, rnd);
+                    type = lime ? CaveBiomes.LIME_FISH.get() : CaveBiomes.LEMON_FISH.get();
+                    cap = 12;
+                } else {
+                    int h = kind == CaveRegions.Kind.DIAMOND ? 4 : (kind == CaveRegions.Kind.LEMON ? 3 : 3);
+                    pos = findSpot(level, x, z, py + 14, py - 16, h);
+                    switch (kind) {
+                        case HORROR -> {
+                            boolean dweller = rnd.nextInt(3) != 0;
+                            type = dweller ? CaveBiomes.CAVE_DWELLER.get() : CaveBiomes.FACELESS.get();
+                            cap = dweller ? 4 : 2;
+                        }
+                        case LEMON -> {
+                            float r = rnd.nextFloat();
+                            if (r < 0.7F) {
+                                type = CaveBiomes.LEMON_CREATURE.get();
+                                cap = 14;
+                            } else if (r < 0.93F) {
+                                type = CaveBiomes.LIME_MONSTER.get();
+                                cap = 4;
+                            } else {
+                                type = CaveBiomes.LEMON_MONSTER.get();
+                                cap = 3;
+                            }
+                        }
+                        default -> {
+                            type = CaveBiomes.DIAMOND_GOLEM.get();
+                            cap = 2;
+                        }
+                    }
+                }
+                if (pos == null || !underground(level, pos)) {
+                    continue;
                 }
                 AABB box = new AABB(pos).inflate(64.0D);
                 if (level.getEntitiesOfClass(Mob.class, box, e -> e.getType() == type).size() >= cap
@@ -127,7 +167,7 @@ public final class CaveBiomeEvents {
                 if (mob == null) {
                     continue;
                 }
-                mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, player.getRandom().nextFloat() * 360.0F, 0.0F);
+                mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, rnd.nextFloat() * 360.0F, 0.0F);
                 if (!level.noCollision(mob)) {
                     mob.discard();
                     continue;
@@ -137,6 +177,26 @@ public final class CaveBiomeEvents {
                 break;
             }
         }
+    }
+
+    /** Procura uma celula d'agua (do fluido dado) na coluna: no fundo (floor) ou numa profundidade aleatoria. */
+    static BlockPos findWater(Level level, int x, int z, int yTop, int yBottom, Block water, boolean floor, RandomSource rnd) {
+        int top = Math.min(yTop, 38);
+        int bottom = Math.max(yBottom, level.getMinBuildHeight() + 6);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = top; y >= bottom; y--) {
+            p.set(x, y, z);
+            if (!level.getBlockState(p).is(water)) {
+                continue;
+            }
+            int depth = 1;
+            while (depth < 12 && y - depth >= bottom && level.getBlockState(p.set(x, y - depth, z)).is(water)) {
+                depth++;
+            }
+            int chosen = floor ? y - depth + 1 : y - rnd.nextInt(depth);
+            return new BlockPos(x, chosen, z);
+        }
+        return null;
     }
 
     /** Procura, de cima para baixo, um chao firme com 'height' blocos de ar acima. */
@@ -206,14 +266,17 @@ public final class CaveBiomeEvents {
                 .then(Commands.literal("terror").executes(c -> locate(c, CaveRegions.Kind.HORROR)))
                 .then(Commands.literal("limao").executes(c -> locate(c, CaveRegions.Kind.LEMON)))
                 .then(Commands.literal("diamante").executes(c -> locate(c, CaveRegions.Kind.DIAMOND)))
+                .then(Commands.literal("oceano").executes(c -> locate(c, CaveRegions.Kind.PRIMORDIAL)))
                 .then(Commands.literal("criar").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("terror").executes(c -> create(c, CaveRegions.Kind.HORROR)))
                         .then(Commands.literal("limao").executes(c -> create(c, CaveRegions.Kind.LEMON)))
-                        .then(Commands.literal("diamante").executes(c -> create(c, CaveRegions.Kind.DIAMOND))))
+                        .then(Commands.literal("diamante").executes(c -> create(c, CaveRegions.Kind.DIAMOND)))
+                        .then(Commands.literal("oceano").executes(c -> create(c, CaveRegions.Kind.PRIMORDIAL))))
                 .then(Commands.literal("tp").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("terror").executes(c -> teleport(c, CaveRegions.Kind.HORROR)))
                         .then(Commands.literal("limao").executes(c -> teleport(c, CaveRegions.Kind.LEMON)))
-                        .then(Commands.literal("diamante").executes(c -> teleport(c, CaveRegions.Kind.DIAMOND)))));
+                        .then(Commands.literal("diamante").executes(c -> teleport(c, CaveRegions.Kind.DIAMOND)))
+                        .then(Commands.literal("oceano").executes(c -> teleport(c, CaveRegions.Kind.PRIMORDIAL)))));
     }
 
     /** Transforma a area (7x7 chunks) em volta do jogador na regiao pedida, mesmo em chunks ja gerados. */
@@ -278,7 +341,9 @@ public final class CaveBiomeEvents {
                 if (CaveRegions.kindAt(seed, x, z) != kind) {
                     continue;
                 }
-                BlockPos spot = findSpot(level, x, z, 36, level.getMinBuildHeight() + 8, 3);
+                BlockPos spot = kind == CaveRegions.Kind.PRIMORDIAL
+                        ? findWater(level, x, z, 36, level.getMinBuildHeight() + 8, CaveFluids.PRIMORDIAL_WATER.block.get(), false, level.getRandom())
+                        : findSpot(level, x, z, 36, level.getMinBuildHeight() + 8, 3);
                 if (spot != null) {
                     player.teleportTo(level, spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, player.getYRot(), 0.0F);
                     src.sendSuccess(() -> Component.literal("Teleportado para a regiao (x=" + spot.getX() + " y=" + spot.getY() + " z=" + spot.getZ()

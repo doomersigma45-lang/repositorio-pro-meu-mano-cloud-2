@@ -33,6 +33,10 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
         long seed = level.getSeed();
         int minY = level.getMinBuildHeight();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        BlockState caveAir = Blocks.CAVE_AIR.defaultBlockState();
+        BlockState pwater = CaveFluids.PRIMORDIAL_WATER.block.get().defaultBlockState();
+        BlockState lemonJuice = CaveFluids.LEMON_JUICE.block.get().defaultBlockState();
+        BlockState limeJuice = CaveFluids.LIME_JUICE.block.get().defaultBlockState();
         boolean any = false;
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
@@ -45,14 +49,35 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
                 any = true;
                 int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
                 int top = Math.min(38, surface - 6);
+                boolean river = kind == CaveRegions.Kind.LEMON && top >= CaveRegions.RIVER_TOP + 3 && CaveRegions.isRiver(seed, x, z);
+                BlockState juice = CaveRegions.limeRiver(seed, x, z) ? limeJuice : lemonJuice;
                 for (int y = minY + 5; y <= top; y++) {
                     pos.set(x, y, z);
                     BlockState state = level.getBlockState(pos);
-                    if (state.isAir() || !state.getFluidState().isEmpty() || state.is(Blocks.BEDROCK)) {
+                    if (state.is(Blocks.BEDROCK)) {
                         continue;
                     }
-                    if (y >= minY + 8 && y <= 30 && y <= surface - 10 && CaveRegions.isOpen(seed, x, y, z)) {
-                        level.setBlock(pos, Blocks.CAVE_AIR.defaultBlockState(), 2);
+                    if (river && y >= CaveRegions.RIVER_BOTTOM && y <= CaveRegions.RIVER_TOP) {
+                        level.setBlock(pos, y <= CaveRegions.RIVER_WATER ? juice : caveAir, 2);
+                        continue;
+                    }
+                    if (state.isAir()) {
+                        if (kind == CaveRegions.Kind.PRIMORDIAL && y >= minY + 8 && y <= CaveRegions.OCEAN_WATER_Y) {
+                            level.setBlock(pos, pwater, 2);
+                        }
+                        continue;
+                    }
+                    if (!state.getFluidState().isEmpty()) {
+                        continue;
+                    }
+                    boolean open;
+                    if (kind == CaveRegions.Kind.PRIMORDIAL) {
+                        open = y >= minY + 8 && y <= 26 && y <= surface - 10 && CaveRegions.isOpenWide(seed, x, y, z);
+                    } else {
+                        open = y >= minY + 8 && y <= 30 && y <= surface - 10 && CaveRegions.isOpen(seed, x, y, z);
+                    }
+                    if (open) {
+                        level.setBlock(pos, kind == CaveRegions.Kind.PRIMORDIAL && y <= CaveRegions.OCEAN_WATER_Y ? pwater : caveAir, 2);
                         continue;
                     }
                     if (!state.is(BlockTags.BASE_STONE_OVERWORLD)) {
@@ -61,6 +86,7 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
                     BlockState repl = switch (kind) {
                         case HORROR -> horror(rnd, y);
                         case LEMON -> lemon(seed, rnd, x, y, z);
+                        case PRIMORDIAL -> primordial(rnd, y);
                         default -> diamond(rnd, y);
                     };
                     level.setBlock(pos, repl, 2);
@@ -69,6 +95,12 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
         }
         if (any) {
             spawnResidents(level, rnd, x0, z0, seed, minY, forced);
+            CaveRegions.Kind center = forced != null ? forced : CaveRegions.kindAt(seed, x0 + 8, z0 + 8);
+            if (center == CaveRegions.Kind.LEMON) {
+                CaveDecor.lemon(level, rnd, x0, z0, seed, forced);
+            } else if (center == CaveRegions.Kind.PRIMORDIAL) {
+                CaveDecor.primordial(level, rnd, x0, z0, seed, forced);
+            }
         }
         return any;
     }
@@ -102,8 +134,9 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
             if (spot == null) {
                 continue;
             }
+            float pick = rnd.nextFloat();
             net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type = switch (kind) {
-                case LEMON -> CaveBiomes.LEMON_CREATURE.get();
+                case LEMON -> pick < 0.62F ? CaveBiomes.LEMON_CREATURE.get() : (pick < 0.9F ? CaveBiomes.LIME_MONSTER.get() : CaveBiomes.LEMON_MONSTER.get());
                 case DIAMOND -> CaveBiomes.DIAMOND_GOLEM.get();
                 default -> rnd.nextInt(4) == 0 ? CaveBiomes.FACELESS.get() : CaveBiomes.CAVE_DWELLER.get();
             };
@@ -160,6 +193,29 @@ public class CaveRegionFeature extends Feature<NoneFeatureConfiguration> {
         }
         return CaveRegions.noise(seed + 9L, x * 0.12D, y * 0.12D, z * 0.12D) > 0.5D
                 ? CaveBiomes.LEMON_STONE.get().defaultBlockState() : CaveBiomes.LIME_STONE.get().defaultBlockState();
+    }
+
+    private static BlockState primordial(RandomSource rnd, int y) {
+        float r = rnd.nextFloat();
+        if (r < 0.012F) {
+            return ore(Blocks.COAL_ORE, Blocks.DEEPSLATE_COAL_ORE, y);
+        }
+        if (r < 0.021F) {
+            return ore(Blocks.IRON_ORE, Blocks.DEEPSLATE_IRON_ORE, y);
+        }
+        if (r < 0.028F) {
+            return ore(Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE, y);
+        }
+        if (r < 0.033F) {
+            return ore(Blocks.LAPIS_ORE, Blocks.DEEPSLATE_LAPIS_ORE, y);
+        }
+        if (r < 0.036F) {
+            return ore(Blocks.GOLD_ORE, Blocks.DEEPSLATE_GOLD_ORE, y);
+        }
+        if (r < 0.0375F) {
+            return ore(Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE, y);
+        }
+        return CaveBiomes.PRIMORDIAL_STONE.get().defaultBlockState();
     }
 
     private static BlockState diamond(RandomSource rnd, int y) {

@@ -1277,6 +1277,19 @@ def main():
             gcmd("data get entity @e[type=netheritesupremo:cyclops_gladiator,limit=1] HandItems[0].id")
             gcmd("data get entity @e[type=netheritesupremo:cyclops_gladiator,limit=1] ArmorItems[3].id")
             gcmd("kill @e[tag=gl193]")
+            # 1.94.0: oceano primordial, limao, submarino
+            for mob in ["lime_monster","lemon_monster","omnidens","lemon_fish","lime_fish","submarine"]:
+                gcmd('summon netheritesupremo:%s 1810 62 876 {NoAI:1b,Tags:["cv194"]}' % mob)
+            time.sleep(2)
+            for mob in ["lime_monster","lemon_monster","omnidens","lemon_fish","lime_fish","submarine"]:
+                gcmd("execute unless entity @e[type=netheritesupremo:%s,tag=cv194] run say ERRO: %s nao surgiu" % (mob, mob))
+            gcmd("attribute @e[type=netheritesupremo:lime_monster,limit=1] minecraft:generic.max_health get")
+            gcmd("attribute @e[type=netheritesupremo:lime_monster,limit=1] minecraft:generic.attack_damage get")
+            gcmd("kill @e[tag=cv194]")
+            for blk_id in ["primordial_stone","lemon_juice","lime_juice","primordial_water","petroleum"]:
+                gcmd("setblock 1800 70 880 netheritesupremo:%s" % blk_id)
+                gcmd("execute unless block 1800 70 880 netheritesupremo:%s run say ERRO: bloco %s" % (blk_id, blk_id))
+            gcmd("setblock 1800 70 880 minecraft:air")
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []
