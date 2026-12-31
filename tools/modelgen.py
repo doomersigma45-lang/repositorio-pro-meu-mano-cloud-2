@@ -25,7 +25,8 @@ def build(P, PAL, tex_name, java_name, tpl, seed, size=128, special=None):
 
     def put(xx, yy, c):
         if 0 <= xx < W and 0 <= yy < H:
-            px[xx, yy] = tuple(max(0, min(255, int(v))) for v in c) + (255,)
+            a = int(c[3]) if len(c) > 3 else 255
+            px[xx, yy] = tuple(max(0, min(255, int(v))) for v in c[:3]) + (a,)
 
     def face(x0, y0, w, h, kind, name):
         base, var = PAL[kind]

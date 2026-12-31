@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "netheritesupremo:lemon_juice",
+    "netheritesupremo:flowing_lemon_juice",
+    "netheritesupremo:lime_juice",
+    "netheritesupremo:flowing_lime_juice",
+    "netheritesupremo:primordial_water",
+    "netheritesupremo:flowing_primordial_water"
+  ]
+}
