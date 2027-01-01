@@ -1336,7 +1336,7 @@ def main():
             time.sleep(2)
             ucmd("execute unless entity @e[type=netheritesupremo:ufo] run say ERRO: passagem")
             ucmd("kill @e[type=netheritesupremo:ufo]")
-            annotate("notice", "ufo 1.97.0", u197)
+            annotate("warning", "ufo 1.97.0", u197)
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []
