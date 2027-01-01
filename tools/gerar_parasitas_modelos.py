@@ -130,7 +130,8 @@ for nm, px, pz, rx, rz in (("pF", 0, -3, 0.65, 0), ("pB", 0, 3, -0.65, 0), ("pL"
             cr.box(nm, -2 + i * 2, -8.5 + i * 0.3, (0.7 if nm == "pF" else -1.9), 0.8, 2.0, 1.2, "tooth")
         else:
             cr.box(nm, (0.7 if nm == "pL" else -1.9), -8.5 + i * 0.3, -2 + i * 2, 1.2, 2.0, 0.8, "tooth")
-cr.box("head", -1.2, -9.2, -3.2, 2.4, 2.4, 0.6, "dark"); cr.box("head", -0.7, -8.7, -3.5, 1.4, 1.4, 0.4, "eye")
+for ex in (-2.3, 0.3):
+    cr.box("body", ex, -13.2, -2.9, 2.0, 2.0, 0.5, "dark"); cr.box("body", ex + 0.4, -12.8, -3.2, 1.2, 1.2, 0.4, "eye")
 for s, sd in ((1, "L"), (-1, "R")):
     for i, zz in enumerate((-2.5, 2.5)):
         leg2(cr, "leg%s%d" % (sd, i), None, (s * 2.6, 24 - 11, zz, 0, 0, s * 0.2), 6, 7, 1.8, (0 if i else math.pi) + (0 if s > 0 else math.pi), "dark", 0.7)
@@ -165,8 +166,8 @@ for i in range(6):
     if i == 0:
         wm.part(n, None, (0, 24 - 4, -8, 0, 0, 0), [(-w / 2, -3.5, -2, w, 4, 5, "chitin")])
         for s in (1, -1):
-            wm.part("mand%d" % s, n, (s * 1.4, -1.5, -2, 0, 0, 0), [(-0.4, -0.4, -3.6, 0.8, 0.8, 3.6, "bone"), (-0.3, -0.3, -5.6, 0.6, 1.2, 2, "tooth")])
-            wm.anim("mand%d" % s, "sway", "y", 0.3, 0.2, s)
+            wm.part("mand%d" % s, n, (s * 1.9, -1.5, -2, 0, -s * 0.2, 0), [(-0.4, -0.4, -3.6, 0.8, 0.8, 3.6, "bone"), (-0.3, -0.3, -5.6, 0.6, 1.2, 2, "tooth")])
+            wm.anim("mand%d" % s, "sway", "y", s * 0.07, 0.2, 0.0)
         wm.box(n, -1.6, -3.0, -2.35, 1, 1, 0.4, "eye"); wm.box(n, 0.6, -3.0, -2.35, 1, 1, 0.4, "eye")
     else:
         wm.part(n, prev, (0, 0.2, 4.6, 0, 0, 0), [(-w / 2, -3.6 + i * 0.2, -0.5, w, 4 - i * 0.2, 5, "chitin")])
@@ -186,9 +187,9 @@ for i in range(7):
     if i == 0:
         sf.part(n, None, (0, 24 - 5, -9, 0, 0, 0), [(-w / 2, -4.5, -2, w, 5, 5, "chitin"), (-w / 2 + 1, -6, -1, w - 2, 1.6, 4, "metal")])
         for s in (1, -1):
-            sf.part("pin%d" % s, n, (s * 1.8, -2, -2, 0, s * 0.3, 0), [(-0.6, -0.6, -6, 1.2, 1.2, 6, "bone"), (-0.4, -0.4, -9, 0.8, 1.6, 3.4, "tooth")])
-            sf.anim("pin%d" % s, "sway", "y", 0.3, 0.2, s)
-            sf.anim("pin%d" % s, "aggro", "y", -s * 0.4)
+            sf.part("pin%d" % s, n, (s * 2.6, -2, -2, 0, -s * 0.22, 0), [(-0.6, -0.6, -6, 1.2, 1.2, 6, "bone"), (-0.4, -0.4, -9, 0.8, 1.6, 3.4, "tooth")])
+            sf.anim("pin%d" % s, "sway", "y", s * 0.08, 0.2, 0.0)
+            sf.anim("pin%d" % s, "aggro", "y", s * 0.12)
         sf.box(n, -2.2, -3.6, -2.4, 1.3, 1.3, 0.4, "eye"); sf.box(n, 0.9, -3.6, -2.4, 1.3, 1.3, 0.4, "eye")
     else:
         sf.part(n, prev, (0, 0.2, 4.8, 0, 0, 0), [(-w / 2, -4.8 + i * 0.25, -0.5, w, 5 - i * 0.25, 5, "chitin"), (-w / 2 + 0.8, -5.9 + i * 0.25, 0, w - 1.6, 1.3, 4, "metal")])
@@ -253,37 +254,66 @@ for s, nm in ((1, "head1"), (-1, "head2")):
 
 # ---------------------------------------------------------------- hibridos distintos
 am = reg(M("amalgam", 35, (120, 80, 84), flesh=(150, 24, 40), scale=1.1))
-am.part("body", None, (0, 24 - 14, 0, 0.05, 0, 0), [(-9, -8, -10, 18, 14, 20, "skin"), (-7, -11, -6, 14, 4, 12, "flesh"), (-10, -4, -4, 3, 8, 8, "blood"), (7, -6, -2, 3.5, 7, 9, "flesh")])
-lumps(am, "body", am.r, 12, -9, 6, -9, 4, -10, 8)
-for i in range(6):
-    am.box("body", -0.6 + (i % 3 - 1) * 4, -12 - am.r.random() * 2, -8 + i * 3, 1.3, 4 + am.r.random() * 3, 1.3, "bone")
-skull_head(am, "headA", "body", (-4, -8, -8, 0.35, 0, 0), 8, 7, 9, teeth=5, jawname="jawA", kind="bone", eyes=3)
-am.box("headA", -4.5, -9, -1, 1.2, 4, 1.2, "bone"); am.box("headA", 3.3, -9, -1, 1.2, 4, 1.2, "bone")
-skull_head(am, "headB", "body", (5, -9, -7, 0.1, 0.2, 0.3), 5, 5, 7, teeth=3, jawname="jawB", kind="skin", eyes=1)
-am.box("headB", -2, -3, -4.5, 4, 2.6, 2.4, "flesh")
+am.part("body", None, (0, 24 - 15, 0, 0.08, 0, 0.05),
+        [(-9, -8, -10, 18, 14, 20, "skin"), (-7, -11, -6, 14, 4, 12, "flesh"), (-11, -5, -6, 3, 9, 9, "blood"), (8, -7, -3, 3.5, 8, 10, "flesh"),
+         (-6, 6, -9, 12, 3, 16, "flesh"), (-10, 2, 2, 4, 6, 6, "skin"), (6, -10, 3, 5, 4, 6, "bone"), (-8, -10, -2, 4, 3, 5, "flesh")])
+lumps(am, "body", am.r, 16, -10, 8, -10, 5, -10, 9, kinds=("flesh", "blood", "bone", "skin"))
+for i in range(9):
+    am.box("body", -5 + (i % 3) * 4.2, -12 - am.r.random() * 2.5, -8 + i * 2.2, 1.3, 4 + am.r.random() * 4, 1.3, "bone" if i % 2 else "flesh")
+for i in range(6):  # olhos espalhados pelo corpo
+    ex, ey, ez = am.r.uniform(-8, 6), am.r.uniform(-6, 3), -10.4
+    am.box("body", ex, ey, ez, 2, 2, 0.5, "dark"); am.box("body", ex + 0.4, ey + 0.4, ez - 0.3, 1.2, 1.2, 0.4, "eye")
+am.box("body", 9, -2, -2, 0.8, 7, 8, "blood")  # boca na lateral
+for i in range(5):
+    am.box("body", 9.3, -1.5 + i * 1.3, -1.5 + (i % 2) * 5, 1.4, 1.0, 1.0, "tooth")
+skull_head(am, "headA", "body", (-4, -8, -8, 0.35, 0, 0), 9, 8, 10, teeth=6, jawname="jawA", kind="bone", eyes=3)
+am.box("headA", -5.2, -9, -1, 1.4, 5, 1.4, "bone"); am.box("headA", 3.8, -9, -1, 1.4, 5, 1.4, "bone"); am.box("headA", -6.6, -12, -1, 1.4, 4, 1.4, "bone")
+skull_head(am, "headB", "body", (6, -9, -7, 0.1, 0.25, 0.35), 5, 5, 7, teeth=3, jawname="jawB", kind="skin", eyes=1)
+am.box("headB", -2.4, -3, -4.8, 4.8, 2.8, 2.6, "flesh")
+am.part("neckC", "body", (0, -10, 4, -0.5, 0, 0), [(-1, -10, -1, 2, 10, 2, "flesh")])
+am.anim("neckC", "sway", "x", 0.15, 0.1, 0.0)
+skull_head(am, "headC", "neckC", (0, -10, 0, 0.5, 0, 0), 5, 5, 5, teeth=3, jawname="jawC", kind="bone", eyes=2)
 for i in range(4):
     for s in (1, -1):
-        leg2(am, "leg%s%d" % ("L" if s > 0 else "R", i), None, (s * 7.5, 24 - 12, -7 + i * 4.6, 0, 0, s * 0.35), 7 + (i % 2) * 2, 8, 2.2 + (i % 2), (i % 2) * math.pi + (0 if s > 0 else math.pi), "dark", 0.6)
+        leg2(am, "leg%s%d" % ("L" if s > 0 else "R", i), None, (s * 7.5, 24 - 12, -7 + i * 4.6, 0, 0, s * 0.35), 7 + (i % 2) * 3, 8, 2.2 + (i % 2) * 1.4, (i % 2) * math.pi + (0 if s > 0 else math.pi), "dark", 0.6)
 for s, nm in ((1, "armL"), (-1, "armR")):
     tent(am, nm, "body", (s * 9, -6, -4, 0.2, 0, s * 0.7), segs=4, ln=5.5, th=3, kind="skin", tip="bone", phase=s * 2, amp=0.4)
-for i in range(3):
-    tent(am, "amt%d" % i, "body", ((i - 1) * 4, -6, 10, 1.2, 0, (i - 1) * 0.3), segs=4, ln=6, th=2.6, phase=i * 1.3)
-
-bu = reg(M("burster", 36, (110, 90, 70), flesh=(150, 40, 50), scale=0.8))
-bu.part("body", None, (0, 24 - 15, 0, 0, 0, 0), [(-9, -8, -9, 18, 16, 18, "skin"), (-7, -12, -7, 14, 4, 14, "flesh"), (-7, 8, -7, 14, 3, 14, "flesh"), (-11, -5, -5, 2, 10, 10, "flesh"), (9, -5, -5, 2, 10, 10, "flesh")])
-lumps(bu, "body", bu.r, 14, -10, 8, -10, 7, -10, 8, kinds=("flesh", "blood", "bone", "flesh"))
-bu.box("body", -5, -6, -9.6, 10, 9, 1.4, "blood")
-for i in range(6):
-    bu.box("body", -4.2 + i * 1.7, -6.5, -10.6, 0.9, 2.6, 0.9, "tooth"); bu.box("body", -4.2 + i * 1.7, 1.6, -10.6, 0.9, 2.2, 0.9, "tooth")
-for s in range(3):
-    bu.box("body", -7 + s * 5, -10.5, -8.5, 2.6, 2.6, 0.6, "dark"); bu.box("body", -6.6 + s * 5, -10.1, -8.9, 1.5, 1.5, 0.4, "eye")
-bu.anim("body", "sway", "y", 0.04, 0.09, 0.0)
-for i in range(2):
-    for s in (1, -1):
-        leg2(bu, "leg%s%d" % ("L" if s > 0 else "R", i), None, (s * 6, 24 - 9, -5 + i * 10, 0, 0, s * 0.15), 5, 5, 2, (i % 2) * math.pi + (0 if s > 0 else math.pi), "dark", 0.8)
+    tent(am, nm + "x", "body", (s * 9, -1, 2, 0.5, 0, s * 0.9), segs=3, ln=4.5, th=2.4, kind="flesh", tip="tooth", phase=s * 3, amp=0.5)
 for i in range(4):
+    tent(am, "amt%d" % i, "body", ((i - 1.5) * 3.4, -6, 10, 1.3, 0, (i - 1.5) * 0.3), segs=4, ln=6, th=2.6, phase=i * 1.3)
+tent(am, "sting", "body", (0, 0, 10, 1.7, 0, 0), segs=4, ln=5, th=2.8, kind="skin", tip="bone", amp=0.2)
+
+bu = reg(M("burster", 36, (108, 90, 70), flesh=(156, 42, 50), scale=0.8))
+core = [(-5, -13, -5, 10, 2, 10, "skin"), (-7, -11, -7, 14, 2, 14, "skin"), (-9, -9, -9, 18, 16, 18, "skin"), (-7, 7, -7, 14, 2, 14, "flesh"), (-5, 9, -5, 10, 2, 10, "flesh")]
+bu.part("body", None, (0, 24 - 15, 0, 0, 0, 0), core)
+for i in range(7):  # bolhas de carne estourando
+    bx, by_, bz = bu.r.uniform(-11, 8), bu.r.uniform(-9, 5), bu.r.uniform(-11, 8)
+    sz = bu.r.uniform(2.5, 5)
+    bu.box("body", bx, by_, -9.6 if i % 3 == 0 else bz if abs(bz) > 6 else 9.2, sz, sz, 1.8, "flesh" if i % 2 else "blood")
+for i in range(3):
+    bu.box("body", -9.6, -6 + i * 4, -6 + i * 5, 1.6, 3.4, 3.4, "flesh"); bu.box("body", 8.0, -7 + i * 4.5, -5 + i * 4, 1.6, 3.4, 3.4, "blood")
+for i in range(4):  # rachaduras brilhantes
+    bu.box("body", -7 + i * 4.6, -9, -9.4, 0.8, 15 - (i % 2) * 5, 0.6, "blood")
+bu.box("body", -6, -6, -9.6, 12, 10, 1.6, "blood")
+bu.box("body", -3, -3, -8.2, 6, 5, 1.0, "eye")  # nucleo que brilha
+for i in range(7):
+    bu.box("body", -5.4 + i * 1.7, -6.6, -10.8, 0.9, 3.0, 0.9, "tooth"); bu.box("body", -5.4 + i * 1.7, 2.6, -10.8, 0.9, 2.6, 0.9, "tooth")
+for i in range(5):
+    bx = -7 + i * 3.6
+    bu.box("body", bx, -13.0 + (i % 2), -2 + (i - 2) * 1.2, 1.3, 3.6, 1.3, "bone")
+for i in range(7):
+    ex, ey = bu.r.uniform(-8, 5), bu.r.uniform(-8, -6.8)
+    sz = bu.r.choice([1.6, 2.2, 2.8])
+    bu.box("body", ex, ey - 4.5, -9.2, sz, sz, 0.5, "dark"); bu.box("body", ex + 0.3, ey - 4.2, -9.5, sz * 0.55, sz * 0.55, 0.4, "eye")
+bu.anim("body", "sway", "y", 0.05, 0.09, 0.0)
+for i in range(3):
+    for s in (1, -1):
+        leg2(bu, "leg%s%d" % ("L" if s > 0 else "R", i), None, (s * 6.5, 24 - 9, -7 + i * 7, 0, 0, s * 0.2), 6, 6, 1.8, (i % 2) * math.pi + (0 if s > 0 else math.pi), "dark", 0.9)
+for s, nm in ((1, "armL"), (-1, "armR")):
+    tent(bu, nm, "body", (s * 9.5, -2, -3, 0.2, 0, s * 0.5), segs=4, ln=5, th=2.6, kind="skin", tip="bone", phase=s * 2, amp=0.35)
+for i in range(5):
     sx = -1 if i % 2 == 0 else 1
-    tent(bu, "but%d" % i, "body", (sx * 5, 6, 3 + (i // 2) * 4, 0.5, 0, sx * 0.5), segs=3, ln=4, th=2.4, phase=i * 1.1)
+    tent(bu, "but%d" % i, "body", (sx * (2 + i), 8, 2 + (i // 2) * 3, 0.5, 0, sx * 0.4), segs=3, ln=4.4, th=2.4, phase=i * 1.1)
 
 if __name__ == "__main__":
     for m in ALL:

@@ -757,3 +757,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 - Parasitas: 26 modelos novos e bem mais deformados (cabeças enormes com mandíbulas, braços e tentáculos longos, carne e ossos expostos), cada criatura com modelo próprio (sem repetidos). Golem de ferro e golem de netherite parecidos com os originais, mas com buraco no corpo e carne parasita dentro. Jogador parasitado e Hunter parasitado não mudaram.
 - Os modelos ficam em `assets/netheritesupremo/parasite_models/*.json` (gerados por `tools/gerar_parasitas_modelos.py`; feitos por IA).
 - Submarino não afunda mais na água primordial e o caranguejo-ferradura (e outros mobs que respiram na água) não se afoga mais nos fluidos do bioma de limão/primordial.
+
+## 1.96.1
+- Creeper parasita: olho que flutuava na boca foi para o corpo. Silverfish e verme: pinças não se cruzam mais. Burster e Amalgam redesenhados (mais olhos, bolhas de carne, núcleo brilhante, várias cabeças e bocas).
