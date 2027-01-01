@@ -760,3 +760,6 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ## 1.96.1
 - Creeper parasita: olho que flutuava na boca foi para o corpo. Silverfish e verme: pinças não se cruzam mais. Burster e Amalgam redesenhados (mais olhos, bolhas de carne, núcleo brilhante, várias cabeças e bocas).
+
+## 1.96.2
+- Corrige a compilação: o afogamento nos fluidos parecidos com água (suco, água primordial) foi desligado pela propriedade do fluido (jogadores também não se afogam neles).
