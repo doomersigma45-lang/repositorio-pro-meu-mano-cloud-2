@@ -26,7 +26,7 @@ def lumps(m, part, r, n, x0, x1, y0, y1, z0, z1, kinds=("flesh", "flesh", "blood
 
 def biped(m, L=16, T=14, W=8, D=5, N=2, head=(8, 8, 8), AU=9, AL=9, at=2, bend=0.2, legsep=2.4, legt=2.6, claws=3, tents=0,
           ribs=0, nlumps=4, hole=None, armtent=0, eyes=2, jaw=True, sjaws=False, horns=0, nose=None, hunch=0.0, arm_rest=(0.0, 0.18),
-          arms4=False, crown=False, headkind="bone", torsokind="skin", armkind="skin", legkind="dark", teeth=4, drag=False, wide=0.0):
+          arms4=False, crown=False, headkind="bone", torsokind="skin", armkind="skin", legkind="dark", teeth=4, drag=False, wide=0.0, arms_fwd=False):
     r = m.r
     hipY = 24 - L * 0.95
     m.part("body", None, (0, hipY, 0, bend + hunch, 0, 0))
@@ -93,13 +93,15 @@ def biped(m, L=16, T=14, W=8, D=5, N=2, head=(8, 8, 8), AU=9, AL=9, at=2, bend=0
     # bracos
     for s, nm in ((1, "armL"), (-1, "armR")):
         if armtent:
-            tent(m, nm, "body", (s * (W / 2 + 1), -T + 2, 0, 0.1, 0, s * 0.35), segs=armtent, ln=AU * 0.6, th=at + 1.2, kind="dark", bend=-0.05,
+            tent(m, nm, "body", (s * (W / 2 + 1), -T + 2, 0, -1.0 if arms_fwd else 0.1, 0, -s * 0.2 if arms_fwd else -s * 0.35), segs=armtent, ln=AU * 0.6, th=at + 1.2, kind="dark", bend=-0.05,
                  phase=0.0 if s > 0 else 2.0, amp=0.3, tip="flesh")
             continue
-        m.part(nm, "body", (s * (W / 2 + at / 2 + wide), -T + 2, 0, 0, 0, s * arm_rest[1]), [(-at / 2, 0, -at / 2, at, AU, at, armkind)])
+        # 1.97.0: bracos para frente (zombie/esqueleto/etc) ou caidos com abertura para FORA (golems); antes apontavam para dentro
+        m.part(nm, "body", (s * (W / 2 + at / 2 + wide), -T + 2, 0, -1.15 if arms_fwd else 0, 0, 0 if arms_fwd else -s * 0.08), [(-at / 2, 0, -at / 2, at, AU, at, armkind)])
         m.box(nm, -at / 2 - 0.6, -1.2, -at / 2 - 0.6, at + 1.2, 3.2, at + 1.2, "flesh")
-        m.anim(nm, "swing", "x", 0.9, 0.6662, 0.0 if s > 0 else math.pi)
-        m.anim(nm, "aggro", "x", -1.15)
+        m.anim(nm, "swing", "x", 0.12 if arms_fwd else 0.9, 0.6662, 0.0 if s > 0 else math.pi)
+        if not arms_fwd:
+            m.anim(nm, "aggro", "x", -1.15)
         fa = nm + "2"
         m.part(fa, nm, (0, AU, 0, -0.25, 0, 0), [(-at / 2 + 0.2, 0, -at / 2 + 0.2, at - 0.4, AL, at - 0.4, armkind)])
         m.box(fa, -at / 2 - 0.5, AL * 0.4, -at / 2 - 0.5, at + 1, 2.4, at + 1, r.choice(["flesh", "bone", "blood"]))
@@ -109,8 +111,8 @@ def biped(m, L=16, T=14, W=8, D=5, N=2, head=(8, 8, 8), AU=9, AL=9, at=2, bend=0
         m.anim(fa, "sway", "x", 0.06, 0.08, s)
         if arms4:
             a2 = nm + "b"
-            m.part(a2, "body", (s * (W / 2 + at / 2), -T + 6.5, 0, 0, 0, s * 0.5), [(-at / 2 + 0.3, 0, -at / 2 + 0.3, at - 0.6, AU * 0.9, at - 0.6, armkind)])
-            m.anim(a2, "swing", "x", 0.6, 0.6662, math.pi if s > 0 else 0.0)
+            m.part(a2, "body", (s * (W / 2 + at / 2), -T + 6.5, 0, -0.95 if arms_fwd else 0, 0, -s * (0.2 if arms_fwd else 0.5)), [(-at / 2 + 0.3, 0, -at / 2 + 0.3, at - 0.6, AU * 0.9, at - 0.6, armkind)])
+            m.anim(a2, "swing", "x", 0.1 if arms_fwd else 0.6, 0.6662, math.pi if s > 0 else 0.0)
             m.part(a2 + "2", a2, (0, AU * 0.9, 0, -0.3, 0, 0), [(-at / 2 + 0.5, 0, -at / 2 + 0.5, at - 1, AL * 0.8, at - 1, "flesh")])
             for c in range(2):
                 m.box(a2 + "2", -0.4 + c * 0.8, AL * 0.8, -0.4, 0.6, 2.4, 0.6, "bone")

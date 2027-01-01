@@ -763,3 +763,15 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ## 1.96.2
 - Corrige a compilação: o afogamento nos fluidos parecidos com água (suco, água primordial) foi desligado pela propriedade do fluido (jogadores também não se afogam neles).
+
+## 1.97.0
+- **Amalgam:** o terceiro olho da cabeça grande flutuava fora do rosto; agora os olhos ficam dentro da cabeça.
+- **Braços para frente:** zombie, esqueleto, aldeão, vendedor ambulante, bruxa, abomination e strongest zombie parasitas ficam com os braços esticados para frente (o vendedor ambulante também nos tentáculos). Os golems continuam com os braços caídos, mas agora abertos para fora (antes apontavam para dentro).
+- **Água primordial:** agora tem bolhas de oxigênio e afogamento só para o **jogador**; os outros mobs (inclusive o submarino) respiram normalmente nela. Som de splash ao entrar, som de nado, ambiente submerso e bolhas (sons e partículas do jogo). Os sucos de limão/lima continuam sem afogar.
+- **OVNIs (novo):** eventos aleatórios no Overworld (em média a cada ~15 min de jogo, só 1 nave por vez): a nave pode **passar pelo céu abduzindo mobs**, **abduzir o jogador** ou **pousar e soltar alienígenas**. Quatro formatos: disco, oval, orgânico (com tentáculos) e a esfera vermelha brilhante.
+  - **Abdução do jogador:** um raio puxa você, você fica preso numa **gaiola** sob a nave por ~10 s (leva 1 de dano a cada 1,25 s, sem morrer) e depois volta ao lugar de onde foi abduzido, com uma **modificação permanente aleatória** (boa, ruim, neutra ou mista; até 3 de cada). Exemplo: +40 de vida máxima e −15% de velocidade. Guardado no jogador (sobrevive à morte). `/ufo limpar [jogador]` remove tudo.
+  - **Pouso:** Eagle River (nave disco): 2–3 seres pequenos de traje trocam **1 balde de água por 4 panquecas** (neutros, 14 de vida, 2 de dano). Nave oval: os pequenos vêm generosos e dão um item. Nave orgânica: os pequenos vêm hostis. Esfera vermelha (Voronezh): 2 gigantes de ~3,5 blocos com 3 olhos (o do meio gira e emite luz vermelha), mais 1–2 robôs-caixa acompanhantes; todos hostis (60 e 20 de vida; 8 e 4 de dano). Depois de 5 min (ou sem ocupantes) a nave decola levando quem sobrou.
+  - **Mothman:** humanoide alado de pelagem escura e olhos vermelhos brilhantes, 1,8 ou 2 blocos de altura, 30 de vida, 5 de dano, **neutro**; surge em florestas (spawn natural e à noite perto do jogador). Planeia sem dano de queda.
+  - Item novo: **Panqueca**. Ovos de geração dos 4 seres. Comando (op): `/ufo passagem`, `/ufo abduzir [jogador]`, `/ufo pouso [disco|oval|organica|esfera]`, `/ufo limpar [jogador]`.
+  - Modelos/texturas geradas por `tools/gerar_ufo_modelos.py` (feitos por IA). Vida, dano, tempos e valores das modificações são escolhas minhas. O OVNI não é salvo no mundo; se você sair no meio da abdução, volta ao lugar original ao entrar.
+

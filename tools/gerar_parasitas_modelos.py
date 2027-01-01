@@ -26,9 +26,11 @@ def skull_head(m, n, parent, pose, hx, hy, hz, jaw=True, kind="bone", teeth=4, e
     if look:
         m.anim(n, "look")
     for s in range(eyes):
-        ex = -hx / 2 + 0.8 + s * (hx - 3.0)
-        m.box(n, ex, -hy * 0.7, -hz / 2 - 0.35, 2.2, 2.2, 0.5, "dark")
-        m.box(n, ex + 0.5, -hy * 0.7 + 0.5, -hz / 2 - 0.6, 1.1, 1.1, 0.4, "eye")
+        # 1.97.0: com 3+ olhos o terceiro saia da cabeca (flutuava); agora distribui dentro da largura
+        ex = -hx / 2 + 0.8 + s * (hx - 3.0) / max(1, eyes - 1) if eyes > 1 else -hx / 2 + 0.8 + (hx - 3.0) / 2
+        ey_ = -hy * 0.7 + (1.6 if (eyes > 2 and s % 2) else 0.0)
+        m.box(n, ex, ey_, -hz / 2 - 0.35, 2.2, 2.2, 0.5, "dark")
+        m.box(n, ex + 0.5, ey_ + 0.5, -hz / 2 - 0.6, 1.1, 1.1, 0.4, "eye")
     if jaw:
         jn = jawname or n + "_jaw"
         m.part(jn, n, (0, 0, hz / 2 - 1, 0, 0, 0), [(-hx / 2 + 0.6, 0, -hz + 1.6, hx - 1.2, 2.2, hz - 1.6, kind), (-hx / 2 + 1, -0.3, -hz + 2.4, hx - 2, 0.8, hz - 3.5, "blood")])
@@ -41,30 +43,30 @@ def skull_head(m, n, parent, pose, hx, hy, hz, jaw=True, kind="bone", teeth=4, e
 
 # ---------------------------------------------------------------- bipedes
 z = reg(M("zombie", 11, (74, 112, 80), scale=1.0))
-biped(z, L=18, T=16, W=7, D=4, N=3, head=(8, 11, 8), AU=16, AL=16, at=1.8, bend=0.3, hunch=0.2, ribs=3, tents=2, claws=4, teeth=5, nlumps=7, wide=0.5, legt=2.2, legsep=2.0, headkind="skin")
+biped(z, L=18, T=16, W=7, D=4, N=3, head=(8, 11, 8), AU=16, AL=16, at=1.8, bend=0.3, hunch=0.2, ribs=3, tents=2, claws=4, teeth=5, nlumps=7, wide=0.5, legt=2.2, legsep=2.0, headkind="skin", arms_fwd=True)
 z.box("head", -4.5, -3-9+4, -2, 9, 5, 3, "bone")
 
 sk = reg(M("skeleton", 12, (196, 188, 166), scale=1.0))
-biped(sk, L=19, T=15, W=6, D=3.5, N=3, head=(7, 8, 7), AU=15, AL=16, at=1.4, ribs=5, claws=5, torsokind="bone", armkind="bone", legkind="bone", headkind="bone", tents=3, horns=2, nlumps=5, hunch=0.12, legt=1.8)
+biped(sk, L=19, T=15, W=6, D=3.5, N=3, head=(7, 8, 7), AU=15, AL=16, at=1.4, ribs=5, claws=5, torsokind="bone", armkind="bone", legkind="bone", headkind="bone", tents=3, horns=2, nlumps=5, hunch=0.12, legt=1.8, arms_fwd=True)
 
 vi = reg(M("villager", 13, (148, 110, 84), scale=1.0))
-biped(vi, L=14, T=17, W=8, D=5, N=4, head=(8, 11, 8), nose=(3, 7, 3), AU=12, AL=12, at=2, bend=0.35, hunch=0.22, tents=2, nlumps=9, eyes=3, claws=3, headkind="skin")
+biped(vi, L=14, T=17, W=8, D=5, N=4, head=(8, 11, 8), nose=(3, 7, 3), AU=12, AL=12, at=2, bend=0.35, hunch=0.22, tents=2, nlumps=9, eyes=3, claws=3, headkind="skin", arms_fwd=True)
 
 tr = reg(M("wandering_trader", 14, (70, 88, 132), scale=1.15))
-biped(tr, L=14, T=18, W=9, D=6, N=3, head=(8, 10, 8), AU=10, AL=10, at=2.4, bend=0.3, hunch=0.15, armtent=4, crown=True, nlumps=6, headkind="skin", jaw=True, legt=3)
+biped(tr, L=14, T=18, W=9, D=6, N=3, head=(8, 10, 8), AU=10, AL=10, at=2.4, bend=0.3, hunch=0.15, armtent=4, crown=True, nlumps=6, headkind="skin", jaw=True, legt=3, arms_fwd=True)
 for i in range(3):
     tent(tr, "pack%d" % i, "body", ((i - 1) * 3, -12, 3.2, 1.2, 0, (i - 1) * 0.5), segs=4, ln=6, th=2.4, phase=i * 1.3)
 tr.box("body", -4, -16, 3, 8, 11, 5, "dark")  # mochila
 tr.box("body", -3, -14, 7.5, 6, 6, 2, "flesh")
 
 ab = reg(M("abomination", 15, (132, 92, 78), scale=1.45))
-biped(ab, L=16, T=17, W=12, D=7, N=1, head=(7, 7, 7), AU=17, AL=17, at=2.4, bend=0.2, hunch=0.1, sjaws=True, arms4=True, tents=4, ribs=2, eyes=4, nlumps=8, claws=4, legt=3.4, legsep=3.2)
+biped(ab, L=16, T=17, W=12, D=7, N=1, head=(7, 7, 7), AU=17, AL=17, at=2.4, bend=0.2, hunch=0.1, sjaws=True, arms4=True, tents=4, ribs=2, eyes=4, nlumps=8, claws=4, legt=3.4, legsep=3.2, arms_fwd=True)
 
 sz = reg(M("strongest_zombie", 16, (60, 100, 66), scale=1.5))
-biped(sz, L=16, T=18, W=14, D=8, N=2, head=(8, 8, 8), AU=15, AL=15, at=4.2, bend=0.25, hunch=0.18, ribs=4, horns=4, nlumps=10, claws=5, legt=4, legsep=3.4, wide=1.2, tents=3, crown=True, teeth=6)
+biped(sz, L=16, T=18, W=14, D=8, N=2, head=(8, 8, 8), AU=15, AL=15, at=4.2, bend=0.25, hunch=0.18, ribs=4, horns=4, nlumps=10, claws=5, legt=4, legsep=3.4, wide=1.2, tents=3, crown=True, teeth=6, arms_fwd=True)
 
 wi = reg(M("witch", 17, (98, 62, 112), scale=1.2))
-biped(wi, L=14, T=15, W=7, D=5, N=3, head=(8, 9, 8), nose=(2, 5, 4), AU=11, AL=12, at=1.8, hunch=0.4, tents=3, nlumps=6, claws=5, headkind="skin")
+biped(wi, L=14, T=15, W=7, D=5, N=3, head=(8, 9, 8), nose=(2, 5, 4), AU=11, AL=12, at=1.8, hunch=0.4, tents=3, nlumps=6, claws=5, headkind="skin", arms_fwd=True)
 wi.box("head", -7, -3 - 9 - 0.6, -7, 14, 1.2, 14, "dark")
 wi.box("head", -4.5, -3 - 9 - 5, -4.5, 9, 4.4, 9, "dark")
 wi.box("head", -2.5, -3 - 9 - 10, -2.5, 5, 5, 5, "dark")

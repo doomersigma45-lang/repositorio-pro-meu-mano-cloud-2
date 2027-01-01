@@ -24,6 +24,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import com.netheritesupremo.ufo.Ufo;
 import net.minecraft.world.entity.Mob;
 
 /**
@@ -64,6 +65,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
         float rx;
         float ry;
         float rz;
+        boolean cage;
         List<Anim> anims;
     }
 
@@ -83,6 +85,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
             n.ry = ps.pose[4];
             n.rz = ps.pose[5];
             n.anims = ps.anims;
+            n.cage = ps.name.startsWith("cage");
             this.nodes.add(n);
         }
     }
@@ -104,8 +107,10 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
 
     public static List<String> names() {
         List<String> out = new ArrayList<>();
-        for (JsonElement e : read("_index.json").getAsJsonArray()) {
-            out.add(e.getAsString());
+        for (String file : new String[] {"_index.json", "_index_ufo.json"}) {
+            for (JsonElement e : read(file).getAsJsonArray()) {
+                out.add(e.getAsString());
+            }
         }
         return out;
     }
@@ -177,8 +182,12 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
         boolean aggro = entity.isAggressive();
+        boolean cageOn = entity instanceof Ufo ufo && ufo.isCaging();
         float[] r = new float[3];
         for (Node n : this.nodes) {
+            if (n.cage) {
+                n.part.visible = cageOn;
+            }
             r[0] = n.rx;
             r[1] = n.ry;
             r[2] = n.rz;
@@ -190,6 +199,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
                     }
                     case "swing" -> r[a.axis] += Mth.cos(limbSwing * a.b + a.c) * a.a * limbSwingAmount;
                     case "sway" -> r[a.axis] += Mth.sin(age * a.b + a.c) * a.a;
+                    case "spin" -> r[a.axis] += age * a.a;
                     case "aggro" -> {
                         if (aggro) {
                             r[a.axis] += a.a;

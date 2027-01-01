@@ -41,7 +41,9 @@ public final class CaveFluids {
             this.type = FLUID_TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
                     .descriptionId("block.netheritesupremo." + name)
                     .density(density).viscosity(viscosity)
-                    .canSwim(true).canDrown(!waterLike).canPushEntity(true)
+                    .canSwim(true).canDrown(!waterLike || name.equals("primordial_water")).canPushEntity(true)
+                    .sound(net.minecraftforge.common.SoundActions.BUCKET_FILL, net.minecraft.sounds.SoundEvents.BUCKET_FILL)
+                    .sound(net.minecraftforge.common.SoundActions.BUCKET_EMPTY, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY)
                     .supportsBoating(waterLike).canExtinguish(waterLike)) {
                 @Override
                 public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {

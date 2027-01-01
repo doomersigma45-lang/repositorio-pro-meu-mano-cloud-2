@@ -20,6 +20,9 @@ class M:
         s.parts = {}
         s.order = []
         s.r = random.Random(seed)
+        s.glowcol = (255, 70, 40)  # 1.97.0: cor do brilho (OVNIs/aliens usam outras)
+        s.lined = set()  # tipos pintados com linhas de painel
+        s.var = {}  # variacao de ruido por tipo extra
 
     def part(s, n, parent=None, pose=(0, 0, 0, 0, 0, 0), boxes=None, anim=None):
         assert n not in s.parts, n
@@ -69,11 +72,11 @@ class M:
                 if kind == "eye":
                     for j in range(h):
                         for i in range(w):
-                            put(x0 + i, y0 + j, (255, 70 + rnd.randint(-20, 20), 40))
+                            put(x0 + i, y0 + j, (s.glowcol[0], s.glowcol[1] + rnd.randint(-20, 20), s.glowcol[2]))
                 return
             if kind == "skin":
                 base = tuple(base[k] * (1 - p) + s.col["flesh"][k] * p for k in range(3))
-            var = {"skin": 12, "flesh": 16, "dark": 6, "bone": 12, "chitin": 9, "metal": 8, "blood": 10}.get(kind, 4)
+            var = {"skin": 12, "flesh": 16, "dark": 6, "bone": 12, "chitin": 9, "metal": 8, "blood": 10}.get(kind, s.var.get(kind, 4))
             for j in range(h):
                 for i in range(w):
                     n = rnd.randint(-var, var)
@@ -95,7 +98,7 @@ class M:
             elif kind == "dark":
                 for _ in range(max(1, w * h // 16)):
                     put(x0 + rnd.randrange(w), y0 + rnd.randrange(h), (66, 60, 70))
-            elif kind == "metal":
+            elif kind == "metal" or kind in s.lined:
                 for j in range(h):
                     if j % 4 == 0:
                         for i in range(w):
@@ -112,14 +115,14 @@ class M:
             face(u + d + w, v + d, d, h, kind, "l"); face(u + 2 * d + w, v + d, w, h, kind, "back")
         return img
 
-    def export(s):
+    def export(s, phases=3, sizes=None):
         uv = None
-        for size in [(64, 64), (128, 64), (128, 128), (128, 256), (256, 256), (256, 512)]:
+        for size in sizes or [(64, 64), (128, 64), (128, 128), (128, 256), (256, 256), (256, 512)]:
             uv = s._pack(size)
             if uv:
                 break
         assert uv, s.name
-        for ph in range(3):
+        for ph in range(phases):
             s._paint(uv, size, ph).save(TEX + "pm_%s%s.png" % (s.name, "" if ph == 0 else "_%d" % (ph + 1)))
         s._paint(uv, size, 0, glow=True).save(TEX + "pm_%s_glow.png" % s.name)
         parts = []

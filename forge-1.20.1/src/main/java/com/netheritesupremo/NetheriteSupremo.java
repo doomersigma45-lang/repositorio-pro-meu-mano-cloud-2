@@ -33,6 +33,7 @@ public class NetheriteSupremo {
         com.netheritesupremo.parasite.ParasiteTree.register(modBus);
         com.netheritesupremo.coven.Coven.register(modBus);
         com.netheritesupremo.cavebiome.CaveBiomes.register(modBus);
+        com.netheritesupremo.ufo.UfoContent.register(modBus);
         com.netheritesupremo.viladeferro.VilaDeFerro.register(modBus);
         com.netheritesupremo.network.ModNetwork.register();
         modBus.addListener(this::commonSetup);
@@ -105,6 +106,11 @@ public class NetheriteSupremo {
             event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_FISH_EGG);
             event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LIME_FISH_EGG);
             event.accept(com.netheritesupremo.cavebiome.CaveBiomes.OMNIDENS_EGG);
+            event.accept(com.netheritesupremo.ufo.UfoContent.PANCAKE);
+            event.accept(com.netheritesupremo.ufo.UfoContent.EAGLE_RIVER_ALIEN_EGG);
+            event.accept(com.netheritesupremo.ufo.UfoContent.VORONEZH_ALIEN_EGG);
+            event.accept(com.netheritesupremo.ufo.UfoContent.VORONEZH_ROBOT_EGG);
+            event.accept(com.netheritesupremo.ufo.UfoContent.MOTHMAN_EGG);
             event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LEMON_FISH_BUCKET);
             event.accept(com.netheritesupremo.cavebiome.CaveBiomes.LIME_FISH_BUCKET);
             event.accept(com.netheritesupremo.cavebiome.CaveFluids.LEMON_JUICE.bucket);

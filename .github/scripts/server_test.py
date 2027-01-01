@@ -1312,6 +1312,31 @@ def main():
             time.sleep(1)
             gcmd("execute unless entity @e[type=netheritesupremo:submarine_missile] run say ERRO: missil")
             gcmd("kill @e[type=netheritesupremo:submarine_missile]")
+            # 1.97.0: OVNIs, alienigenas, robo e Mothman
+            u197 = []
+            def ucmd(t):
+                u197.append(f"> {t}\n  {r.cmd(t)}")
+            r.cmd("forceload add 1860 860 1940 940")
+            time.sleep(3)
+            for ty in ("eagle_river_alien", "voronezh_alien", "voronezh_robot", "mothman"):
+                ucmd('summon netheritesupremo:%s 1900 70 900 {Tags:["u197"],NoAI:1b}' % ty)
+            time.sleep(1)
+            for ty, at in (("eagle_river_alien", "max_health"), ("voronezh_alien", "max_health"), ("voronezh_alien", "attack_damage"),
+                           ("voronezh_robot", "max_health"), ("mothman", "max_health"), ("mothman", "attack_damage")):
+                ucmd(f"attribute @e[type=netheritesupremo:{ty},tag=u197,limit=1] minecraft:generic.{at} get")
+            ucmd("kill @e[tag=u197]")
+            ucmd("execute in minecraft:overworld positioned 1900 70 900 run ufo pouso esfera")
+            time.sleep(10)
+            ucmd("execute unless entity @e[type=netheritesupremo:ufo] run say ERRO: ufo nao existe")
+            ucmd("execute if entity @e[type=netheritesupremo:voronezh_alien] run say OK: ocupantes do pouso")
+            ucmd("kill @e[type=netheritesupremo:ufo]")
+            ucmd("kill @e[type=netheritesupremo:voronezh_alien]")
+            ucmd("kill @e[type=netheritesupremo:voronezh_robot]")
+            ucmd("execute in minecraft:overworld positioned 1900 70 900 run ufo passagem")
+            time.sleep(2)
+            ucmd("execute unless entity @e[type=netheritesupremo:ufo] run say ERRO: passagem")
+            ucmd("kill @e[type=netheritesupremo:ufo]")
+            annotate("notice", "ufo 1.97.0", u197)
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []
