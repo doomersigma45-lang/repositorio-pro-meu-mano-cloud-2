@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingBreatheEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -28,12 +28,13 @@ public final class PrimordialWaterEvents {
     private PrimordialWaterEvents() {
     }
 
-    /** Mobs (tudo que nao e jogador) nao perdem ar na agua primordial. */
+    /** Mobs (tudo que nao e jogador) nao perdem ar na agua primordial: o ar e reposto antes do calculo de afogamento. */
     @SubscribeEvent
-    public static void onBreathe(LivingBreatheEvent event) {
+    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
-        if (!(e instanceof Player) && e.getEyeInFluidType() == CaveFluids.PRIMORDIAL_WATER.type.get()) {
-            event.setCanBreathe(true);
+        if (!(e instanceof Player) && !e.level().isClientSide && e.getAirSupply() < e.getMaxAirSupply()
+                && e.getEyeInFluidType() == CaveFluids.PRIMORDIAL_WATER.type.get()) {
+            e.setAirSupply(e.getMaxAirSupply());
         }
     }
 
