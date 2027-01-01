@@ -752,3 +752,8 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
 
 ## 1.95.1
 - O mob que era chamado de Omnidens agora se chama Caranguejo-ferradura (o Omnidens de verdade ainda não foi feito).
+
+## 1.96.0
+- Parasitas: 26 modelos novos e bem mais deformados (cabeças enormes com mandíbulas, braços e tentáculos longos, carne e ossos expostos), cada criatura com modelo próprio (sem repetidos). Golem de ferro e golem de netherite parecidos com os originais, mas com buraco no corpo e carne parasita dentro. Jogador parasitado e Hunter parasitado não mudaram.
+- Os modelos ficam em `assets/netheritesupremo/parasite_models/*.json` (gerados por `tools/gerar_parasitas_modelos.py`; feitos por IA).
+- Submarino não afunda mais na água primordial e o caranguejo-ferradura (e outros mobs que respiram na água) não se afoga mais nos fluidos do bioma de limão/primordial.

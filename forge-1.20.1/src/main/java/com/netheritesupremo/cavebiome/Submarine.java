@@ -86,6 +86,11 @@ public class Submarine extends PathfinderMob {
     }
 
     @Override
+    public boolean isInWater() {
+        return super.isInWater() || CaveFluids.inOwnWater(this);
+    }
+
+    @Override
     public boolean canBreatheUnderwater() {
         return true;
     }

@@ -43,6 +43,12 @@ public final class CaveFluids {
                     .density(density).viscosity(viscosity)
                     .canSwim(true).canDrown(true).canPushEntity(true)
                     .supportsBoating(waterLike).canExtinguish(waterLike)) {
+                /** Quem respira debaixo d'agua (caranguejo, peixes, submarino) nao se afoga nos fluidos parecidos com agua. */
+                @Override
+                public boolean canDrown(net.minecraft.world.entity.LivingEntity entity) {
+                    return !waterLike || !entity.canBreatheUnderwater();
+                }
+
                 @Override
                 public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
                     consumer.accept(new IClientFluidTypeExtensions() {
