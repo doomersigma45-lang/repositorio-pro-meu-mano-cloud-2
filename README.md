@@ -775,3 +775,19 @@ O **Lobisomem** foi removido (mob, ovo, drops, geração natural e a sorte "meet
   - Item novo: **Panqueca**. Ovos de geração dos 4 seres. Comando (op): `/ufo passagem`, `/ufo abduzir [jogador]`, `/ufo pouso [disco|oval|organica|esfera]`, `/ufo limpar [jogador]`.
   - Modelos/texturas geradas por `tools/gerar_ufo_modelos.py` (feitos por IA). Vida, dano, tempos e valores das modificações são escolhas minhas. O OVNI não é salvo no mundo; se você sair no meio da abdução, volta ao lugar original ao entrar.
 
+
+## 1.98.0
+- **Bounty Hunters (novo):** alienígena cinza-azulado de padrão hexagonal com núcleo azul brilhante no peito, 5 olhos azuis, antena, máscara de respiração, ombreiras grandes, cinto, luvas-blindadas e pistola laser (modelo baseado na descrição das suas imagens; feito por IA). **400 de vida, 40 de dano corpo a corpo**, pistola laser de **700 por tiro**, que alterna entre **modo tiro** (2 tiros) e **modo feixe** (1 s de feixe contínuo; cada pulso do feixe dá 100 de dano, valor meu). De perto (menos de 3 blocos) usam o corpo a corpo.
+  - **Neutros/passivos**, vivem em **bando** (alertam uns aos outros quando um é ferido), **abrem portas** e usam armas.
+  - **Capturam mobs** (animais, aldeões e monstros de até 100 de vida, sem nome/domesticados) em **caixas tecnológicas** (aparece uma caixa nos braços deles) e andam até a nave.
+  - **Amizade:** ajudar a capturar (ferir o mob que eles vão capturar) dá +2; dar uma **muda de árvore** (clique direito) dá +1; ferir um deles ou a nave tira pontos. Com 5 ou mais vocês são amigos: eles e a nave te defendem. Comando de teste: `/bounty amizade <valor>`.
+  - Quem recebe uma **muda** guarda e leva para a nave (interpretei "entregar a muda para a árvore" como entregar para a nave, que leva ao planeta).
+- **Nave dos Bounty Hunters (novo):** casco de ovo prateado, para-brisa azul-escuro, dois braços laterais com anéis propulsores azuis, antena com luz azul, faixas ciano e bocais sob a barriga. **4000 de vida**, lasers iguais aos das armas (700) e os **mísseis do submarino**.
+  - Evento aleatório no Overworld (1 nave por vez): chega do céu perto de um jogador e solta 3–4 hunters. Fica pairando sobre o bando.
+  - **Cordas** (linhas de partículas): só puxa um hunter para dentro **quando ele está em perigo** (menos de 40% de vida; volta curado depois de ~12 s sem ameaça) **ou quando ele já leva um mob/muda**. Ela mesma também **abduz mobs** por cordas e **árvores** naturais inteiras (troncos + folhas) para levar ao planeta.
+  - **Defende** os hunters e, se você for amigo, você; atira laser e míssil em quem ataca.
+  - Depois de ~8 min (ou com carga cheia/sem tripulação) puxa quem sobrou e sobe ao espaço, **entregando tudo ao planeta**.
+  - **Derrotada** (vida a zero): fica desativada, cai no chão e você assume o controle clicando com o botão direito. **Pilotagem:** olhe para onde quer ir + W/A/S/D; botão esquerdo = laser, botão direito = míssil; até 3 passageiros; em 1ª pessoa o casco some para você enxergar.
+- **Planeta dos Bounty Hunters (novo, dimensão `netheritesupremo:bounty_planet`):** mundo plano, dia fixo, começa com terra seca e só uma plataforma de pouso. **Só se chega de nave:** suba com a nave acima da atmosfera (altura 300 no Overworld) e você é levado para lá; para voltar, suba de novo (altura 236 no planeta). Cada entrega solta os mobs capturados e os hunters, planta árvores e o chão vira grama, então o planeta vai ganhando vida (até 12 hunters lá).
+- Ovos de geração do Bounty Hunter e da nave. Comandos (op): `/bounty chegada`, `/bounty nave [propria]` (propria = nave sua, para testar), `/bounty planeta [jogador]`, `/bounty entrega` (entrega de teste), `/bounty amizade <valor>`.
+- Modelos/texturas gerados por `tools/gerar_bounty_modelos.py` (feitos por IA, a partir de descrição; podem diferir das imagens). Vida, danos, tempos, alcance das cordas e o planeta são escolhas minhas. Não testado no jogo.

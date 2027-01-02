@@ -22,6 +22,7 @@ public final class ModNetwork {
         CHANNEL.registerMessage(0, PhasePacket.class, PhasePacket::encode, PhasePacket::decode, PhasePacket::handle);
         CHANNEL.registerMessage(1, PortalPacket.class, PortalPacket::encode, PortalPacket::decode, PortalPacket::handle);
         CHANNEL.registerMessage(2, MissilePacket.class, MissilePacket::encode, MissilePacket::decode, MissilePacket::handle);
+        CHANNEL.registerMessage(3, ShipFirePacket.class, ShipFirePacket::encode, ShipFirePacket::decode, ShipFirePacket::handle);
     }
 
     /** Cliente -> servidor: botao esquerdo do mouse enquanto pilota o submarino (dispara um missil). */
@@ -40,6 +41,33 @@ public final class ModNetwork {
                 if (player != null && player.getVehicle() instanceof com.netheritesupremo.cavebiome.Submarine sub
                         && sub.getControllingPassenger() == player) {
                     sub.fireMissile(player);
+                }
+            });
+            context.setPacketHandled(true);
+        }
+    }
+
+    /** Cliente -> servidor: piloto da nave dos Bounty Hunters (botao esquerdo = laser, direito = missil). */
+    public record ShipFirePacket(boolean missile) {
+        static void encode(ShipFirePacket p, FriendlyByteBuf buf) {
+            buf.writeBoolean(p.missile);
+        }
+
+        static ShipFirePacket decode(FriendlyByteBuf buf) {
+            return new ShipFirePacket(buf.readBoolean());
+        }
+
+        static void handle(ShipFirePacket p, Supplier<NetworkEvent.Context> ctx) {
+            NetworkEvent.Context context = ctx.get();
+            context.enqueueWork(() -> {
+                ServerPlayer player = context.getSender();
+                if (player != null && player.getVehicle() instanceof com.netheritesupremo.bounty.BountyShip ship
+                        && ship.getControllingPassenger() == player && !ship.isDisabled()) {
+                    if (p.missile) {
+                        ship.fireMissile(player);
+                    } else {
+                        ship.fireLaser(player);
+                    }
                 }
             });
             context.setPacketHandled(true);

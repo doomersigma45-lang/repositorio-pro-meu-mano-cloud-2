@@ -2,6 +2,7 @@ package com.netheritesupremo.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.netheritesupremo.NetheriteSupremo;
+import com.netheritesupremo.bounty.BountyShip;
 import com.netheritesupremo.ufo.EagleRiverAlien;
 import com.netheritesupremo.ufo.Mothman;
 import com.netheritesupremo.ufo.Ufo;
@@ -47,6 +48,15 @@ public final class UfoRenderers {
                     return RenderType.eyes(glow);
                 }
             });
+        }
+
+        @Override
+        public void render(T entity, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffer, int light) {
+            if (entity instanceof BountyShip && net.minecraft.client.Minecraft.getInstance().options.getCameraType().isFirstPerson()
+                    && entity.hasPassenger(net.minecraft.client.Minecraft.getInstance().player)) {
+                return;
+            }
+            super.render(entity, yaw, partialTick, pose, buffer, light);
         }
 
         @Override

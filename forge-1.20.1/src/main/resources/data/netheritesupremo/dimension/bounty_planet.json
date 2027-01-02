@@ -1,0 +1,26 @@
+{
+  "type": "netheritesupremo:bounty_planet",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "netheritesupremo:bounty_planet",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 56
+        },
+        {
+          "block": "minecraft:coarse_dirt",
+          "height": 4
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import com.netheritesupremo.bounty.BountyHunter;
 import com.netheritesupremo.ufo.Ufo;
 import net.minecraft.world.entity.Mob;
 
@@ -66,6 +67,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
         float ry;
         float rz;
         boolean cage;
+        boolean carry;
         List<Anim> anims;
     }
 
@@ -86,6 +88,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
             n.rz = ps.pose[5];
             n.anims = ps.anims;
             n.cage = ps.name.startsWith("cage");
+            n.carry = ps.name.startsWith("carry");
             this.nodes.add(n);
         }
     }
@@ -107,7 +110,7 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
 
     public static List<String> names() {
         List<String> out = new ArrayList<>();
-        for (String file : new String[] {"_index.json", "_index_ufo.json"}) {
+        for (String file : new String[] {"_index.json", "_index_ufo.json", "_index_bounty.json"}) {
             for (JsonElement e : read(file).getAsJsonArray()) {
                 out.add(e.getAsString());
             }
@@ -183,10 +186,14 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
         boolean aggro = entity.isAggressive();
         boolean cageOn = entity instanceof Ufo ufo && ufo.isCaging();
+        boolean carrying = entity instanceof BountyHunter bh && bh.isCarrying();
         float[] r = new float[3];
         for (Node n : this.nodes) {
             if (n.cage) {
                 n.part.visible = cageOn;
+            }
+            if (n.carry) {
+                n.part.visible = carrying;
             }
             r[0] = n.rx;
             r[1] = n.ry;
@@ -200,6 +207,11 @@ public class ParasiteModel<T extends Mob> extends EntityModel<T> {
                     case "swing" -> r[a.axis] += Mth.cos(limbSwing * a.b + a.c) * a.a * limbSwingAmount;
                     case "sway" -> r[a.axis] += Mth.sin(age * a.b + a.c) * a.a;
                     case "spin" -> r[a.axis] += age * a.a;
+                    case "carry" -> {
+                        if (carrying) {
+                            r[a.axis] += a.a;
+                        }
+                    }
                     case "aggro" -> {
                         if (aggro) {
                             r[a.axis] += a.a;

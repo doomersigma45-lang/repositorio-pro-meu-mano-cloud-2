@@ -31,6 +31,11 @@ public class SubmarineMissile extends Projectile implements ItemSupplier {
     }
 
     @Override
+    protected boolean canHitEntity(Entity entity) {
+        return super.canHitEntity(entity) && !com.netheritesupremo.bounty.BountyRep.allied(this.getOwner(), entity);
+    }
+
+    @Override
     public ItemStack getItem() {
         return new ItemStack(Items.FIREWORK_ROCKET);
     }

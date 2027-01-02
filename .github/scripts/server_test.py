@@ -1337,6 +1337,27 @@ def main():
             ucmd("execute unless entity @e[type=netheritesupremo:ufo] run say ERRO: passagem")
             ucmd("kill @e[type=netheritesupremo:ufo]")
             annotate("warning", "ufo 1.97.0", u197)
+            # 1.98.0: Bounty Hunters, nave e planeta
+            b198 = []
+            def bcmd(t):
+                b198.append(f"> {t}\n  {r.cmd(t)}")
+            for ty in ("bounty_hunter", "bounty_ship"):
+                bcmd('summon netheritesupremo:%s 1900 70 900 {Tags:["b198"],NoAI:1b}' % ty)
+            time.sleep(1)
+            for ty, at in (("bounty_hunter", "max_health"), ("bounty_hunter", "attack_damage"), ("bounty_ship", "max_health")):
+                bcmd(f"attribute @e[type=netheritesupremo:{ty},tag=b198,limit=1] minecraft:generic.{at} get")
+            bcmd("kill @e[tag=b198]")
+            bcmd("bounty entrega")
+            time.sleep(3)
+            bcmd("execute in netheritesupremo:bounty_planet unless entity @e[type=minecraft:pig] run say ERRO: porco nao chegou ao planeta")
+            bcmd("execute in netheritesupremo:bounty_planet run kill @e[type=minecraft:pig]")
+            bcmd("execute in minecraft:overworld positioned 1900 70 900 run bounty chegada")
+            time.sleep(25)
+            bcmd("execute unless entity @e[type=netheritesupremo:bounty_ship] run say ERRO: nave nao existe")
+            bcmd("execute if entity @e[type=netheritesupremo:bounty_hunter] run say OK: tripulacao chegou")
+            bcmd("kill @e[type=netheritesupremo:bounty_hunter]")
+            bcmd("kill @e[type=netheritesupremo:bounty_ship]")
+            annotate("warning", "bounty 1.98.0", b198)
             annotate("notice", "anomalocaris e guardiao", g4)
             # escavador, automato, tartaruga ancestral
             t5 = []

@@ -23,6 +23,8 @@ class M:
         s.glowcol = (255, 70, 40)  # 1.97.0: cor do brilho (OVNIs/aliens usam outras)
         s.lined = set()  # tipos pintados com linhas de painel
         s.var = {}  # variacao de ruido por tipo extra
+        s.custom = {}  # 1.98.0: pintores proprios por tipo: fn(put, x0, y0, w, h, rnd, base)
+        s.glowkinds = set()  # 1.98.0: tipos extras que brilham (pintados com a propria cor no mapa de brilho)
 
     def part(s, n, parent=None, pose=(0, 0, 0, 0, 0, 0), boxes=None, anim=None):
         assert n not in s.parts, n
@@ -73,6 +75,13 @@ class M:
                     for j in range(h):
                         for i in range(w):
                             put(x0 + i, y0 + j, (s.glowcol[0], s.glowcol[1] + rnd.randint(-20, 20), s.glowcol[2]))
+                elif kind in s.glowkinds:
+                    for j in range(h):
+                        for i in range(w):
+                            put(x0 + i, y0 + j, s.col[kind])
+                return
+            if kind in s.custom:
+                s.custom[kind](put, x0, y0, w, h, rnd, base)
                 return
             if kind == "skin":
                 base = tuple(base[k] * (1 - p) + s.col["flesh"][k] * p for k in range(3))
