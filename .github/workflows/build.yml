@@ -25,7 +25,15 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          if ! ./gradlew build --no-daemon 2>&1 | tee build.log; then
+          ok=0
+          for attempt in 1 2 3 4 5 6; do
+            if ./gradlew build --no-daemon -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=120000 2>&1 | tee build.log; then ok=1; break; fi
+            # so repete se a falha foi de rede (dependencias); erro de compilacao nao repete
+            if ! grep -qE "Could not resolve|Could not find|Could not GET|timed out|429" build.log || grep -q "error:" build.log; then break; fi
+            echo "Falha de rede ao baixar dependencias (tentativa $attempt); esperando para repetir"
+            sleep 60
+          done
+          if [ "$ok" != 1 ]; then
             # Resume os erros numa anotacao (visivel pela API de check-runs)
             msg=$(grep -E "error:|What went wrong|Could not|FAILED" -A3 build.log | head -60 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=Erros de compilacao (${{ matrix.project }})::${msg}"
